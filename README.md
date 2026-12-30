@@ -2,7 +2,11 @@
 
 **A Verified Parallel Heat Conduction Solver in Modern C++**
 
-[简体中文](README.zh-CN.md) · [Examples](docs/examples.md) · [Figure gallery](docs/gallery/README.md) · [Experiment guide](docs/guide.zh-CN.md) · [Verification workflow](docs/ci.md)
+[![C++ verification on main](https://github.com/101225-wyq/heat2d-hpc/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/101225-wyq/heat2d-hpc/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+[![License](https://img.shields.io/github/license/101225-wyq/heat2d-hpc)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/101225-wyq/heat2d-hpc)](https://github.com/101225-wyq/heat2d-hpc/releases/latest)
+
+[简体中文](README.zh-CN.md) · [Examples](docs/examples.md) · [Figure gallery](docs/gallery/README.md) · [Experiment guide](docs/guide.zh-CN.md) · [Verification workflow](docs/ci.md) · [Roadmap](ROADMAP.md) · [Download](https://github.com/101225-wyq/heat2d-hpc/releases/latest)
 
 Heat2D solves transient conduction on rectangular grids in C++17. Start with a five-point update small enough to check on paper. Then change the materials, boundary conditions or execution model and check whether the temperature field and heat budget still agree.
 
@@ -95,7 +99,7 @@ Among these layouts, the fastest changed with run order. The 4 × 2 hybrid layou
 
 ## Roadmap
 
-Next checks include independent installation on another Linux host, external reproduction of the interface examples and a documented multi-node study. Hybrid multi-material stepping and temperature-dependent properties remain future work.
+[See the roadmap](ROADMAP.md) for open checks and planned multi-node studies. Running Heat2D on a different Linux host? [Share one example result](https://github.com/101225-wyq/heat2d-hpc/issues/new?template=reproduction.md) with your toolchain and measured error.
 
 ## Contributing
 

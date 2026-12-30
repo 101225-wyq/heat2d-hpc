@@ -2,7 +2,11 @@
 
 **经过数值验证的现代 C++ 二维并行热传导求解器**
 
-[English](README.md) · [三个完整示例](docs/examples.md) · [科学计算图集](docs/gallery/README.md) · [中文技术指南](docs/guide.zh-CN.md) · [持续验证](docs/ci.md)
+[![C++ verification on main](https://github.com/101225-wyq/heat2d-hpc/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/101225-wyq/heat2d-hpc/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush)
+[![License](https://img.shields.io/github/license/101225-wyq/heat2d-hpc)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/101225-wyq/heat2d-hpc)](https://github.com/101225-wyq/heat2d-hpc/releases/latest)
+
+[English](README.md) · [三个完整示例](docs/examples.md) · [科学计算图集](docs/gallery/README.md) · [中文技术指南](docs/guide.zh-CN.md) · [持续验证](docs/ci.md) · [路线图](ROADMAP.md) · [下载版本](https://github.com/101225-wyq/heat2d-hpc/releases/latest)
 
 Heat2D 用 C++17 求解矩形域内的二维非稳态热传导。从一次可以手算的五点差分更新开始，改变材料、边界条件或并行方式，逐点检查温度场，再用独立热量收支核对计算结果。
 
@@ -95,7 +99,7 @@ MPI 按行分区，在每步更新前交换与相邻进程交界的温度行。�
 
 ## 路线图
 
-计划在另一台 Linux 主机独立安装，复核材料界面算例，记录多节点对照。多材料混合并行和温度相关物性仍待开发。
+[公开路线图](ROADMAP.md)列出了独立复现的验收标准和多节点测试计划。欢迎在另一台 Linux 主机运行任一示例，通过[复现模板](https://github.com/101225-wyq/heat2d-hpc/issues/new?template=reproduction.md)记录工具链、命令和实测误差。
 
 ## 参与贡献
 
