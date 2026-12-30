@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.0
+
+Initial release of the verified C++17 solver, examples and single-host experiments.
 
 This repository starts with a snapshot of earlier private development. The entries below summarize the work included in that snapshot. For historical measurements and revision identifiers, see [experiment provenance](docs/evidence.md#snapshot-scope).
 

@@ -2,7 +2,7 @@
 
 [Workflow](../.github/workflows/ci.yml) · [Local driver](../scripts/ci.py) · [Worked examples](examples.md)
 
-The workflow is prepared locally. Hosted execution and timing on the GitHub runner remain unverified.
+Use [GitHub Actions](https://github.com/101225-wyq/heat2d-hpc/actions/workflows/ci.yml) to check the exact commit and trigger. Select a manual run for the full parallel suite. Hosted timings are for test diagnostics only.
 
 ## Profiles
 

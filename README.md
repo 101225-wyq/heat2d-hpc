@@ -89,7 +89,7 @@ Among these layouts, the fastest changed with run order. The 4 × 2 hybrid layou
 
 ## Reproducibility and documentation
 
-- [Build profiles and test counts](docs/ci.md) cover GCC, Clang, sanitizers and the separate full parallel suite. Hosted CI awaits its first run.
+- [Build profiles and test counts](docs/ci.md) cover GCC, Clang, sanitizers and the separate full parallel suite. See [GitHub Actions runs](https://github.com/101225-wyq/heat2d-hpc/actions/workflows/ci.yml) for the commit and test profile checked.
 - [Evidence inventory](docs/evidence.md) explains how to replay or archive original measurements. [Cache](docs/cache.md), [SIMD](docs/simd.md) and [Roofline](docs/roofline.md) experiments include hardware assumptions.
 - [Complete technical guide in Chinese](docs/guide.zh-CN.md) preserves the experiment commands. [Two-page technical report](output/pdf/Heat2D.pdf) covers the original solver. Development has used AI assistance.
 

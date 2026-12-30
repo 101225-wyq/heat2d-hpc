@@ -89,7 +89,7 @@ MPI 按行分区，在每步更新前交换与相邻进程交界的温度行。�
 
 ## 复现与文档
 
-- [构建配置与测试数量](docs/ci.md)覆盖 GCC、Clang、Sanitizer 及独立的全量并行回归。GitHub 托管环境尚待实测。
+- [构建配置与测试数量](docs/ci.md)覆盖 GCC、Clang、Sanitizer 及独立的全量并行回归。[GitHub Actions 运行记录](https://github.com/101225-wyq/heat2d-hpc/actions/workflows/ci.yml)列出对应提交和测试配置。
 - [实验数据清单与归档](docs/evidence.md)介绍原始计时复核方法。硬件相关实验见[缓存](docs/cache.md)、[SIMD](docs/simd.md)和 [Roofline](docs/roofline.md)。
 - [完整中文技术指南](docs/guide.zh-CN.md)保留历次实验命令。[两页技术报告](output/pdf/Heat2D.pdf)介绍首版求解器。项目开发使用了 AI 辅助。
 

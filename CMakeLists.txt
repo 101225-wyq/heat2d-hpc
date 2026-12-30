@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(Heat2D LANGUAGES CXX)
+project(Heat2D VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_EXTENSIONS OFF)
 add_library(grid src/grid.cpp src/field.cpp)

@@ -5,6 +5,8 @@ title: "Heat2D: A Verified Parallel Heat Conduction Solver in Modern C++"
 authors:
   - name: "101225-wyq"
 license: MIT
+version: "0.1.0"
+repository-code: "https://github.com/101225-wyq/heat2d-hpc"
 abstract: "A two-dimensional transient heat conduction solver with analytical verification, independent heat budgets and reproducible single-host parallel experiments."
 keywords:
   - heat conduction
