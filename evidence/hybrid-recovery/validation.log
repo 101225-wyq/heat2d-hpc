@@ -1,0 +1,139 @@
+2026-12-26 Heat2D H47 / H48 on WSL2 Linux, GCC 13.3 / Open MPI 4.1.6
+Parent 4828b0c. Recovery driver, reporting, test and plot sources 2bd4100.
+Release -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG.
+Debug -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+
+Release MPI+OpenMP
+24/90 Test #24: hybrid_block8_adjust .............   Passed    1.07 sec
+44/90 Test #44: hybrid_cadence_2x2 ...............   Passed    7.75 sec
+45/90 Test #45: hybrid_cadence_3x2 ...............   Passed    6.27 sec
+46/90 Test #46: hybrid_position_sine .............   Passed    1.94 sec
+47/90 Test #47: hybrid_wave_2x2 ..................   Passed   20.36 sec
+48/90 Test #48: hybrid_wave_2x3 ..................   Passed    1.80 sec
+49/90 Test #49: hybrid_wave_3x2 ..................   Passed    2.57 sec
+50/90 Test #50: hybrid_wave_2x4 ..................   Passed    4.34 sec
+51/90 Test #51: hybrid_adaptive_policy ...........   Passed    0.01 sec
+57/90 Test #57: hybrid_cadence_time ..............   Passed    1.10 sec
+60/90 Test #60: hybrid_timing_pair ...............   Passed    2.31 sec
+67/90 Test #67: hybrid_timing_round ..............   Passed    1.49 sec
+69/90 Test #69: hybrid_reference .................***Timeout 240.06 sec
+71/90 Test #71: hybrid_wave_records ..............   Passed    0.48 sec
+72/90 Test #72: hybrid_recovery_records ..........   Passed    0.29 sec
+73/90 Test #73: hybrid_position_records ..........   Passed    1.62 sec
+74/90 Test #74: hybrid_front_records .............   Passed    1.16 sec
+75/90 Test #75: hybrid_cadence_records ...........   Passed    0.27 sec
+99% tests passed, 1 tests failed out of 90
+Total Test time (real) = 398.90 sec
+69 - hybrid_reference (Timeout)
+Targeted ctest -R ^hybrid_reference$ -V, original 240 s limit, same build.
+1/1 Test #69: hybrid_reference .................   Passed  153.27 sec
+100% tests passed, 0 tests failed out of 1
+Total Test time (real) = 153.28 sec
+129 full fields vs Python, max_abs_diff=9.71445e-15. 17 unstable time steps rejected.
+Combined coverage 90/90, including one targeted rerun.
+
+Release MPI+OpenMP+SIMD
+24/121 Test  #24: hybrid_block8_adjust .............   Passed    1.12 sec
+44/121 Test  #44: hybrid_cadence_2x2 ...............   Passed   10.77 sec
+45/121 Test  #45: hybrid_cadence_3x2 ...............   Passed    9.09 sec
+46/121 Test  #46: hybrid_position_sine .............   Passed    1.98 sec
+47/121 Test  #47: hybrid_wave_2x2 ..................   Passed   19.43 sec
+48/121 Test  #48: hybrid_wave_2x3 ..................   Passed    1.98 sec
+49/121 Test  #49: hybrid_wave_3x2 ..................   Passed    2.31 sec
+50/121 Test  #50: hybrid_wave_2x4 ..................   Passed    2.13 sec
+51/121 Test  #51: hybrid_adaptive_policy ...........   Passed    0.01 sec
+57/121 Test  #57: hybrid_cadence_time ..............   Passed    0.64 sec
+60/121 Test  #60: hybrid_timing_pair ...............   Passed    2.33 sec
+67/121 Test  #67: hybrid_timing_round ..............   Passed    1.01 sec
+69/121 Test  #69: hybrid_reference .................***Timeout 240.08 sec
+71/121 Test  #71: hybrid_wave_records ..............   Passed    0.44 sec
+72/121 Test  #72: hybrid_recovery_records ..........   Passed    0.29 sec
+73/121 Test  #73: hybrid_position_records ..........   Passed    1.52 sec
+74/121 Test  #74: hybrid_front_records .............   Passed    1.13 sec
+75/121 Test  #75: hybrid_cadence_records ...........   Passed    0.21 sec
+99% tests passed, 1 tests failed out of 121
+Total Test time (real) = 446.73 sec
+69 - hybrid_reference (Timeout)
+Targeted ctest -R ^hybrid_reference$ -V, original 240 s limit, same build.
+1/1 Test #69: hybrid_reference .................   Passed  156.75 sec
+100% tests passed, 0 tests failed out of 1
+Total Test time (real) = 156.75 sec
+129 full fields vs Python, max_abs_diff=9.71445e-15. 17 unstable time steps rejected.
+Combined coverage 121/121, including one targeted rerun.
+
+Debug MPI+OpenMP ASan+UBSan (hybrid)
+6/64 Test #24: hybrid_block8_adjust .............   Passed    1.28 sec
+26/64 Test #44: hybrid_cadence_2x2 ...............   Passed   43.12 sec
+27/64 Test #45: hybrid_cadence_3x2 ...............   Passed   28.28 sec
+28/64 Test #46: hybrid_position_sine .............   Passed    3.17 sec
+29/64 Test #47: hybrid_wave_2x2 ..................   Passed   52.00 sec
+30/64 Test #48: hybrid_wave_2x3 ..................   Passed    4.35 sec
+31/64 Test #49: hybrid_wave_3x2 ..................   Passed    5.18 sec
+32/64 Test #50: hybrid_wave_2x4 ..................   Passed    6.72 sec
+33/64 Test #51: hybrid_adaptive_policy ...........   Passed    0.04 sec
+39/64 Test #57: hybrid_cadence_time ..............   Passed    1.47 sec
+42/64 Test #60: hybrid_timing_pair ...............   Passed   12.74 sec
+49/64 Test #67: hybrid_timing_round ..............   Passed    4.26 sec
+50/64 Test #69: hybrid_reference .................   Passed  188.42 sec
+52/64 Test #71: hybrid_wave_records ..............   Passed    0.47 sec
+53/64 Test #72: hybrid_recovery_records ..........   Passed    0.29 sec
+54/64 Test #73: hybrid_position_records ..........   Passed    1.45 sec
+55/64 Test #74: hybrid_front_records .............   Passed    1.13 sec
+56/64 Test #75: hybrid_cadence_records ...........   Passed    0.25 sec
+100% tests passed, 0 tests failed out of 64
+Total Test time (real) = 487.14 sec
+
+Clean git archive 2bd4100 Release, targeted tests, CSV and PNG comparison
+Matched evidence/hybrid-recovery/effects.csv
+Matched evidence/hybrid-recovery/groups.csv
+Matched evidence/hybrid-recovery/natural.csv
+Matched evidence/hybrid-recovery/order.csv
+Matched evidence/hybrid-recovery/pairs.csv
+Matched evidence/hybrid-recovery/summary.csv
+Matched evidence/hybrid-recovery/windows.csv
+Matched evidence/hybrid-recovery/recovery.png
+1/18 Test #24: hybrid_block8_adjust .............   Passed    3.08 sec
+6/18 Test #44: hybrid_cadence_2x2 ...............   Passed    7.99 sec
+7/18 Test #45: hybrid_cadence_3x2 ...............   Passed    9.05 sec
+8/18 Test #46: hybrid_position_sine .............   Passed    3.45 sec
+9/18 Test #51: hybrid_adaptive_policy ...........   Passed    0.01 sec
+10/18 Test #57: hybrid_cadence_time ..............   Passed    2.52 sec
+13/18 Test #60: hybrid_timing_pair ...............   Passed    4.64 sec
+14/18 Test #67: hybrid_timing_round ..............   Passed    2.70 sec
+15/18 Test #72: hybrid_recovery_records ..........   Passed    0.49 sec
+16/18 Test #73: hybrid_position_records ..........   Passed    2.47 sec
+17/18 Test #74: hybrid_front_records .............   Passed    1.39 sec
+18/18 Test #75: hybrid_cadence_records ...........   Passed    0.31 sec
+100% tests passed, 0 tests failed out of 18
+Total Test time (real) =  52.79 sec
+
+Same forced and absent trigger checks on Release, Release SIMD, ASan+UBSan and clean archive
+4094x513 96 steps 4x2 limit_ms=0 order=FMSBEbe hits=[0, 1, 1, 1, 1, 2, 2] 42 solves, masks and both layers checked
+4094x513 96 steps 4x2 limit_ms=60000 order=FMSBEbe hits=[0, 0, 0, 0, 0, 0, 0] 42 solves, masks and both layers checked
+Eight checked CPU maps, discrete mode and serial convergence CSV
+A 0 2 4 6 8 10 12 14 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+B 4 6 8 10 12 14 0 2 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+C 8 10 12 14 0 2 4 6 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+D 12 14 0 2 4 6 8 10 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+E 2 0 6 4 10 8 14 12 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+F 6 4 10 8 14 12 2 0 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+G 10 8 14 12 2 0 6 4 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+H 14 12 2 0 6 4 10 8 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+4094x513 96 steps A-J masks and both layers matched
+Serial table first and last rows
+N,steps,dt,time,max_error,order
+128,2048,7.62939453125e-06,0.015625,5.6870462027402979e-06,2.00015708011441
+
+screen jobs=16 groups=128 solves=768 max_current_diff=0 max_previous_diff=0
+confirm jobs=16 groups=128 solves=768 max_current_diff=0 max_previous_diff=0
+repeat jobs=12 groups=96 solves=576 max_current_diff=0 max_previous_diff=0
+{'jobs': 44, 'group': 352, 'map': 352, 'rank': 1408, 'check': 2112}
+2112 solves, 264 warmups excluded. All solves checked against both serial layers.
+NumPy 2.5.5 raw audit: 44 jobs, 10 timing summaries and all recovery counts matched, 2112 two-layer checks identical.
+max pre_busy, pre_max, swap_pages 0.02744782123375666 0.14035087719298245 0.0
+all candidate faster 18 / 48 median paired ms saved -22.3316
+F first candidate faster 14 / 24 median paired ms saved 9.8131
+candidate first candidate faster 4 / 24 median paired ms saved -65.9892
+repeat [412.2475481 581.55157   702.59732  ] over 100 ms 134 of 288
+repeat [428.5278563 619.3466075 713.239899 ] over 100 ms 157 of 288

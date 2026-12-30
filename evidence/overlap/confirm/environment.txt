@@ -1,0 +1,29 @@
+468412387cdb1f19f5b7124ed2c6509b2070fd5b
+ M cmake/simd.cmake
+
+6.18.33.2-microsoft-standard-WSL2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+threads=1 ranks and CPUs in ranks.csv
+load before=(6.1083984375, 2.66064453125, 1.1572265625)
+1 Data 32K
+1 Instruction 32K
+2 Unified 1024K
+3 Unified 32768K
+c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+/usr/bin/c++ -DHEAT2D_MPI_SIMD -I./include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -MD -MT CMakeFiles/heat2d_mpi_overlap.dir/tools/mpi_overlap.cpp.o -MF CMakeFiles/heat2d_mpi_overlap.dir/tools/mpi_overlap.cpp.o.d -o CMakeFiles/heat2d_mpi_overlap.dir/tools/mpi_overlap.cpp.o -c ./tools/mpi_overlap.cpp
+/usr/bin/c++ -DHEAT2D_SCALAR_CONTROL -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -fno-tree-vectorize -MD -MT CMakeFiles/k_scalar.dir/src/simd/control.cpp.o -MF CMakeFiles/k_scalar.dir/src/simd/control.cpp.o.d -o CMakeFiles/k_scalar.dir/src/simd/control.cpp.o -c ./src/simd/control.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -mavx2 -mprefer-vector-width=256 -MD -MT CMakeFiles/k_auto256.dir/src/simd/control.cpp.o -MF CMakeFiles/k_auto256.dir/src/simd/control.cpp.o.d -o CMakeFiles/k_auto256.dir/src/simd/control.cpp.o -c ./src/simd/control.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -mavx2 -mprefer-vector-width=256 -fno-tree-vectorize -MD -MT CMakeFiles/k_avx2.dir/src/simd/avx2.cpp.o -MF CMakeFiles/k_avx2.dir/src/simd/avx2.cpp.o.d -o CMakeFiles/k_avx2.dir/src/simd/avx2.cpp.o -c ./src/simd/avx2.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/simd_kernels.dir/src/simd/dispatch.cpp.o -MF CMakeFiles/simd_kernels.dir/src/simd/dispatch.cpp.o.d -o CMakeFiles/simd_kernels.dir/src/simd/dispatch.cpp.o -c ./src/simd/dispatch.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -MD -MT CMakeFiles/diffusion.dir/src/solver.cpp.o -MF CMakeFiles/diffusion.dir/src/solver.cpp.o.d -o CMakeFiles/diffusion.dir/src/solver.cpp.o -c ./src/solver.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -MD -MT CMakeFiles/diffusion.dir/src/blocked.cpp.o -MF CMakeFiles/diffusion.dir/src/blocked.cpp.o.d -o CMakeFiles/diffusion.dir/src/blocked.cpp.o -c ./src/blocked.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/grid.cpp.o -MF CMakeFiles/grid.dir/src/grid.cpp.o.d -o CMakeFiles/grid.dir/src/grid.cpp.o -c ./src/grid.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/field.cpp.o -MF CMakeFiles/grid.dir/src/field.cpp.o.d -o CMakeFiles/grid.dir/src/field.cpp.o -c ./src/field.cpp
+heat2d_mpi_overlap sha256=eb337ebf2ec8bfbc802ff00d73c598114e2628816b616467f77bb4bed2973aff
+host power plan=Windows Balanced 381b4222-f694-41f0-9685-ff5bb260df2e
+confirm=True
+mpirun (Open MPI) 4.1.6
+
+Report bugs to http://www.open-mpi.org/community/help/
+mpirun --bind-to none, one CPU per rank via sched_setaffinity
+load after= (9.54150390625, 4.48974609375, 1.9150390625)

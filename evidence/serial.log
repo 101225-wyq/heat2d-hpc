@@ -1,0 +1,14 @@
+Internal ctest changing into directory: ./build
+Test project ./build
+    Start 1: grid_index
+1/4 Test #1: grid_index .......................   Passed    0.00 sec
+    Start 2: field_buffers
+2/4 Test #2: field_buffers ....................   Passed    0.00 sec
+    Start 3: serial_pulse_and_stability
+3/4 Test #3: serial_pulse_and_stability .......   Passed    0.00 sec
+    Start 4: serial_convergence
+4/4 Test #4: serial_convergence ...............   Passed    0.38 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Total Test time (real) =   0.40 sec

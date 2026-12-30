@@ -1,0 +1,44 @@
+Internal ctest changing into directory: ./build-simd-sanitize
+Test project ./build-simd-sanitize
+      Start  1: grid_index
+ 1/19 Test  #1: grid_index .......................   Passed    0.03 sec
+      Start  2: field_buffers
+ 2/19 Test  #2: field_buffers ....................   Passed    0.02 sec
+      Start  3: serial_pulse_and_stability
+ 3/19 Test  #3: serial_pulse_and_stability .......   Passed    0.02 sec
+      Start  4: serial_convergence
+ 4/19 Test  #4: serial_convergence ...............   Passed    0.36 sec
+      Start  5: temporal_blocks
+ 5/19 Test  #5: temporal_blocks ..................   Passed    0.20 sec
+      Start  6: blocked_convergence
+ 6/19 Test  #6: blocked_convergence ..............   Passed    0.36 sec
+      Start  7: simd_field
+ 7/19 Test  #7: simd_field .......................   Passed    0.18 sec
+      Start  8: convergence_scalar
+ 8/19 Test  #8: convergence_scalar ...............   Passed    0.37 sec
+      Start  9: convergence_auto256
+ 9/19 Test  #9: convergence_auto256 ..............   Passed    0.37 sec
+      Start 10: convergence_avx2
+10/19 Test #10: convergence_avx2 .................   Passed    0.19 sec
+      Start 11: convergence_avx2_blocked8
+11/19 Test #11: convergence_avx2_blocked8 ........   Passed    0.19 sec
+      Start 12: convergence_blocked8
+12/19 Test #12: convergence_blocked8 .............   Passed    0.37 sec
+      Start 13: convergence_auto256_blocked8
+13/19 Test #13: convergence_auto256_blocked8 .....   Passed    0.38 sec
+      Start 14: simd_reference
+14/19 Test #14: simd_reference ...................   Passed    0.87 sec
+      Start 15: workset_tail
+15/19 Test #15: workset_tail .....................   Passed    0.02 sec
+      Start 16: roof_compute
+16/19 Test #16: roof_compute .....................   Passed    0.02 sec
+      Start 17: roof_stream_odd
+17/19 Test #17: roof_stream_odd ..................   Passed    0.02 sec
+      Start 18: roof_stream_even
+18/19 Test #18: roof_stream_even .................   Passed    0.02 sec
+      Start 19: roof_records
+19/19 Test #19: roof_records .....................   Passed    0.17 sec
+
+100% tests passed, 0 tests failed out of 19
+
+Total Test time (real) =   4.15 sec

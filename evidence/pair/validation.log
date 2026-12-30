@@ -1,0 +1,132 @@
+Heat2D | H113-H114 | 3fa9eb1 | WSL2 Ubuntu 24.04 | 2026-12-29
+Tue Dec 29 12:24:56 CST 2026
+6.18.33.2-microsoft-standard-WSL2
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.28.3
+mpirun (Open MPI) 4.1.6
+3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0] 2.5.5 3.11.2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+Serial solver, logical CPU 8, core 4, siblings 8-9. No frequency lock.
+Release -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+Python 3.12.3, NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2, OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=1.
+Timed and clean Release SHA-256: 4b17fa3c72b00873f3205148e4cf0d5ca50779316b5fc02dd5b693e5ba952833
+Whole advance including setup, factorization, 32 time steps, cleanup. No output or diagnostic passes.
+Original and transpose audited, one warmup, 18 balanced rounds (odd design and reversed rows).
+Timed solves matched both buffers exactly and reproduced total iterations and worst true residual.
+[case starts, intervals/axis and layout]
+12:24:57 24 uniform
+12:25:02 24 first
+12:25:19 24 last
+12:25:37 24 cross
+12:25:50 24 inner-even
+12:26:04 24 inner-odd
+12:26:20 24 ends
+12:26:38 24 split
+12:26:54 24 adjacent
+12:27:08 48 first
+12:28:51 48 last
+Tue Dec 29 12:30:51 CST 2026
+
+[nine-method main audit]
+11 cases, 1782 timings, 3168 audited steps
+error 0.002923811040616453
+node 3.761625658903586e-15
+region 2.1429824463771424e-14
+global 4.2561327676800214e-14
+cumulative 8.836234153229705e-13
+residual 9.99227664480259e-14
+field_delta 5.441758155200205e-12
+transpose_delta 1.1035616864774056e-12
+spectral_delta 2.7343016739678205e-11
+rotation_delta 3.679057059002844e-12
+max error spread 6.238343175368755e-12
+
+[54 one-iteration checks]
+['N:-.5', 'R:3:21', 'N:.75', 'R:1:19'], 9 methods on both axes, max first-step error 1.06581e-14
+['D:20', 'N:-.5', 'D:20', 'R:1:21'], 9 methods on both axes, max first-step error 7.10543e-15
+['N:0', 'D:20', 'N:0', 'D:20'], 9 methods on both axes, max first-step error 7.10543e-15
+
+[2925 dense comparisons + five two-layer transpose pairs]
+jacobi: 81 boundary patterns + zero RHS: max error 1.52665e-11, max reconstructed relative residual 7.50949e-13
+none: 81 boundary patterns + zero RHS: max error 3.55482e-12, max reconstructed relative residual 9.91078e-13
+line-x: 81 boundary patterns + zero RHS: max error 2.90822e-11, max reconstructed relative residual 9.43973e-13
+line-y: 81 boundary patterns + zero RHS: max error 1.49893e-11, max reconstructed relative residual 8.16101e-13
+line-add: 81 boundary patterns + zero RHS: max error 1.73419e-11, max reconstructed relative residual 9.77801e-13
+line-xyx: 81 boundary patterns + zero RHS: max error 1.83103e-11, max reconstructed relative residual 9.90643e-13
+line-yxy: 81 boundary patterns + zero RHS: max error 2.33871e-11, max reconstructed relative residual 9.89248e-13
+block-xy: 81 boundary patterns + zero RHS: max error 2.87996e-11, max reconstructed relative residual 9.89732e-13
+block-auto: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.93653e-13
+line-x vs transposed line-y, both layers: max difference 0, max reconstructed relative residual 1.59484e-15
+line-xyx vs transposed line-yxy, both layers: max difference 0, max reconstructed relative residual 6.542e-14
+line-add vs transposed line-add, both layers: max difference 0, max reconstructed relative residual 1.22824e-13
+block-xy vs transposed block-xy, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+block-auto vs transposed block-auto, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+
+[samples.csv, block-auto, 198 rows]
+error 0.0029238110360396696
+residual 9.958128630672318e-14
+node 1.809512078001058e-15
+region 1.205774496622688e-14
+global 1.2962676301342821e-14
+cumulative 2.976253683610597e-13
+spectral_delta 2.7343016739678205e-11
+field_delta 3.948008586718288e-12
+transpose_delta 1.3322676295501878e-15
+rotation_delta 1.7719159473017498e-13
+
+[balance.csv, all, 45 rows]
+max_node 1.2149873629700627e-14
+max_region 2.7324300770732673e-14
+max_step 3.6512459722359836e-14
+max_cumulative 9.162939504370193e-13
+
+[balance.csv, block-auto, 5 rows]
+max_node 1.2149873629700627e-14
+max_region 1.4092255567605284e-14
+max_step 2.2218338280310945e-14
+max_cumulative 4.752856094802915e-13
+
+[axis pairing vs scipy.optimize.linear_sum_assignment, 22 axes]
+max relative objective difference 2.220446049250313e-16
+
+[clean replay]
+cmp OK: timed binary, samples, history, axis pairings, summary, comparison.png.
+cmp OK: nine individual balance tables and independent first PCG update results.
+Quick last-layout run produced 9 rows; block-auto two-layer material example:
+unknowns=12 nnz=46 iterations=110 max_iterations=11 max_relative_residual=3.0265583755632687e-16
+
+[compiler diagnostic]
+GCC 13.3 -O1 ASan+UBSan -Werror stopped on -Wmaybe-uninitialized inside
+optional::emplace (inlined vector destructor). Also reproduced with explicit
+nullopt. Plain -O1 and Release compiled. Debug check.sh now uses -Og, without
+suppressing any warning. Also checked -O1 -fno-inline with instrumentation.
+
+[Release serial]
+100% tests passed, 0 tests failed out of 56
+
+Total Test time (real) =  15.47 sec
+
+[Release serial without Python]
+100% tests passed, 0 tests failed out of 47
+
+Total Test time (real) =   1.25 sec
+
+[Release OpenMP+MPI, SIMD OFF]
+100% tests passed, 0 tests failed out of 264
+
+Total Test time (real) = 273.26 sec
+
+[ASan/UBSan -Og packed OFF, detect_leaks=1]
+100% tests passed, 0 tests failed out of 56
+
+Total Test time (real) =  84.52 sec
+
+[ASan/UBSan -O1 -fno-inline packed OFF, detect_leaks=1]
+100% tests passed, 0 tests failed out of 56
+
+Total Test time (real) =  77.78 sec
+
+[scripts/check.sh -Og packed ON ASan/UBSan, detect_leaks=1]
+100% tests passed, 0 tests failed out of 56
+
+Total Test time (real) = 113.13 sec

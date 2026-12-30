@@ -1,0 +1,128 @@
+Heat2D H53 / H54, 2026-12-26 on Ubuntu 24.04 WSL2, Windows Balanced
+Source and measured evidence c964821, base b01750f. Fixed front CPUs, adaptive-block8.
+Open MPI 4.1.6, g++ 13.3, -O3 -DNDEBUG -ffp-contract=off, explicit SIMD off for timing.
+Before capture: six-case full run with two-layer serial comparison and independent position checks.
+All benchmark queues ran before the following regression, clean archive and DST-I checks.
+
+Release MPI + OpenMP
+39/93 Test #39: hybrid_adaptive-block8_verify ....   Passed    0.87 sec
+46/93 Test #46: hybrid_position_sine .............   Passed    1.81 sec
+47/93 Test #47: hybrid_wave_2x2 ..................   Passed    7.72 sec
+48/93 Test #48: hybrid_wave_2x3 ..................   Passed    1.63 sec
+49/93 Test #49: hybrid_wave_3x2 ..................   Passed    1.74 sec
+50/93 Test #50: hybrid_wave_2x4 ..................   Passed    1.72 sec
+60/93 Test #60: hybrid_timing_pair ...............   Passed    1.80 sec
+67/93 Test #67: hybrid_timing_round ..............   Passed    0.85 sec
+69/93 Test #69: hybrid_reference .................   Passed  145.26 sec
+71/93 Test #71: hybrid_wave_records ..............   Passed    0.52 sec
+72/93 Test #72: hybrid_batch_records .............   Passed    0.21 sec
+73/93 Test #73: hybrid_warmup_records ............   Passed    0.40 sec
+74/93 Test #74: hybrid_isolation_records .........   Passed    1.12 sec
+75/93 Test #75: hybrid_recovery_records ..........   Passed    0.28 sec
+76/93 Test #76: hybrid_position_records ..........   Passed    1.50 sec
+77/93 Test #77: hybrid_front_records .............   Passed    1.01 sec
+100% tests passed, 0 tests failed out of 93
+Total Test time (real) = 259.24 sec
+
+Release MPI + OpenMP + SIMD targeted
+1/9 Test #39: hybrid_adaptive-block8_verify ....   Passed    0.89 sec
+2/9 Test #46: hybrid_position_sine .............   Passed    1.43 sec
+3/9 Test #67: hybrid_timing_round ..............   Passed    1.00 sec
+4/9 Test #72: hybrid_batch_records .............   Passed    0.28 sec
+5/9 Test #73: hybrid_warmup_records ............   Passed    0.41 sec
+6/9 Test #74: hybrid_isolation_records .........   Passed    1.17 sec
+7/9 Test #75: hybrid_recovery_records ..........   Passed    0.30 sec
+8/9 Test #76: hybrid_position_records ..........   Passed    1.46 sec
+9/9 Test #77: hybrid_front_records .............   Passed    1.06 sec
+100% tests passed, 0 tests failed out of 9
+Total Test time (real) =   8.01 sec
+
+Debug ASan + UBSan targeted, detect_leaks=0 halt_on_error=1
+1/9 Test #39: hybrid_adaptive-block8_verify ....   Passed    1.04 sec
+2/9 Test #46: hybrid_position_sine .............   Passed    2.38 sec
+3/9 Test #67: hybrid_timing_round ..............   Passed    2.39 sec
+4/9 Test #72: hybrid_batch_records .............   Passed    0.27 sec
+5/9 Test #73: hybrid_warmup_records ............   Passed    0.38 sec
+6/9 Test #74: hybrid_isolation_records .........   Passed    1.11 sec
+7/9 Test #75: hybrid_recovery_records ..........   Passed    0.27 sec
+8/9 Test #76: hybrid_position_records ..........   Passed    1.53 sec
+9/9 Test #77: hybrid_front_records .............   Passed    0.99 sec
+100% tests passed, 0 tests failed out of 9
+Total Test time (real) =  10.37 sec
+
+Clean archive c964821 Release targeted
+1/15 Test #39: hybrid_adaptive-block8_verify ....   Passed    1.06 sec
+2/15 Test #46: hybrid_position_sine .............   Passed    1.40 sec
+3/15 Test #60: hybrid_timing_pair ...............   Passed    1.62 sec
+4/15 Test #67: hybrid_timing_round ..............   Passed    0.89 sec
+6/15 Test #71: hybrid_wave_records ..............   Passed    0.50 sec
+7/15 Test #72: hybrid_batch_records .............   Passed    0.21 sec
+8/15 Test #73: hybrid_warmup_records ............   Passed    0.34 sec
+9/15 Test #74: hybrid_isolation_records .........   Passed    1.25 sec
+10/15 Test #75: hybrid_recovery_records ..........   Passed    0.26 sec
+11/15 Test #76: hybrid_position_records ..........   Passed    1.45 sec
+12/15 Test #77: hybrid_front_records .............   Passed    1.10 sec
+100% tests passed, 0 tests failed out of 15
+Total Test time (real) =  11.57 sec
+Matched evidence/hybrid-batch/cases.csv
+Matched evidence/hybrid-batch/groups.csv
+Matched evidence/hybrid-batch/jobs.csv
+Matched evidence/hybrid-batch/pairs.csv
+Matched evidence/hybrid-batch/summary.csv
+Matched evidence/hybrid-batch/effects.csv
+Matched evidence/hybrid-batch/batch.png
+
+Release, SIMD, ASan + UBSan and clean Release live tests
+4094x513 96 steps 4x2: 12 distinct layers, 8 solves, clocks, CPUs and both layers matched
+Rejected three invalid ranges and corrupt or truncated second layers
+
+Queue records and corruption tests
+test_boundaries (__main__.BatchRecords.test_boundaries) ... ok
+test_corruption (__main__.BatchRecords.test_corruption) ... ok
+test_pairs_and_phases (__main__.BatchRecords.test_pairs_and_phases) ... ok
+test_replay (__main__.BatchRecords.test_replay) ... ok
+test_schedule (__main__.BatchRecords.test_schedule) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.056s
+
+OK
+
+Independent SciPy 1.18.1 DST-I, Release and clean Release
+2048x2048 case=1 step=96 max_abs_diff=5.77315973e-15
+2048x2048 case=1 step=95 max_abs_diff=5.55111512e-15
+2048x2048 case=2 step=96 max_abs_diff=5.77315973e-15
+2048x2048 case=2 step=95 max_abs_diff=5.77315973e-15
+2048x2048 case=3 step=96 max_abs_diff=5.55111512e-15
+2048x2048 case=3 step=95 max_abs_diff=5.55111512e-15
+2048x2048 case=4 step=96 max_abs_diff=5.32907052e-15
+2048x2048 case=4 step=95 max_abs_diff=5.55111512e-15
+2048x2048 case=5 step=96 max_abs_diff=5.55111512e-15
+2048x2048 case=5 step=95 max_abs_diff=5.77315973e-15
+2048x2048 case=6 step=96 max_abs_diff=5.77315973e-15
+2048x2048 case=6 step=95 max_abs_diff=5.77315973e-15
+A-H static and A-J migration checks on Release
+A 0 2 4 6 8 10 12 14 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+B 4 6 8 10 12 14 0 2 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+C 8 10 12 14 0 2 4 6 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+D 12 14 0 2 4 6 8 10 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+E 2 0 6 4 10 8 14 12 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+F 6 4 10 8 14 12 2 0 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+G 10 8 14 12 2 0 6 4 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+H 14 12 2 0 6 4 10 8 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+4094x513 96 steps A-J masks and both layers matched
+Serial convergence CSV, last row
+128,2048,7.62939453125e-06,0.015625,5.6870462027402979e-06,2.00015708011441
+
+432 cases, two-layer max abs differences = 0.
+
+Independent NumPy 2.5.5 replay, 24 blocks, 72 queues, 240 jobs, 432 double-layer exact checks.
+max attempts, pre_busy, pre_peak, other_busy, swap: [2.         0.01240196 0.03921569 0.02600872 0.        ]
+B 1 median/p90 [7808.671525  8123.4959214] without check median 6944.394322 mean lifetime 4683.078306916666
+medians split into four balanced rounds [7760.673297 7838.75472  7731.081043 7989.120195]
+B 2 median/p90 [5416.3143845 5624.2155441] without check median 4606.5060985 mean lifetime 2332.972181333333
+medians split into four balanced rounds [5370.10817   5392.926399  5320.6179035 5592.9151995]
+B 6 median/p90 [3927.179648  4149.4325611] without check median 3128.952435 mean lifetime 781.9018302916667
+medians split into four balanced rounds [3908.9299485 3912.688499  3768.2567035 3993.5570945]
+Queue sums, case and job durations, quantiles, order, speedups, wins and leave-one-block results matched.
+B6 faster than B2 24 of 24

@@ -1,0 +1,64 @@
+2026-12-26 | Hybrid diagnostics | engine 3dc5022 | WSL2 Ubuntu 24.04
+Release, GCC 13.3.0 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+build-hybrid
+100% tests passed, 0 tests failed out of 37
+build-hybrid/full
+100% tests passed, 0 tests failed out of 68
+build-hybrid/mpi
+100% tests passed, 0 tests failed out of 14
+Hybrid Debug ASan+UBSan, leak detection disabled
+ 1/11 Test #19: hybrid_fields_1x2 ................   Passed    0.91 sec
+ 2/11 Test #20: hybrid_fields_2x1 ................   Passed    0.68 sec
+ 3/11 Test #21: hybrid_fields_2x4 ................   Passed    1.02 sec
+ 4/11 Test #22: hybrid_fields_3x2 ................   Passed    1.08 sec
+ 5/11 Test #23: hybrid_convergence ...............   Passed    1.23 sec
+ 6/11 Test #24: hybrid_split_verify ..............   Passed    1.18 sec
+ 7/11 Test #25: hybrid_overlap_verify ............   Passed    0.97 sec
+ 8/11 Test #26: hybrid_probe .....................   Passed    1.42 sec
+ 9/11 Test #28: hybrid_reference .................   Passed   27.81 sec
+10/11 Test #29: hybrid_diagnostics ...............   Passed    0.77 sec
+11/11 Test #30: hybrid_records ...................   Passed    0.19 sec
+100% tests passed, 0 tests failed out of 11
+Hybrid cases (independent Python):
+heat2d_hybrid --threads 2 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule split pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule overlap pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule split pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule overlap pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule split sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule overlap sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule split pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule overlap pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule split sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule overlap sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule split pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule overlap pulse 14 17 max_abs_diff 3.469446951953614e-18
+Convergence vs evidence/convergence.csv
+baseline ranks=2 identical
+baseline ranks=3 identical
+baseline ranks=4 identical
+split ranks=2 identical
+split ranks=3 identical
+split ranks=4 identical
+overlap ranks=2 identical
+overlap ranks=3 identical
+overlap ranks=4 identical
+Raw data and scorecard
+rank records 2520
+barrier 120
+baseline 120
+halo 120
+overlap 120
+p_baseline 120
+p_overlap 120
+p_split 120
+split 120
+stream 120
+max error 0.0
+summary rows 72
+available event sources ['breakpoint', 'cpu', 'kprobe', 'msr', 'software', 'tracepoint', 'uprobe']

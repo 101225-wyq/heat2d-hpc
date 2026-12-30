@@ -1,0 +1,10 @@
+heat2d_mpi_overlap sha256=eb337ebf2ec8bfbc802ff00d73c598114e2628816b616467f77bb4bed2973aff
+auto256 whole_section=0 header_only=1 ymm_vmulpd=2
+0000000000012850 <heat2d::detail::auto256(heat2d::Field&, heat2d::Diffusion, int)>:
+12872:	0f 88 3f 76 ff ff    	js     9eb7 <heat2d::detail::auto256(heat2d::Field&, heat2d::Diffusion, int) [clone .cold]>
+12a8b:	c5 fd 59 c7          	vmulpd %ymm7,%ymm0,%ymm0
+12aa5:	c5 ed 59 d6          	vmulpd %ymm6,%ymm2,%ymm2
+auto256_rows whole_section=1 header_only=1 ymm_vmulpd=2
+0000000000012d10 <heat2d::detail::auto256_rows(heat2d::Field&, heat2d::Diffusion, int, int)>:
+12ecb:	c5 fd 59 c4          	vmulpd %ymm4,%ymm0,%ymm0
+12ee5:	c5 c5 59 fa          	vmulpd %ymm2,%ymm7,%ymm7

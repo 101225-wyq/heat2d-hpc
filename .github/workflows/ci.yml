@@ -1,0 +1,56 @@
+name: C++ verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    name: ${{ matrix.compiler }} / ${{ matrix.profile }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - compiler: g++
+            profile: serial
+          - compiler: clang++
+            profile: serial
+          - compiler: g++
+            profile: sanitize
+          - compiler: g++
+            profile: ${{ github.event_name == 'workflow_dispatch' && 'full' || 'parallel' }}
+    env:
+      CXX: ${{ matrix.compiler }}
+      OMP_DYNAMIC: 'false'
+      OMP_WAIT_POLICY: PASSIVE
+      OMPI_MCA_rmaps_base_oversubscribe: '1'
+      OMPI_MCA_hwloc_base_binding_policy: none
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install Ubuntu build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build g++ clang python3
+      - name: Install Open MPI
+        if: matrix.profile == 'parallel' || matrix.profile == 'full'
+        run: sudo apt-get install -y --no-install-recommends openmpi-bin libopenmpi-dev
+      - name: Configure, build and verify CTest results
+        run: python3 -B scripts/ci.py "${{ matrix.profile }}" --build build
+      - name: Check documentation, examples and VTK export
+        if: matrix.profile == 'serial' && matrix.compiler == 'g++'
+        run: |
+          python3 -B scripts/check_docs.py --build build
+          python3 -B scripts/examples.py --build build
+          python3 -B tests/vtk_export.py --build build
+      - name: Run the parallel example
+        if: matrix.profile == 'parallel' || matrix.profile == 'full'
+        run: python3 -B scripts/examples.py --build build --parallel

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Heat2D · 二维热传导求解器与并行性能验证</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#102b40;--mint:#007669;--orange:#b64a21;--muted:#475f72;--hair:#d5dfe3}
+body{margin:0;background:#e7ecef;color:var(--ink);font:14.5px/1.55 Arial,'Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+article{width:210mm;height:296.8mm;margin:18px auto;background:white;padding:34px 48px;position:relative;break-after:page}
+article:last-child{break-after:auto}
+@media print{article{margin:0} body{background:white}}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+header{padding-bottom:8px;border-bottom:1px solid var(--hair);font-weight:bold;letter-spacing:.8px}
+.logo{font-size:21px;letter-spacing:-.5px;color:var(--ink)}.logo b{color:var(--mint)}
+footer{position:absolute;bottom:31px;left:50px;right:50px;padding-top:10px;border-top:1px solid var(--hair)}
+h1,h2,h3,p{margin:0}h1{font-size:32px;line-height:1.3;margin:17px 0 6px;letter-spacing:.1px}
+.lead{font-size:15.6px;line-height:1.55;color:var(--muted)}
+article+article td,article+article th{padding:3.5px 8px} article+article .ref{font-size:12px;line-height:1.42}h2{font-size:19px;line-height:1.38;margin:16px 0 6px}h2 span{font:700 15px Arial;color:var(--mint);margin-right:11px}
+p{margin-bottom:7px}code{font:14px Consolas,monospace}
+.math{background:#102b40;color:white;font:18px/1.7 Georgia,'Times New Roman',serif;letter-spacing:.1px;padding:12px 18px;margin:12px 0 8px;border-left:5px solid #00a895}
+small,.small{font-size:13px;color:var(--muted);line-height:1.55}
+.split{display:grid;grid-template-columns:205px 1fr;gap:24px;align-items:center}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14.5px;line-height:1.45}
+th{color:var(--muted);font-size:13px;font-weight:bold;background:#f0f5f6}
+td,th{border-bottom:1px solid var(--hair);padding:5px 8px}
+td:first-child,th:first-child{text-align:left}td{font-family:Arial,'Microsoft YaHei',sans-serif}
+em{font-style:normal;color:var(--mint);font-weight:bold} strong{color:var(--orange)}
+aside{background:#edf6f4;padding:11px 17px;margin-top:12px;line-height:1.55}
+aside h3{font-size:16px;color:#006455;margin-bottom:4px}
+aside p:last-child{margin-bottom:0}
+.ref{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+.chart{display:grid;grid-template-columns:362px 1fr;gap:20px;margin-top:10px;align-items:center}
+.chart p{font-size:14px;line-height:1.5}
+svg{display:block;width:100%;font-family:Arial,'Microsoft YaHei','Noto Sans CJK SC',sans-serif;fill:var(--ink)}
+.heat{display:grid;grid-template-columns:repeat(5,36px);gap:3px;justify-content:center;margin:0 0 6px}
+.heat i{background:#e8eff2;height:34px;display:grid;place-items:center;font:12px Arial;color:#445e71;border-radius:3px}
+.heat .hot{color:#fff;background:#b4411b;font-weight:bold}
+.heat .warm{color:#6b2a0a;background:#ffcf99;font-weight:bold}
+.mid{text-align:center;font-size:12.5px;color:var(--muted)}
+</style>
+<article>
+<header><div class="logo">Heat<b>2D</b></div><div>技术报告　/　数值方法与验证　　　2026.12</div></header>
+<h1>二维热扩散求解器如何验证每一步？</h1>
+<p class="lead">在单位方形上求解无热源、常扩散系数的瞬态热传导。四边温度固定为零。先用脉冲检查一步更新，再用正弦解析解检验误差随网格加密的变化。</p>
+<h2><span>01</span>从五点差分到双缓冲</h2>
+<p>对 ∂u/∂t = α∇²u，取 α = 1。时间用前向 Euler，空间用二阶中心差分。C 表示中心，W、E、N、S 表示四邻。系数 rₓ = αΔt / Δx²，rᵧ = αΔt / Δy²。</p>
+<div class="math">u<sub>C</sub><sup>k+1</sup> = (1 − 2r<sub>x</sub> − 2r<sub>y</sub>) u<sub>C</sub><sup>k</sup> + r<sub>x</sub> (u<sub>W</sub><sup>k</sup> + u<sub>E</sub><sup>k</sup>) + r<sub>y</sub> (u<sub>N</sub><sup>k</sup> + u<sub>S</sub><sup>k</sup>)</div>
+<p>当 rₓ + rᵧ ≤ 1/2 时，各权重非负。C++17 用两个连续的 double 数组按行存储温度。一步只读旧场、只写新场，完成后交换缓冲。这样遍历顺序不会改变相邻点读到的时间层。</p>
+<h2><span>02</span>手算检查局部更新，解析解检查全场误差</h2>
+<div class="split">
+<div><div class="heat">
+<i>0</i><i>0</i><i>0</i><i>0</i><i>0</i>
+<i>0</i><i>0</i><i class="warm">0.125</i><i>0</i><i>0</i>
+<i>0</i><i class="warm">0.125</i><i class="hot">0.5</i><i class="warm">0.125</i><i>0</i>
+<i>0</i><i>0</i><i class="warm">0.125</i><i>0</i><i>0</i>
+<i>0</i><i>0</i><i>0</i><i>0</i><i>0</i>
+</div><div class="mid">图 1　5 × 5 节点的脉冲单步解</div></div>
+<div>
+<p>初值仅中心为 1。取 rₓ = rᵧ = 1/8，中心降至 0.5，四邻各升至 0.125。<br>正弦例在 t = 1/64 与 sin(πx) sin(πy) exp(−2π²t) 逐点比较。</p>
+<table>
+<tr><th>区间数 N</th><th>步数</th><th>最大绝对误差</th><th>观测阶</th></tr>
+<tr><td>16</td><td>32</td><td>3.64805 × 10⁻⁴</td><td>—</td></tr>
+<tr><td>32</td><td>128</td><td>9.10423 × 10⁻⁵</td><td>2.00252</td></tr>
+<tr><td>64</td><td>512</td><td>2.27507 × 10⁻⁵</td><td>2.00063</td></tr>
+<tr><td>128</td><td>2048</td><td>5.68705 × 10⁻⁶</td><td><em>2.00016</em></td></tr>
+</table>
+</div></div>
+<p style="margin-top:12px">取 h = 1/N，Δt = h²/8。间距减半时，步长和最大误差均约缩为四分之一。观测阶为 log₂(E<sub>N</sub> / E<sub>2N</sub>)。<em>联合细化呈二阶，时间离散本身仍为一阶。</em></p>
+<h2><span>03</span>在分区交界处检查两个时间层</h2>
+<p>OpenMP 按行分工，在更新完整个时间层后同步。MPI 按行分区，每步用幽灵行接收邻居数据。在分区末行加扰动，分别回收新旧场的自有行。1 至 16 进程共六档，覆盖单行分区、余数分配和向量尾部。17,280 组与标量核的全场最大差为 0，验收阈值为 10⁻¹²。</p>
+<aside><h3>排错记录　为何二进制里找不到向量化函数？</h3>
+<p>反汇编检查曾在整个函数段排除含 <code>[clone</code> 的文本。主函数内部有一条跳往冷分支的指令，也被一并排除。改为只检查符号标题，同一二进制的主函数命中数从 0 变为 1，确认两条使用 YMM 寄存器的 <code>vmulpd</code>。回归测试还要求缺失或重复定义时明确报错。</p></aside>
+<div class="ref">复核　evidence/pulse.csv　·　evidence/convergence.csv　·　evidence/overlap/fields.log　·　evidence/v1/symbols.txt</div>
+<footer><b>Heat2D　/　C++17 · OpenMP · MPI · SIMD</b><span>求解器基线　c19bd9a　　　01 / 02</span></footer>
+</article>
+<article>
+<header><div class="logo">Heat<b>2D</b></div><div>技术报告　/　性能对照与决策　　　2026.12</div></header>
+<h1>提前计算内部行，能缩短多少时间？</h1>
+<p class="lead">先用同批优化串行解衡量强扩展，再固定进程数、计算顺序和向量宽度，只移动 MPI 等待位置。比较两组实验，区分整体加速与提前计算的收益。</p>
+<h2><span>01</span>固定总网格，比较 OpenMP 与 MPI</h2>
+<table>
+<tr><th>内部点 / 步数</th><th>串行 ms</th><th>OpenMP ms</th><th>MPI ms</th><th>OpenMP S / E</th><th>MPI S / E</th></tr>
+<tr><td>1024² / 192</td><td>194.73</td><td>26.73</td><td>30.96</td><td><em>7.29×</em> / 45.5%</td><td>6.29× / 39.3%</td></tr>
+<tr><td>2048² / 48</td><td>183.68</td><td>48.46</td><td>48.79</td><td>3.79× / 23.7%</td><td>3.76× / 23.5%</td></tr>
+<tr><td>3072² / 24</td><td>200.43</td><td>107.43</td><td>92.27</td><td>1.87× / 11.7%</td><td>2.17× / 13.6%</td></tr>
+</table>
+<div class="small" style="margin-top:7px">串行用 auto256_blocked8，OpenMP 用 omp_simd_local，MPI 用 mpi_simd。<br>并行用 16 线程或 16 进程。加速比 S = T串行 / T并行，效率 E = S / 16。按行比较，跨行步数不同。</div>
+<div class="chart">
+<div>
+<svg viewBox="0 0 362 175" role="img" aria-label="1024² 强扩展，MPI 从八进程至十六进程的加速比下降">
+<g stroke="#d5dfe3"><path d="M29 16H337 M29 49H337 M29 82H337 M29 115H337 M29 148H337"/></g>
+<g font-size="12" fill="#475f72" text-anchor="end"><text x="21" y="20">8×</text><text x="21" y="53">6×</text><text x="21" y="86">4×</text><text x="21" y="119">2×</text><text x="21" y="152">0</text></g>
+<g text-anchor="middle" font-size="12"><text x="39" y="165">1</text><text x="110" y="165">2</text><text x="181" y="165">4</text><text x="252" y="165">8</text><text x="323" y="165">16</text></g>
+<path d="M39 130.9L110 112.4 181 83.6 252 61.7 323 27.8" fill="none" stroke="#007669" stroke-width="3.2"/>
+<g fill="#007669"><circle cx="39" cy="130.9" r="4"/><circle cx="110" cy="112.4" r="4"/><circle cx="181" cy="83.6" r="4"/><circle cx="252" cy="61.7" r="4"/><circle cx="323" cy="27.8" r="4"/><text x="234" y="12" font-weight="bold" font-size="13">OpenMP</text></g>
+<path d="M39 131.5L110 118.6 181 91.2 252 32.8 323 44.2" fill="none" stroke="#b64a21" stroke-width="3" stroke-dasharray="7 3"/>
+<g fill="#b64a21"><path d="M35 127.5h8v8h-8z M106 114.6h8v8h-8z M177 87.2h8v8h-8z M248 28.8h8v8h-8z M319 40.2h8v8h-8z"/><text x="300" y="64" font-size="13" font-weight="bold">MPI</text></g>
+</svg><div class="mid">图 2　1024² 的加速比随线程数或进程数变化</div></div>
+<div><p>在 1024² 主测中，MPI 从 8 增到 16 进程，中位数从 27.89 升至 30.96 ms。两组范围为 26.38～41.36 和 26.74～34.50 ms，有重叠。</p><p>每进程的计算量减半，交换行宽不变。若等待限制了扩展，提前计算能否缩短总时间？</p></div>
+</div>
+<h2><span>02</span>同样的四个请求，改变等待时机</h2>
+<p>固定 1024²、16 进程、384 步。三种非阻塞路径都先发起两收两发。除本地首末行外，其余行只读已有的旧场数据，可在 Waitall 之前更新。</p>
+<table>
+<tr><th>通信顺序</th><th style="text-align:left">推进顺序</th><th>中位数 ms</th><th>五次范围 ms</th></tr>
+<tr><td>blocking</td><td style="text-align:left">两次 Sendrecv 后整块更新</td><td>60.63</td><td>58.75～64.14</td></tr>
+<tr><td>immediate</td><td style="text-align:left">立即等待，整块更新</td><td>52.39</td><td>49.81～57.47</td></tr>
+<tr><td>split</td><td style="text-align:left">先等待，再算内部行和首末行</td><td>52.56</td><td>49.97～56.90</td></tr>
+<tr><td>overlap</td><td style="text-align:left">先算内部行，等待后补首末行</td><td><em>48.41</em></td><td>45.94～51.31</td></tr>
+</table>
+<aside><h3>决策　默认保留 Sendrecv，重叠作为可选路径</h3>
+<p>相对 blocking，加速比为 1.252。固定行序对比 split，单独移动等待位置使总时间缩短约 <em>7.9%</em>。2048²、16 进程、96 步另做五批，split / overlap 为 0.969～1.090，中位数 1.014。收益随规模和批次变化，单机结论不能外推到集群。</p></aside>
+<div class="ref">测试环境　Ryzen 9 8945HX · WSL2 Ubuntu 24.04 · G++ 13.3 · Release -O3 · AVX2 · Open MPI 4.1.6<br>每核绑定一个工作线程或进程。预热 1 次，轮换顺序各测 5 次，计推进与必要通信。MPI 每次先取最慢进程，再取中位数。初始化、汇总和输出在计时外。数据见 evidence/unified/summary.csv 与 evidence/overlap/{confirm,focus}。</div>
+<footer><b>Heat2D　/　实测与复现</b><span>完整方法　docs/unified.md　·　docs/overlap.md　　　02 / 02</span></footer>
+</article>
+</html>

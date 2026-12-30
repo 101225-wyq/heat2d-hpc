@@ -1,0 +1,125 @@
+Heat2D H117-H118  |  adaptive  |  815b08078acc4544013f3e2c29f9c35f450078cf
+Tue Dec 29 13:36:38 CST 2026
+6.18.33.2-microsoft-standard-WSL2
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.28.3
+mpirun (Open MPI) 4.1.6
+3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0] 1.18.1 2.5.5 3.11.2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+Versions above in order: Python, SciPy, NumPy, Matplotlib
+Ubuntu 24.04 WSL2, CPU 8 (core 4, siblings 8-9), serial, one thread, no frequency lock
+Ninja Release -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+heat2d_direction SHA256 06f6c3cbc886947915ab02e5713c1d150f9fa890e40f0f70fdc3a41f3447e4b9  (measurement and clean Release identical)
+
+selector_run.py --cpu 8, one warmup + 18 Williams rounds per layout
+13:36:39 24 inner-odd
+13:36:46 24 adjacent
+13:36:56 24 triple
+13:37:09 28 scattered
+13:37:20 28 off-pair
+13:37:35 28 x-chain
+13:37:54 28 y-chain
+13:38:11 28 two-pairs
+13:38:27 28 four-chain
+13:38:49 28 x-extra
+13:39:13 28 weak-pair
+13:39:22 40 off-pair
+
+selector_verify.py, selector_report.py, independent two-layer fields
+12 cases, 1296 timings, 2304 audited steps
+error 0.0029977552242770322
+node 2.2344950898888227e-15
+region 1.3162211760083288e-14
+global 2.1948190446009493e-14
+cumulative 5.336235468257622e-13
+residual 9.994680040527272e-14
+field_delta 2.9609648066752925e-12
+transpose_delta 2.5703883466121624e-12
+spectral_delta 2.886579864025407e-11
+max error spread 1.4361845046551025e-12
+prior 3 of 3 best picks, median gap (%) -0.1375891599583512
+holdout 7 of 9 best picks, median gap (%) 2.1180959518554365
+Audit counts above refer to original orientation only. Another 2304 steps checked after transposition.
+
+profile and history/field checks: selector_verify.py, selector_report.py and selector_records.py
+Fixed candidates: block-auto, block-var, line-xyx, line-yxy. Diagnostic only: none.
+Selection includes cuts and decision. Decision is a subset. Units from program: ns.
+all sum medians (ms) {'none': 2635.2077985, 'block-auto': 1724.4703325, 'block-var': 1213.431245, 'line-xyx': 1369.638723, 'line-yxy': 1302.592498, 'adaptive': 930.0433205}
+best per layout 898.0665325 adaptive gap % 3.560625726802713 reduction vs block-var % 23.354263018008904
+iteration sums {'none': 35157, 'block-auto': 19147, 'block-var': 11922, 'line-xyx': 5418, 'line-yxy': 5448, 'adaptive': 6367}
+holdout sum medians (ms) {'none': 2243.1877250000002, 'block-auto': 1488.752681, 'block-var': 1036.382012, 'line-xyx': 1152.3383385, 'line-yxy': 1101.903924, 'adaptive': 798.809722}
+best per layout 766.545226 adaptive gap % 4.2090792435513835 reduction vs block-var % 22.923235568469135
+iteration sums {'none': 27955, 'block-auto': 15466, 'block-var': 9574, 'line-xyx': 4236, 'line-yxy': 4275, 'adaptive': 5048}
+24 inner-odd wins adaptive vs chosen / best, chosen vs best 9 9 0 paired median delta vs chosen ms -0.0005345
+24 adjacent wins adaptive vs chosen / best, chosen vs best 10 10 0 paired median delta vs chosen ms -0.237944
+24 triple wins adaptive vs chosen / best, chosen vs best 11 11 0 paired median delta vs chosen ms -0.2242545
+28 scattered wins adaptive vs chosen / best, chosen vs best 10 10 0 paired median delta vs chosen ms -0.4692515
+28 off-pair wins adaptive vs chosen / best, chosen vs best 7 7 0 paired median delta vs chosen ms 0.531606
+28 x-chain wins adaptive vs chosen / best, chosen vs best 12 12 0 paired median delta vs chosen ms -1.8311335
+28 y-chain wins adaptive vs chosen / best, chosen vs best 7 7 0 paired median delta vs chosen ms 0.713205
+28 two-pairs wins adaptive vs chosen / best, chosen vs best 10 10 0 paired median delta vs chosen ms -0.196073
+28 four-chain wins adaptive vs chosen / best, chosen vs best 11 11 0 paired median delta vs chosen ms -1.176554
+28 x-extra wins adaptive vs chosen / best, chosen vs best 9 5 5 paired median delta vs chosen ms 0.3835005
+28 weak-pair wins adaptive vs chosen / best, chosen vs best 7 0 0 paired median delta vs chosen ms 0.0744905
+40 off-pair wins adaptive vs chosen / best, chosen vs best 7 7 0 paired median delta vs chosen ms 0.289048
+
+material_balance implicit, 5 layouts x 200 steps per method, rtol=1e-15
+metric / max over all 11 methods / max adaptive
+max_node 1.2149873629700627e-14 1.2149873629700627e-14
+max_region 2.7324300770732673e-14 1.4092255567605284e-14
+max_step 3.6512459722359836e-14 2.2218338280310945e-14
+max_cumulative 9.162939504370193e-13 4.752856094802915e-13
+
+implicit_reference.py, rtol=1e-12, dense 11 x (81 x 4 + 1), 7 transpose pairs
+jacobi: 81 boundary patterns + zero RHS: max error 1.52665e-11, max reconstructed relative residual 7.50949e-13
+none: 81 boundary patterns + zero RHS: max error 3.55482e-12, max reconstructed relative residual 9.91078e-13
+line-x: 81 boundary patterns + zero RHS: max error 2.90822e-11, max reconstructed relative residual 9.43973e-13
+line-y: 81 boundary patterns + zero RHS: max error 1.49893e-11, max reconstructed relative residual 8.16101e-13
+line-add: 81 boundary patterns + zero RHS: max error 1.73419e-11, max reconstructed relative residual 9.77801e-13
+line-xyx: 81 boundary patterns + zero RHS: max error 1.83103e-11, max reconstructed relative residual 9.90643e-13
+line-yxy: 81 boundary patterns + zero RHS: max error 2.33871e-11, max reconstructed relative residual 9.89248e-13
+block-xy: 81 boundary patterns + zero RHS: max error 2.87996e-11, max reconstructed relative residual 9.89732e-13
+block-auto: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.93653e-13
+block-var: 81 boundary patterns + zero RHS: max error 7.33102e-12, max reconstructed relative residual 9.5563e-13
+adaptive: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.93653e-13
+line-x vs transposed line-y, both layers: max difference 0, max reconstructed relative residual 1.59484e-15
+line-xyx vs transposed line-yxy, both layers: max difference 0, max reconstructed relative residual 6.542e-14
+line-add vs transposed line-add, both layers: max difference 0, max reconstructed relative residual 1.22824e-13
+block-xy vs transposed block-xy, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+block-auto vs transposed block-auto, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+block-var vs transposed block-var, both layers: max difference 0, max reconstructed relative residual 4.45927e-14
+adaptive vs transposed adaptive, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+
+two_layer.csv 10 0.04 D:100 D:20 N:0 N:0 1e-13 2000 adaptive
+unknowns=12 nnz=46 iterations=110 max_iterations=11 max_relative_residual=3.0265583755632687e-16
+
+Clean archive. CMake flags and commands in docs/selector.md.
+Release serial -j5
+19/66 Test #19: implicit_selector ................   Passed    0.02 sec
+22/66 Test #24: selector_reject ..................   Passed    0.01 sec
+25/66 Test #18: implicit_balance_adaptive ........   Passed    0.16 sec
+28/66 Test #23: selector_fields ..................   Passed    0.29 sec
+35/66 Test #36: selector_records .................   Passed    0.43 sec
+100% tests passed, 0 tests failed out of 66
+Total Test time (real) =  20.10 sec
+Release serial -DCMAKE_DISABLE_FIND_PACKAGE_Python3=TRUE -j4
+100% tests passed, 0 tests failed out of 55
+Total Test time (real) =   1.58 sec
+Debug -Og ASan + UBSan detect_leaks=1 HEAT2D_NONUNIFORM_PACKED=OFF -j4
+100% tests passed, 0 tests failed out of 66
+Total Test time (real) = 107.67 sec
+Release HEAT2D_OPENMP=ON HEAT2D_MPI=ON -j22
+100% tests passed, 0 tests failed out of 274
+Total Test time (real) = 284.15 sec
+
+Clean build replay using the same timed samples, byte comparison
+PASS history.csv samples.csv summary.csv balance.csv
+PASS comparison.png regenerated from both summary tables with final label precision
+PASS legacy H113-H116 pair_report.py (pair and var modes)
+
+SHA256
+ed6407a7de24bbfe7ec69f28fd0f56d24cc7d02a34d34a63999c9b5765a948c0  balance.csv
+3ca918f3cb50196464dcc18c2dd9961490f433dff957f37370230cef9f4b7946  comparison.png
+fe15be163a6a86b77b8b18e909f910842fed162d9468e31a50c460c3d4232e54  history.csv
+89882a577c783b258ae94b7f46e58e1d3f4550d921b805385423913635c8691f  samples.csv
+57a04bda4e16717ebd7c9dd313b1f670828dc498f8f0594dd255735e339f8434  summary.csv

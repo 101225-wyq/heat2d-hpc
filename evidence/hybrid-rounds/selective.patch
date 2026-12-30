@@ -1,0 +1,53 @@
+diff --git a/src/mpi_hybrid.hpp b/src/mpi_hybrid.hpp
+index 4eb7c40..59aff93 100644
+--- a/src/mpi_hybrid.hpp
++++ b/src/mpi_hybrid.hpp
+@@ -28,7 +28,7 @@ inline bool init_funneled(int* argc, char*** argv)
+ enum class Schedule { baseline, local, linear, split, overlap, alternating, weighted, combined,
+                       adaptive_v1, expanded, adaptive_v2, step_budget, adaptive_v3, adaptive_v31,
+                       damped, wave, blend, early, tile4, tile8, front4, front8,
+-                      nonnegative, feedback, periodic, adaptive = periodic };
++                      nonnegative, feedback, periodic, selective, adaptive = selective };
+ // Keep the eight fixed modes in their original benchmark order.
+ inline constexpr std::array hybrid_modes{
+     Schedule::baseline, Schedule::local, Schedule::linear, Schedule::split,
+@@ -363,7 +363,8 @@ void adapt(Field& f, const Partition& part, Diffusion r, int steps, Hybrid plan,
+     const bool layout = adaptive::viable(static_cast<int>(part.counts.size()), team,
+                                          part.counts.back()/cols);
+     const bool reverse = adaptive::try_reverse(cols, part.counts.front()/cols, team);
+-    const bool feedback = plan.schedule == Schedule::feedback || plan.schedule == Schedule::periodic ||
++    const bool selective = plan.schedule == Schedule::selective;
++    const bool feedback = selective || plan.schedule == Schedule::feedback || plan.schedule == Schedule::periodic ||
+                           plan.schedule == Schedule::nonnegative;
+     const bool front = feedback || plan.schedule == Schedule::front4 || plan.schedule == Schedule::front8;
+     const bool early = front || plan.schedule == Schedule::early || plan.schedule == Schedule::tile4 ||
+@@ -530,14 +531,19 @@ void adapt(Field& f, const Partition& part, Diffusion r, int steps, Hybrid plan,
+                         run_blocks<true,4,true,true>(f, part, r, window, team, sample.data(), shift);
+                         collect();
+                         count -= window;
+-                        const int next = adaptive::feedback_shift(part.owned,shift,
++                        int next = adaptive::feedback_shift(part.owned,shift,
+                             sample[0].compute,sample[1].compute,sample[0].exchange,
+                             plan.schedule != Schedule::nonnegative);
++                        // Avoid moving a nearly balanced interface. End
++                        // the feedback loop when the slowdown disappears.
++                        const int share = (part.owned+1)/2;
++                        const bool recovered = selective && next > -share/8;
++                        if (recovered) next = d.shift;
+                         if (plan.splits)
+                             plan.splits->push_back({window,shift,next,sample[0].compute,
+                                                     sample[1].compute,sample[0].exchange});
+                         shift = next;
+-                        if (plan.schedule != Schedule::periodic) break;
++                        if (recovered || (!selective && plan.schedule != Schedule::periodic)) break;
+                         window = 4;
+                     }
+                 }
+@@ -585,6 +591,7 @@ inline void advance_partition(Field& f, const Partition& part, Diffusion r,
+     case Schedule::tile4:
+     case Schedule::nonnegative:
+     case Schedule::feedback:
++    case Schedule::selective:
+     case Schedule::periodic:
+     case Schedule::front4:
+     case Schedule::front8:

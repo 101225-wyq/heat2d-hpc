@@ -1,0 +1,270 @@
+Heat2D 2026-12-26 / Ubuntu 24.04 WSL2 / 0cef8f5 timing / 603247e cap / 7724afc replay
+GCC 13.3, Open MPI 4.1.6, OpenMP, -ffp-contract=off (Release). See docs/hybrid-front.md.
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+
+Release MPI+OpenMP
+24/87 Test #24: hybrid_block8_adjust .............   Passed    1.12 sec
+32/87 Test #32: hybrid_adaptive-v1_verify ........   Passed    1.11 sec
+33/87 Test #33: hybrid_adaptive-v2_verify ........   Passed    1.01 sec
+34/87 Test #34: hybrid_adaptive-v3_verify ........   Passed    1.18 sec
+35/87 Test #35: hybrid_adaptive-v3.1_verify ......   Passed    1.16 sec
+36/87 Test #36: hybrid_adaptive-v3.2_verify ......   Passed    1.11 sec
+37/87 Test #37: hybrid_adaptive-v3.3_verify ......   Passed    1.18 sec
+38/87 Test #38: hybrid_adaptive-once_verify ......   Passed    1.15 sec
+39/87 Test #39: hybrid_adaptive-block8_verify ....   Passed    1.33 sec
+40/87 Test #40: hybrid_adaptive_verify ...........   Passed    1.16 sec
+44/87 Test #44: hybrid_cadence_2x2 ...............   Passed    4.74 sec
+45/87 Test #45: hybrid_cadence_3x2 ...............   Passed    4.40 sec
+46/87 Test #46: hybrid_wave_2x2 ..................   Passed    9.18 sec
+47/87 Test #47: hybrid_wave_2x3 ..................   Passed    1.56 sec
+48/87 Test #48: hybrid_wave_3x2 ..................   Passed    1.97 sec
+49/87 Test #49: hybrid_wave_2x4 ..................   Passed    1.57 sec
+50/87 Test #50: hybrid_adaptive_policy ...........   Passed    0.01 sec
+51/87 Test #51: hybrid_adaptive_1x2 ..............   Passed    1.96 sec
+52/87 Test #52: hybrid_adaptive_2x1 ..............   Passed    1.21 sec
+53/87 Test #53: hybrid_adaptive_2x4 ..............   Passed    6.66 sec
+54/87 Test #54: hybrid_adaptive_3x2 ..............   Passed   11.38 sec
+55/87 Test #55: hybrid_adaptive_4x2 ..............   Passed    5.63 sec
+56/87 Test #56: hybrid_cadence_time ..............   Passed    0.78 sec
+57/87 Test #57: hybrid_cap_pair ..................   Passed    0.73 sec
+58/87 Test #58: hybrid_cap_adjust ................   Passed    0.88 sec
+59/87 Test #59: hybrid_timing_pair ...............   Passed    1.46 sec
+64/87 Test #64: hybrid_adaptive_probe ............   Passed    1.00 sec
+66/87 Test #66: hybrid_timing_round ..............   Passed    1.17 sec
+68/87 Test #68: hybrid_reference .................   Passed  186.67 sec
+70/87 Test #70: hybrid_wave_records ..............   Passed    0.44 sec
+71/87 Test #71: hybrid_front_records .............   Passed    0.60 sec
+72/87 Test #72: hybrid_cadence_records ...........   Passed    0.21 sec
+77/87 Test #77: hybrid_adaptive_records ..........   Passed    0.36 sec
+100% tests passed, 0 tests failed out of 87
+Total Test time (real) = 296.10 sec
+
+Release MPI+OpenMP+SIMD
+24/118 Test  #24: hybrid_block8_adjust .............   Passed    1.13 sec
+32/118 Test  #32: hybrid_adaptive-v1_verify ........   Passed    1.11 sec
+33/118 Test  #33: hybrid_adaptive-v2_verify ........   Passed    1.14 sec
+34/118 Test  #34: hybrid_adaptive-v3_verify ........   Passed    1.07 sec
+35/118 Test  #35: hybrid_adaptive-v3.1_verify ......   Passed    0.96 sec
+36/118 Test  #36: hybrid_adaptive-v3.2_verify ......   Passed    1.37 sec
+37/118 Test  #37: hybrid_adaptive-v3.3_verify ......   Passed    1.22 sec
+38/118 Test  #38: hybrid_adaptive-once_verify ......   Passed    1.12 sec
+39/118 Test  #39: hybrid_adaptive-block8_verify ....   Passed    1.07 sec
+40/118 Test  #40: hybrid_adaptive_verify ...........   Passed    1.06 sec
+44/118 Test  #44: hybrid_cadence_2x2 ...............   Passed    5.50 sec
+45/118 Test  #45: hybrid_cadence_3x2 ...............   Passed    4.27 sec
+46/118 Test  #46: hybrid_wave_2x2 ..................   Passed   11.51 sec
+47/118 Test  #47: hybrid_wave_2x3 ..................   Passed    1.19 sec
+48/118 Test  #48: hybrid_wave_3x2 ..................   Passed    1.84 sec
+49/118 Test  #49: hybrid_wave_2x4 ..................   Passed    1.39 sec
+50/118 Test  #50: hybrid_adaptive_policy ...........   Passed    0.01 sec
+51/118 Test  #51: hybrid_adaptive_1x2 ..............   Passed    1.47 sec
+52/118 Test  #52: hybrid_adaptive_2x1 ..............   Passed    0.86 sec
+53/118 Test  #53: hybrid_adaptive_2x4 ..............   Passed    3.34 sec
+54/118 Test  #54: hybrid_adaptive_3x2 ..............   Passed   11.39 sec
+55/118 Test  #55: hybrid_adaptive_4x2 ..............   Passed    5.31 sec
+56/118 Test  #56: hybrid_cadence_time ..............   Passed    0.72 sec
+57/118 Test  #57: hybrid_cap_pair ..................   Passed    0.65 sec
+58/118 Test  #58: hybrid_cap_adjust ................   Passed    0.79 sec
+59/118 Test  #59: hybrid_timing_pair ...............   Passed    1.33 sec
+64/118 Test  #64: hybrid_adaptive_probe ............   Passed    0.63 sec
+66/118 Test  #66: hybrid_timing_round ..............   Passed    0.87 sec
+68/118 Test  #68: hybrid_reference .................   Passed  180.33 sec
+70/118 Test  #70: hybrid_wave_records ..............   Passed    0.44 sec
+71/118 Test  #71: hybrid_front_records .............   Passed    0.66 sec
+72/118 Test  #72: hybrid_cadence_records ...........   Passed    0.21 sec
+77/118 Test  #77: hybrid_adaptive_records ..........   Passed    0.37 sec
+100% tests passed, 0 tests failed out of 118
+Total Test time (real) = 332.70 sec
+
+Debug MPI+OpenMP ASan+UBSan (hybrid)
+6/61 Test #24: hybrid_block8_adjust .............   Passed    1.19 sec
+14/61 Test #32: hybrid_adaptive-v1_verify ........   Passed    1.11 sec
+15/61 Test #33: hybrid_adaptive-v2_verify ........   Passed    1.23 sec
+16/61 Test #34: hybrid_adaptive-v3_verify ........   Passed    1.12 sec
+17/61 Test #35: hybrid_adaptive-v3.1_verify ......   Passed    1.15 sec
+18/61 Test #36: hybrid_adaptive-v3.2_verify ......   Passed    1.11 sec
+19/61 Test #37: hybrid_adaptive-v3.3_verify ......   Passed    1.15 sec
+20/61 Test #38: hybrid_adaptive-once_verify ......   Passed    1.04 sec
+21/61 Test #39: hybrid_adaptive-block8_verify ....   Passed    1.10 sec
+22/61 Test #40: hybrid_adaptive_verify ...........   Passed    1.18 sec
+26/61 Test #44: hybrid_cadence_2x2 ...............   Passed   28.16 sec
+27/61 Test #45: hybrid_cadence_3x2 ...............   Passed   21.67 sec
+28/61 Test #46: hybrid_wave_2x2 ..................   Passed   42.94 sec
+29/61 Test #47: hybrid_wave_2x3 ..................   Passed    3.99 sec
+30/61 Test #48: hybrid_wave_3x2 ..................   Passed    3.97 sec
+31/61 Test #49: hybrid_wave_2x4 ..................   Passed    4.37 sec
+32/61 Test #50: hybrid_adaptive_policy ...........   Passed    0.03 sec
+33/61 Test #51: hybrid_adaptive_1x2 ..............   Passed    6.04 sec
+34/61 Test #52: hybrid_adaptive_2x1 ..............   Passed    1.93 sec
+35/61 Test #53: hybrid_adaptive_2x4 ..............   Passed   10.44 sec
+36/61 Test #54: hybrid_adaptive_3x2 ..............   Passed   37.07 sec
+37/61 Test #55: hybrid_adaptive_4x2 ..............   Passed    7.21 sec
+38/61 Test #56: hybrid_cadence_time ..............   Passed    0.91 sec
+39/61 Test #57: hybrid_cap_pair ..................   Passed    0.86 sec
+40/61 Test #58: hybrid_cap_adjust ................   Passed    1.16 sec
+41/61 Test #59: hybrid_timing_pair ...............   Passed    6.75 sec
+46/61 Test #64: hybrid_adaptive_probe ............   Passed    1.16 sec
+48/61 Test #66: hybrid_timing_round ..............   Passed    2.93 sec
+49/61 Test #68: hybrid_reference .................   Passed  168.64 sec
+51/61 Test #70: hybrid_wave_records ..............   Passed    0.43 sec
+52/61 Test #71: hybrid_front_records .............   Passed    0.65 sec
+53/61 Test #72: hybrid_cadence_records ...........   Passed    0.21 sec
+58/61 Test #77: hybrid_adaptive_records ..........   Passed    0.36 sec
+100% tests passed, 0 tests failed out of 61
+Total Test time (real) = 395.39 sec
+
+Clean git archive 7724afc Release MPI+OpenMP (selected tests) + offline replay
+Matched evidence/hybrid-front/batches.csv
+Matched evidence/hybrid-front/diagnostics.csv
+Matched evidence/hybrid-front/effects.csv
+Matched evidence/hybrid-front/intervals.csv
+Matched evidence/hybrid-front/pairs.csv
+Matched evidence/hybrid-front/ranks.csv
+Matched evidence/hybrid-front/summary.csv
+Matched evidence/hybrid-front/front.png
+1/15 Test #24: hybrid_block8_adjust .............   Passed    0.77 sec
+2/15 Test #37: hybrid_adaptive-v3.3_verify ......   Passed    0.85 sec
+3/15 Test #38: hybrid_adaptive-once_verify ......   Passed    0.84 sec
+4/15 Test #39: hybrid_adaptive-block8_verify ....   Passed    0.82 sec
+5/15 Test #40: hybrid_adaptive_verify ...........   Passed    0.83 sec
+6/15 Test #44: hybrid_cadence_2x2 ...............   Passed    3.98 sec
+7/15 Test #45: hybrid_cadence_3x2 ...............   Passed    4.31 sec
+8/15 Test #50: hybrid_adaptive_policy ...........   Passed    0.01 sec
+9/15 Test #56: hybrid_cadence_time ..............   Passed    0.71 sec
+10/15 Test #57: hybrid_cap_pair ..................   Passed    0.64 sec
+11/15 Test #58: hybrid_cap_adjust ................   Passed    0.74 sec
+12/15 Test #59: hybrid_timing_pair ...............   Passed    1.27 sec
+13/15 Test #66: hybrid_timing_round ..............   Passed    0.79 sec
+14/15 Test #71: hybrid_front_records .............   Passed    0.90 sec
+15/15 Test #72: hybrid_cadence_records ...........   Passed    0.22 sec
+100% tests passed, 0 tests failed out of 15
+Total Test time (real) =  17.69 sec
+
+Dual fields / adaptive_fields 2514 + wave_fields 4838 + cadence 33 = 7385 checks, max_abs_diff=0
+sine N=1024 step=95 discrete_error=1.22125e-15
+sine N=1024 step=94 discrete_error=1.22125e-15
+sine N=1024 step=95 discrete_error=1.22125e-15
+sine N=1024 step=94 discrete_error=1.22125e-15
+sine N=1024 step=95 discrete_error=1.22125e-15
+sine N=1024 step=94 discrete_error=1.22125e-15
+20 convergence tables matched evidence/convergence.csv
+N,steps,dt,time,max_error,order
+128,2048,7.62939453125e-06,0.015625,5.6870462027402979e-06,2.00015708011441
+adaptive N=1023 pulse steps=65 dt=1e-7 2x2 serial CSV matched
+adaptive-once N=1023 pulse steps=65 dt=1e-7 2x2 serial CSV matched
+adaptive-block8 N=1023 pulse steps=65 dt=1e-7 2x2 serial CSV matched
+adaptive-block8 --adjust-at 8,16 N=1023 pulse steps=65 dt=1e-7 2x2 serial CSV matched
+adaptive-block8 --adjust-at 8,24 --relax-cap N=1023 pulse steps=65 dt=1e-7 2x2 serial CSV matched
+adaptive-block8 --adjust-at 8,16,48 --relax-cap N=1023 pulse steps=65 dt=1e-7 2x2 serial CSV matched
+adaptive N=1024 pulse steps=65 dt=1e-7 2x2 serial CSV matched
+adaptive-once N=1024 pulse steps=65 dt=1e-7 2x2 serial CSV matched
+adaptive-block8 N=1024 pulse steps=65 dt=1e-7 2x2 serial CSV matched
+adaptive-block8 --adjust-at 8,16 N=1024 pulse steps=65 dt=1e-7 2x2 serial CSV matched
+adaptive-block8 --adjust-at 8,24 --relax-cap N=1024 pulse steps=65 dt=1e-7 2x2 serial CSV matched
+adaptive-block8 --adjust-at 8,16,48 --relax-cap N=1024 pulse steps=65 dt=1e-7 2x2 serial CSV matched
+
+survey solves=72 max_current_diff=0 max_previous_diff=0
+screen solves=256 max_current_diff=0 max_previous_diff=0
+confirm solves=192 max_current_diff=0 max_previous_diff=0
+diagnose solves=96 max_current_diff=0 max_previous_diff=0
+paired solves=128 max_current_diff=0 max_previous_diff=0
+cap solves=192 max_current_diff=0 max_previous_diff=0
+capdiag solves=96 max_current_diff=0 max_previous_diff=0
+repeat solves=192 max_current_diff=0 max_previous_diff=0
+1224 hybrid solves, warmups excluded.
+264 diagnostic solves, 1056 rank records, 3168 window records, 2112 thread windows.
+WSL thread clock > 1.02 x elapsed in 311 windows. Do not infer descheduling duration.
+NumPy 2.5.5 verified all 21 groups: n, P10, median, P90, MAD ratio, >100 ms counts.
+Final hybrid_front_records replay after repeat and extended audit in all three builds.
+
+Independent Python formula, 3x2, 9 adaptive options, 81 outputs max_abs_diff=9.71445146547012e-15, 9 unstable dt rejections
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v2 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v3 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v3.1 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v3.2 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v3.3 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-once pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-block8 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v2 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v3 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v3.1 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v3.2 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v3.3 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-once pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-block8 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v1 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v2 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3.1 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3.2 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3.3 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive-once sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive-block8 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v2 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v3 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v3.1 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v3.2 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v3.3 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive-once pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive-block8 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v1 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v2 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3.1 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3.2 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3.3 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive-once sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive-block8 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive-v2 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive-v3 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive-v3.1 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive-v3.2 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive-v3.3 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive-once pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive-block8 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive-v1 sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v2 sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3 sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3.1 sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3.2 sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3.3 sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive-once sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive-block8 sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v2 pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v3 pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v3.1 pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v3.2 pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v3.3 pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive-once pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive-block8 pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v1 sine 27 704 max_abs_diff 9.71445146547012e-15
+heat2d_hybrid --threads 2 --schedule adaptive-v2 sine 27 704 max_abs_diff 9.71445146547012e-15
+heat2d_hybrid --threads 2 --schedule adaptive-v3 sine 27 704 max_abs_diff 9.71445146547012e-15
+heat2d_hybrid --threads 2 --schedule adaptive-v3.1 sine 27 704 max_abs_diff 9.71445146547012e-15
+heat2d_hybrid --threads 2 --schedule adaptive-v3.2 sine 27 704 max_abs_diff 9.71445146547012e-15
+heat2d_hybrid --threads 2 --schedule adaptive-v3.3 sine 27 704 max_abs_diff 9.71445146547012e-15
+heat2d_hybrid --threads 2 --schedule adaptive-once sine 27 704 max_abs_diff 9.71445146547012e-15
+heat2d_hybrid --threads 2 --schedule adaptive-block8 sine 27 704 max_abs_diff 9.71445146547012e-15
+heat2d_hybrid --threads 2 --schedule adaptive sine 27 704 max_abs_diff 9.71445146547012e-15
+heat2d_hybrid --threads 2 --schedule adaptive-v1 rejected unstable dt
+heat2d_hybrid --threads 2 --schedule adaptive-v2 rejected unstable dt
+heat2d_hybrid --threads 2 --schedule adaptive-v3 rejected unstable dt
+heat2d_hybrid --threads 2 --schedule adaptive-v3.1 rejected unstable dt
+heat2d_hybrid --threads 2 --schedule adaptive-v3.2 rejected unstable dt
+heat2d_hybrid --threads 2 --schedule adaptive-v3.3 rejected unstable dt
+heat2d_hybrid --threads 2 --schedule adaptive-once rejected unstable dt
+heat2d_hybrid --threads 2 --schedule adaptive-block8 rejected unstable dt
+heat2d_hybrid --threads 2 --schedule adaptive rejected unstable dt

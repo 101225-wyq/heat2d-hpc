@@ -1,0 +1,52 @@
+Internal ctest changing into directory: ./build-strict
+Test project ./build-strict
+      Start  1: grid_index
+ 1/23 Test  #1: grid_index .......................   Passed    0.00 sec
+      Start  2: field_buffers
+ 2/23 Test  #2: field_buffers ....................   Passed    0.00 sec
+      Start  3: serial_pulse_and_stability
+ 3/23 Test  #3: serial_pulse_and_stability .......   Passed    0.00 sec
+      Start  4: serial_convergence
+ 4/23 Test  #4: serial_convergence ...............   Passed    0.05 sec
+      Start  5: mpi_1
+ 5/23 Test  #5: mpi_1 ............................   Passed    0.60 sec
+      Start  6: mpi_2
+ 6/23 Test  #6: mpi_2 ............................   Passed    0.55 sec
+      Start  7: mpi_3
+ 7/23 Test  #7: mpi_3 ............................   Passed    0.63 sec
+      Start  8: mpi_4
+ 8/23 Test  #8: mpi_4 ............................   Passed    0.75 sec
+      Start  9: mpi_reject_empty
+ 9/23 Test  #9: mpi_reject_empty .................   Passed    2.61 sec
+      Start 10: omp_1
+10/23 Test #10: omp_1 ............................   Passed    0.01 sec
+      Start 11: omp_2
+11/23 Test #11: omp_2 ............................   Passed    0.01 sec
+      Start 12: omp_4
+12/23 Test #12: omp_4 ............................   Passed    0.05 sec
+      Start 13: omp_8
+13/23 Test #13: omp_8 ............................   Passed    0.07 sec
+      Start 14: omp_16
+14/23 Test #14: omp_16 ...........................   Passed    0.14 sec
+      Start 15: column_equivalence
+15/23 Test #15: column_equivalence ...............   Passed    0.01 sec
+      Start 16: cli_reference
+16/23 Test #16: cli_reference ....................   Passed    4.41 sec
+      Start 17: cache_records
+17/23 Test #17: cache_records ....................   Passed    0.12 sec
+      Start 18: temporal_blocks
+18/23 Test #18: temporal_blocks ..................   Passed    0.03 sec
+      Start 19: blocked_convergence
+19/23 Test #19: blocked_convergence ..............   Passed    0.06 sec
+      Start 20: local_convergence
+20/23 Test #20: local_convergence ................   Passed    0.02 sec
+      Start 21: triad_reference
+21/23 Test #21: triad_reference ..................   Passed    0.01 sec
+      Start 22: compare_serial
+22/23 Test #22: compare_serial ...................   Passed    0.00 sec
+      Start 23: compare_omp
+23/23 Test #23: compare_omp ......................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 23
+
+Total Test time (real) =  10.16 sec

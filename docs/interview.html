@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heat2D · 三分钟技术演示</title>
+<style>
+:root{color-scheme:dark;--ink:#f7f8f6;--soft:#bed0dc;--a:#6ce0ca;--b:#ffb575;--line:#33526a;--navy:#0b2032}
+*{box-sizing:border-box}
+body{margin:0;background:#071522;color:var(--ink);font:clamp(16px,min(1.7vw,3vh),26px)/1.55 Arial,'Microsoft YaHei','Noto Sans CJK SC',sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1600px;margin:auto;min-height:100svh;display:flex;flex-direction:column;background:var(--navy);padding:0 5vw}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{padding:.83em 0;border-bottom:1px solid var(--line);font-size:.87em;color:var(--soft)}
+.logo{color:white;font-size:1.36em;font-weight:bold;line-height:1.15}
+.logo span,em,.a{color:var(--a)}.b{color:var(--b)}em{font-style:normal;font-weight:bold}
+#dots{display:flex;gap:.7em}
+button{border:1px solid #4f7085;background:transparent;color:var(--ink);font:inherit;line-height:1.35;cursor:pointer;padding:.5em .9em;border-radius:.45em}
+button:hover{background:#203f53}button:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+#dots button{border:0;border-bottom:2px solid transparent;border-radius:0;padding:.5em .45em;color:var(--soft);font-size:.95em}
+#dots button[aria-current=true]{color:var(--a);border-color:var(--a)}
+#clock{font-family:Consolas,monospace;font-size:1.15em}
+#body{display:grid;flex:1;align-items:center;padding:.55em 0}
+section[hidden]{display:none}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font-size:clamp(28px,min(3.55vw,6vh),62px);line-height:1.32;letter-spacing:-.025em}
+h1{font-size:clamp(34px,min(4.7vw,8vh),80px)}
+h3{font-size:1.15em;margin-bottom:.4em}
+p{color:var(--soft)}
+p+p{margin-top:.7em}
+.kicker{font:700 .76em/1.6 Arial,'Microsoft YaHei',sans-serif;letter-spacing:.12em;color:var(--a);margin-bottom:.55em}
+.grid{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:4.4vw;margin:1em 0}
+.cover{grid-template-columns:1.22fr 1fr;margin:0}
+.cover p{max-width:27em;margin-top:1em}
+.cover figure{justify-self:center;width:min(100%,45vh,405px);font-size:.8em}
+canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border:1px solid var(--line);border-radius:4px}
+input[type=range]{width:100%;accent-color:var(--a);cursor:pointer}
+figcaption,.caption{font-size:.76em;color:var(--soft);line-height:1.6}
+.cover figcaption{font-size:.93em;margin-top:.45em}
+#model{color:var(--b);font-weight:bold}
+.rule{padding:1em 0 0;border-top:1px solid var(--line);font-size:.89em}
+pre,.term{background:#041522;padding:1.05em 1.2em;border-radius:.5em;margin:.65em 0;line-height:1.65;font-family:Consolas,monospace;color:#bfe9e3;font-size:.84em;white-space:pre-wrap;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:.95em}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:.52em 0;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}th{font-size:.84em;color:var(--soft)}
+.big{font-size:1.8em;font-weight:bold;line-height:1.3;margin:.25em 0}
+.bars{display:grid;gap:.55em;font-size:.86em}
+.bar{display:flex;gap:.65em;align-items:center}
+.bar i{display:block;background:var(--a);height:.68em;min-width:1px;border-radius:2px}.bar.orange i{background:var(--b)}
+.bar b{font-size:1.03em}
+.bgrp{display:grid;grid-template-columns:4.3em 1fr;gap:.7em;align-items:center}
+.bgrp>div{display:grid;gap:.2em}
+.line{display:flex;gap:.65em;align-items:center;font-size:.84em;flex-wrap:wrap;margin-top:.55em}
+.line span{padding:.4em .8em;border:1px solid var(--line);border-radius:.3em}
+.line .wait{color:var(--b);border-color:#b78261}.line .inner{color:var(--a);border-color:#51a596}
+.timer{height:4px;background:#315267}
+#progress{height:100%;width:0;background:var(--a)}
+footer{font-size:.78em;padding:1.2em 0 1.35em}
+.keys{color:var(--soft);font-size:.94em}
+#start{background:var(--a);color:var(--navy);border-color:transparent;font-weight:bold}
+dialog{color:var(--ink);background:#102d43;border:1px solid #5f8195;width:min(800px,94vw);padding:1.6em;border-radius:.6em}
+dialog::backdrop{background:#04131edb}dialog p{line-height:1.8;color:white;margin:1em 0}
+dialog h3{color:var(--a)}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+main{padding:0 5vw}header{flex-wrap:wrap;gap:.5em}#dots{order:3;width:100%;justify-content:space-between;gap:0}
+.grid,.cover{grid-template-columns:1fr;gap:1.1em}.cover figure{width:min(90%,268px)}
+.keys{display:none}footer{gap:.45em;font-size:14px;flex-wrap:wrap}footer button{padding:.55em .7em}
+h1 br{display:none}table{font-size:.91em}.line{font-size:.75em;gap:.3em}.line span{padding:.38em .45em}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo">Heat<span>2D</span></div><nav id="dots" aria-label="章节"></nav><div id="clock">0:00 / 3:00</div></header>
+<div id="body">
+<section data-name="模型" data-start="0">
+<div class="grid cover"><div>
+<div class="kicker">01　/　二维非稳态热传导</div>
+<h1>热量如何扩散，<br>程序能快多少？</h1>
+<p>单位方板，四边温度固定为零。五点差分读取旧温度，写入下一时间层，整步完成后交换双缓冲。</p>
+<p class="a">C++17　·　OpenMP　·　MPI　·　AVX2</p>
+</div><figure>
+<canvas width="330" height="330" id="heat" aria-label="正弦初值的无量纲温度分布"></canvas>
+<figcaption class="row"><label for="step">步数 <span id="count"></span></label><span>中心温度　<output id="model"></output></span></figcaption>
+<input type="range" min="0" max="384" value="128" step="1" id="step" aria-label="改变热扩散步数">
+<figcaption>33 × 33 节点 · Δt = 1/8192 · 离散模态计算<br>颜色从深蓝到浅黄对应温度 0 到 1</figcaption>
+</figure></div>
+<template>Heat2D 研究一个简单问题。一块四边保持零温度的方板，中心的热量会怎样扩散？右边可以拖动时间步。程序用五点差分，每个内点新温度都依赖上一时刻的中心和四邻，所以把读取和写入分成两个数组，避免后面的点读到刚更新的值。</template>
+</section>
+<section hidden data-name="验证" data-start="25">
+<div class="kicker">02　/　正确性</div><h2>先核对一步，再验证网格加密</h2>
+<div class="grid">
+<div><h3>5 × 5 节点，中心初值为 1</h3><div class="big a">0.5　<span style="font-size:.55em">四邻各 0.125</span></div>
+<p>rₓ = rᵧ = 1/8，边界和其余点保持零。</p>
+<div class="term">python3 -B scripts/demo.py build-par</div>
+<div class="caption">完整算例还核对串行、2 线程 OpenMP、3 进程 MPI 在 33 × 33 节点的全场结果。</div></div>
+<div>
+<table><thead><tr><th>区间数 N</th><th>最大绝对误差</th><th>观测阶</th></tr></thead>
+<tbody><tr><td>16</td><td>3.64805 × 10⁻⁴</td><td>—</td></tr><tr><td>32</td><td>9.10423 × 10⁻⁵</td><td>2.00252</td></tr><tr><td>64</td><td>2.27507 × 10⁻⁵</td><td>2.00063</td></tr><tr><td>128</td><td>5.68705 × 10⁻⁶</td><td class="a">2.00016</td></tr></tbody></table>
+<p class="caption" style="margin-top:1em">正弦解析解　·　Δt = h²/8　·　t = 1/64</p></div>
+</div><p class="rule">间距减半，步长缩为四分之一。<em>联合细化接近二阶</em>，前向 Euler 的时间精度仍为一阶。</p>
+<template>怎么判断算对了？先用五乘五节点做中心脉冲。一步之后中心是零点五，四个相邻点各是零点一二五。再把初值换成正弦函数，固定终止时刻，和解析解逐点比较。网格间距减半，误差约变为四分之一。这里时间步也同步缩小，所以不能据此说时间格式有二阶精度。最后用同一个小例逐点比较三个后端。</template>
+</section>
+<section hidden data-name="排错" data-start="65">
+<div class="kicker">03　/　一次真实的工具误判</div><h2>脚本找不到计算核，向量化就失败了吗？</h2>
+<div class="grid">
+<div><div class="caption">反汇编节选　·　函数名和操作数已简写</div>
+<pre>&lt;auto256(...)&gt;
+  js      &lt;auto256(...) <span class="b">[clone .cold]</span>&gt;
+  <span class="a">vmulpd</span>  %ymm7, %ymm0, %ymm0
+  <span class="a">vmulpd</span>  %ymm4, %ymm5, %ymm5</pre>
+<div class="caption">证据　evidence/v1/symbols.txt</div></div>
+<div><h3>同一份可执行文件</h3><table>
+<tr><th>过滤依据</th><th>函数命中数</th></tr>
+<tr><td>搜索整个函数段</td><td class="b">0</td></tr><tr><td>只看符号标题</td><td class="a">1</td></tr></table>
+<p style="margin-top:.85em">旧脚本发现一次冷分支跳转，就过滤了整个计算核。</p>
+</div></div>
+<p class="rule">修复检查器后，识别出 <em>2 条 YMM 向量乘法</em>。回归覆盖冷分支引用、符号缺失和重复定义。</p>
+<template>检查 SIMD 时，脚本报告找不到自动向量化的计算核。直接看反汇编，函数其实存在，还能看到使用 YMM 寄存器的双精度乘法。原因是函数体里跳转到一个冷分支，旧脚本看到冷分支标记就丢掉了整段。只检查符号标题后，在同一份程序里找到了这个计算核。还为这种误判补了回归测试。</template>
+</section>
+<section hidden data-name="性能" data-start="100">
+<div class="kicker">04　/　同批优化串行为基准</div><h2>16 个执行单元，收益随网格变化</h2>
+<div class="grid">
+<div>
+<div class="bars">
+<div class="row"><em>OpenMP · 16 线程</em><b class="b">MPI · 16 进程</b></div>
+<div class="bgrp"><b>1024²</b><div><div class="bar"><i style="width:78%"></i><b>7.29×</b></div><div class="bar orange"><i style="width:67.3%"></i><b>6.29×</b></div></div></div>
+<div class="bgrp"><b>2048²</b><div><div class="bar"><i style="width:40.5%"></i><b>3.79×</b></div><div class="bar orange"><i style="width:40.3%"></i><b>3.76×</b></div></div></div>
+<div class="bgrp"><b>3072²</b><div><div class="bar"><i style="width:20%"></i><b>1.87×</b></div><div class="bar orange"><i style="width:23.2%"></i><b>2.17×</b></div></div></div>
+</div><p class="caption" style="margin-top:1.3em">三档网格从上到下分别推进 192、48、24 步。<br>每组与同网格、同步数的分块 SIMD 串行核比较。</p></div>
+<div><h3>1024² 的 MPI 主测</h3><div class="big b">27.89 → 30.96 ms</div>
+<p>8 到 16 个进程，时间中位数反而上升。每进程计算量减半，交换行宽不变，等待可能抵消部分收益。</p>
+</div></div>
+<p class="rule">Ryzen 9 8945HX · WSL2 单机 · 固定 CPU · 预热 1 次，实测 5 次。MPI 每次先取最慢进程，再取中位数。</p>
+<template>性能比较用同批优化串行核做分母，每组预热一次、实测五次。MPI 每次先取最慢进程时间，再看五次的中位数。看第一行，一千零二十四平方个内部点，十六线程 OpenMP 加速约七点三倍。MPI 从八进程增加到十六进程，中位耗时反而上升，两组范围还有重叠。进程多了，每个进程算的行少了，但交换的行宽没变。等待是不是限制了收益？</template>
+</section>
+<section hidden data-name="取舍" data-start="140">
+<div class="kicker">05　/　用同序对照区分优化来源</div><h2>只改变等待位置，耗时缩短 <em>7.9%</em></h2>
+<div class="grid"><div>
+<div class="caption">1024² · 16 进程 · 加长至 384 步</div>
+<table>
+<tr><th>交换与更新顺序</th><th>中位数</th></tr>
+<tr><td>阻塞 Sendrecv</td><td>60.63 ms</td></tr>
+<tr><td>立即等待，整块更新</td><td>52.39 ms</td></tr>
+<tr><td>先等待，再分行计算</td><td>52.56 ms</td></tr>
+<tr><td>内行计算后等待</td><td class="a">48.41 ms</td></tr>
+</table></div>
+<div><h3>两条路径均先发起两收两发</h3>
+<div class="line"><b>对照</b><span class="wait">等待</span>→<span class="inner">内部行</span>→<span>首末行</span></div>
+<div class="line"><b>重叠</b><span class="inner">内部行</span>→<span class="wait">等待</span>→<span>首末行</span></div>
+<p style="margin-top:1.1em">内部行只读自有的旧值，算完再等幽灵行。对比表中最后两种方案，可以单独观察移动等待的影响。</p></div>
+</div>
+<p class="rule">2048²、16 进程、96 步的五批中，对照耗时除以重叠耗时为 0.969～1.090。<em>保留阻塞默认值，重叠按需开启。</em> 单机测量不能推断跨节点收益。</p>
+<template>为此对比了四条通信路径。上面两行说明，仅改变消息调度就可能省时间。要看重叠本身，就比较最后两行。它们使用相同的非阻塞请求和计算顺序，区别是先等待，还是先算不依赖幽灵行的内部行。后者把五十二点五六毫秒降到四十八点四一毫秒，节省约百分之七点九。但更大网格的五批对照有快有慢，所以保留阻塞默认值。这个结论只适用于这台单机。</template>
+</section>
+</div>
+<div class="timer"><div id="progress"></div></div>
+<footer>
+<div class="row"><button id="prev" aria-label="上一页">←</button><button id="next" aria-label="下一页">→</button><button id="start">开始计时</button></div>
+<span class="keys">空格播放或暂停　·　方向键选页　·　N 讲稿</span>
+<div class="row"><button id="note">讲稿</button><button id="reset">重置</button></div>
+</footer>
+</main>
+<dialog id="speaker"><h3></h3><p></p><form method="dialog"><button>返回演示</button></form></dialog>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), slides=Array.from(document.querySelectorAll('section'));
+const total=180, times=slides.map(s=>Number(s.dataset.start)), dialog=el('speaker');
+const tabs=slides.map((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.name;b.onclick=()=>seek(i);el('dots').append(b);return b});
+let elapsed=0, running=false, origin=0, index=-1;
+function stamp(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function render(){
+ const n=times.filter(t=>t<=elapsed).length-1;
+ if(index!==n){index=n;slides.forEach((s,i)=>{s.hidden=i!==n;tabs[i].setAttribute('aria-current',String(i===n))});el('prev').disabled=n===0;el('next').disabled=n===slides.length-1}
+ el('clock').textContent=stamp(elapsed)+' / 3:00';
+ el('progress').style.width=elapsed/total*100+'%';
+ el('start').textContent=running?'暂停':elapsed>=total?'重新演示':elapsed>0?'继续计时':'开始计时';
+}
+function advance(){
+ if(!running)return;
+ elapsed=Math.min(total,(performance.now()-origin)/1000);
+ if(elapsed>=total)running=false;
+ render()
+}
+function seek(i){if(i<0||i>=slides.length)return;running=false;elapsed=times[i];render()}
+function toggle(){
+ if(running){advance();running=false}
+ else{if(elapsed>=total)elapsed=0;origin=performance.now()-elapsed*1000;running=true}
+ render()
+}
+function notes(){
+ if(dialog.open){dialog.close();return}
+ if(running)toggle();
+ dialog.querySelector('h3').textContent=stamp(times[index])+' – '+stamp(times[index+1]??total)+'　'+slides[index].dataset.name;
+ dialog.querySelector('p').textContent=slides[index].querySelector('template').content.textContent;
+ dialog.showModal()
+}
+el('prev').onclick=()=>seek(index-1);el('next').onclick=()=>seek(index+1);
+el('start').onclick=toggle;el('reset').onclick=()=>{seek(0);el('step').value=128;heat()};
+el('note').onclick=notes;
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+ if(e.key.toLowerCase()==='n'){notes();return}
+ if(dialog.open||e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight')seek(index+1);
+ if(e.key==='ArrowLeft')seek(index-1);
+ if(e.key===' '){e.preventDefault();toggle()}
+});
+function heat(){
+ const k=+el('step').value, peak=Math.cos(Math.PI/64)**(2*k);
+ const c=el('heat').getContext('2d'), palette=[[17,44,67],[99,63,105],[198,80,70],[250,161,82],[255,233,152]];
+ for(let j=0;j<=32;j++)for(let i=0;i<=32;i++){
+  const u=4*peak*Math.sin(i*Math.PI/32)*Math.sin(j*Math.PI/32),m=Math.min(3,Math.floor(u));
+  const rgb=palette[m].map((v,q)=>Math.round(v+(u-m)*(palette[m+1][q]-v)));
+  c.fillStyle='rgb('+rgb.join(',')+')';c.fillRect(i*10,j*10,9.55,9.55)
+ }
+ el('count').textContent=k;el('model').textContent=peak.toFixed(6)
+}
+el('step').oninput=heat;heat();render();setInterval(advance,120);
+</script>
+</body></html>

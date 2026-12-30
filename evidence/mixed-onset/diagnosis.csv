@@ -1,0 +1,4 @@
+phase,cross,inner,switched,peer_late,span_larger,median_excess_us,peer_gap_half,pending_neighbors_any,not_started_any,edges,missed,waiting,median_lower_us,next_available,closer
+first,209,115,0,90,70,19.895999999999997,7,186,175,324,281,238,23.746000000000002,232,221
+repeat,198,89,1,92,72,8.479500000000002,20,173,155,287,246,205,23.518,195,178
+all,407,204,1,182,142,12.959999999999997,27,359,330,611,527,443,23.578,427,399

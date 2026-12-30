@@ -1,0 +1,16 @@
+9bfc69d0e3657f10add73afda2926f4f98d1304f
+
+6.18.33.2-microsoft-standard-WSL2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+cpu=0 threads=1 ranks=1
+load before=(1.0205078125, 0.2822265625, 0.095703125)
+1 Data 32K
+1 Instruction 32K
+2 Unified 1024K
+3 Unified 32768K
+c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -mprefer-vector-width=256 -MD -MT CMakeFiles/heat2d_roof.dir/tools/roof_cal.cpp.o -MF CMakeFiles/heat2d_roof.dir/tools/roof_cal.cpp.o.d -o CMakeFiles/heat2d_roof.dir/tools/roof_cal.cpp.o -c ./tools/roof_cal.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/grid.cpp.o -MF CMakeFiles/grid.dir/src/grid.cpp.o.d -o CMakeFiles/grid.dir/src/grid.cpp.o -c ./src/grid.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/field.cpp.o -MF CMakeFiles/grid.dir/src/field.cpp.o.d -o CMakeFiles/grid.dir/src/field.cpp.o -c ./src/field.cpp
+heat2d_roof sha256=363c49233320396711b3797c129e8737f0e49ca3e83933e80dba2e9c4e9ab852
+load after= (1.0185546875, 0.29443359375, 0.1005859375)

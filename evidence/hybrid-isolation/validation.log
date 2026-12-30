@@ -1,0 +1,98 @@
+Heat2D H49 / H50, 2026-12-26 on Ubuntu 24.04 WSL2, Windows Balanced
+Parent 38b564f, sources + data 30c2098. Same hybrid_recovery binary as H47/H48.
+Open MPI 4.1.6, g++ 13.3, -O3 -DNDEBUG -ffp-contract=off, explicit SIMD off for timing.
+Performance runs precede regression testing. Initial live and position checks passed before timing.
+Job 68 was the last complete job of an interrupted partial block. Resumed from job 64.
+Discarded the partial block as a unit. First 63 jobs retained. No pairs span this boundary.
+
+Release MPI + OpenMP
+39/91 Test #39: hybrid_adaptive-block8_verify ....   Passed    0.90 sec
+46/91 Test #46: hybrid_position_sine .............   Passed    1.32 sec
+47/91 Test #47: hybrid_wave_2x2 ..................   Passed    8.01 sec
+48/91 Test #48: hybrid_wave_2x3 ..................   Passed    1.38 sec
+49/91 Test #49: hybrid_wave_3x2 ..................   Passed    1.89 sec
+50/91 Test #50: hybrid_wave_2x4 ..................   Passed    1.61 sec
+60/91 Test #60: hybrid_timing_pair ...............   Passed    2.27 sec
+67/91 Test #67: hybrid_timing_round ..............   Passed    1.42 sec
+69/91 Test #69: hybrid_reference .................   Passed  143.48 sec
+71/91 Test #71: hybrid_wave_records ..............   Passed    0.48 sec
+72/91 Test #72: hybrid_isolation_records .........   Passed    1.11 sec
+73/91 Test #73: hybrid_recovery_records ..........   Passed    0.28 sec
+74/91 Test #74: hybrid_position_records ..........   Passed    1.37 sec
+75/91 Test #75: hybrid_front_records .............   Passed    1.03 sec
+100% tests passed, 0 tests failed out of 91
+Total Test time (real) = 256.83 sec
+
+Release MPI + OpenMP + SIMD targeted
+1/7 Test #39: hybrid_adaptive-block8_verify ....   Passed    1.09 sec
+2/7 Test #46: hybrid_position_sine .............   Passed    1.64 sec
+3/7 Test #67: hybrid_timing_round ..............   Passed    1.01 sec
+4/7 Test #72: hybrid_isolation_records .........   Passed    1.12 sec
+5/7 Test #73: hybrid_recovery_records ..........   Passed    0.27 sec
+6/7 Test #74: hybrid_position_records ..........   Passed    1.47 sec
+7/7 Test #75: hybrid_front_records .............   Passed    1.06 sec
+100% tests passed, 0 tests failed out of 7
+Total Test time (real) =   7.67 sec
+
+Debug ASan + UBSan targeted, detect_leaks=0 halt_on_error=1
+1/7 Test #39: hybrid_adaptive-block8_verify ....   Passed    1.18 sec
+2/7 Test #46: hybrid_position_sine .............   Passed    2.26 sec
+3/7 Test #67: hybrid_timing_round ..............   Passed    2.16 sec
+4/7 Test #72: hybrid_isolation_records .........   Passed    1.07 sec
+5/7 Test #73: hybrid_recovery_records ..........   Passed    0.26 sec
+6/7 Test #74: hybrid_position_records ..........   Passed    1.36 sec
+7/7 Test #75: hybrid_front_records .............   Passed    0.96 sec
+100% tests passed, 0 tests failed out of 7
+Total Test time (real) =   9.27 sec
+
+Clean archive 30c2098 Release targeted
+Matched evidence/hybrid-isolation/blocks.csv
+Matched evidence/hybrid-isolation/contrast.csv
+Matched evidence/hybrid-isolation/eligibility.csv
+Matched evidence/hybrid-isolation/groups.csv
+Matched evidence/hybrid-isolation/order.csv
+Matched evidence/hybrid-isolation/pairs.csv
+Matched evidence/hybrid-isolation/probe.csv
+Matched evidence/hybrid-isolation/probe_pairs.csv
+Matched evidence/hybrid-isolation/sensitivity.csv
+Matched evidence/hybrid-isolation/state.csv
+Matched evidence/hybrid-isolation/summary.csv
+Matched evidence/hybrid-isolation/transition.csv
+Matched evidence/hybrid-isolation/isolation.png
+4/13 Test #39: hybrid_adaptive-block8_verify ....   Passed    1.32 sec
+6/13 Test #46: hybrid_position_sine .............   Passed    2.03 sec
+8/13 Test #60: hybrid_timing_pair ...............   Passed    2.18 sec
+9/13 Test #67: hybrid_timing_round ..............   Passed    1.60 sec
+10/13 Test #72: hybrid_isolation_records .........   Passed    1.09 sec
+11/13 Test #73: hybrid_recovery_records ..........   Passed    0.24 sec
+12/13 Test #74: hybrid_position_records ..........   Passed    1.32 sec
+13/13 Test #75: hybrid_front_records .............   Passed    1.13 sec
+100% tests passed, 0 tests failed out of 13
+Total Test time (real) =  16.15 sec
+
+Release, SIMD, ASan + UBSan and clean Release forced / no-trigger checks
+4094x513 96 steps 4x2 limit_ms=0 order=FMSBEbe hits=[0, 1, 1, 1, 1, 2, 2] 42 solves, masks and both layers checked
+4094x513 96 steps 4x2 limit_ms=60000 order=FMSBEbe hits=[0, 0, 0, 0, 0, 0, 0] 42 solves, masks and both layers checked
+A-H static and A-J migration checks on Release and clean archive
+A 0 2 4 6 8 10 12 14 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+B 4 6 8 10 12 14 0 2 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+C 8 10 12 14 0 2 4 6 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+D 12 14 0 2 4 6 8 10 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+E 2 0 6 4 10 8 14 12 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+F 6 4 10 8 14 12 2 0 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+G 10 8 14 12 2 0 6 4 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+H 14 12 2 0 6 4 10 8 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+4094x513 96 steps A-J masks and both layers matched
+Serial convergence CSV, last row
+128,2048,7.62939453125e-06,0.015625,5.6870462027402979e-06,2.00015708011441
+
+main: 144 jobs, 256 groups, 1536 timed solves, 864 warmup solves excluded, both layer max abs differences = 0.
+probe: 12 jobs, 96 groups, 576 timed solves, 72 warmup solves excluded, both layer max abs differences = 0.
+
+NumPy 2.5.5 156 job plans checked. All 352 masks and triggers verified. 2112 two-layer comparisons with zero differences.
+max pre-busy, pre-max, swap-pages 0.022205882352941176 0.09803921568627451 0.0
+fresh blocks 1 7 F [424.9305745 541.0229614] e [427.507162  521.2358731] saving_pct [-0.60635493  3.65734723]
+fresh blocks 8 16 F [436.936429 667.867663] e [432.759961  540.6033175] saving_pct [ 0.95585255 19.05532376]
+shared blocks 1 7 F [435.1053215 635.8758717] e [439.205367  608.0014704] saving_pct [-0.94231104  4.38362305]
+shared blocks 8 16 F [422.4936855 560.9538625] e [422.758106 603.377728] saving_pct [-0.06258567 -7.56280834]
+Independent group quantiles, order, state, transition and forced-probe summaries matched.

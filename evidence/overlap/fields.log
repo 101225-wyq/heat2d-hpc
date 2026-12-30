@@ -1,0 +1,82 @@
+ranks=1 cases=2880 max_abs_diff=0
+1 ranks --exchange blocking 4 grids matched scalar last order 2.00015708011441
+1 ranks --exchange immediate 4 grids matched scalar last order 2.00015708011441
+1 ranks --exchange split 4 grids matched scalar last order 2.00015708011441
+1 ranks --exchange overlap 4 grids matched scalar last order 2.00015708011441
+1 ranks --simd --exchange blocking 4 grids matched scalar last order 2.00015708011441
+1 ranks --simd --exchange immediate 4 grids matched scalar last order 2.00015708011441
+1 ranks --simd --exchange split 4 grids matched scalar last order 2.00015708011441
+1 ranks --simd --exchange overlap 4 grids matched scalar last order 2.00015708011441
+ranks=2 cases=2880 max_abs_diff=0
+2 ranks --exchange blocking 4 grids matched scalar last order 2.00015708011441
+2 ranks --exchange immediate 4 grids matched scalar last order 2.00015708011441
+2 ranks --exchange split 4 grids matched scalar last order 2.00015708011441
+2 ranks --exchange overlap 4 grids matched scalar last order 2.00015708011441
+2 ranks --simd --exchange blocking 4 grids matched scalar last order 2.00015708011441
+2 ranks --simd --exchange immediate 4 grids matched scalar last order 2.00015708011441
+2 ranks --simd --exchange split 4 grids matched scalar last order 2.00015708011441
+2 ranks --simd --exchange overlap 4 grids matched scalar last order 2.00015708011441
+ranks=3 cases=2880 max_abs_diff=0
+3 ranks --exchange blocking 4 grids matched scalar last order 2.00015708011441
+3 ranks --exchange immediate 4 grids matched scalar last order 2.00015708011441
+3 ranks --exchange split 4 grids matched scalar last order 2.00015708011441
+3 ranks --exchange overlap 4 grids matched scalar last order 2.00015708011441
+3 ranks --simd --exchange blocking 4 grids matched scalar last order 2.00015708011441
+3 ranks --simd --exchange immediate 4 grids matched scalar last order 2.00015708011441
+3 ranks --simd --exchange split 4 grids matched scalar last order 2.00015708011441
+3 ranks --simd --exchange overlap 4 grids matched scalar last order 2.00015708011441
+ranks=4 cases=2880 max_abs_diff=0
+4 ranks --exchange blocking 4 grids matched scalar last order 2.00015708011441
+4 ranks --exchange immediate 4 grids matched scalar last order 2.00015708011441
+4 ranks --exchange split 4 grids matched scalar last order 2.00015708011441
+4 ranks --exchange overlap 4 grids matched scalar last order 2.00015708011441
+4 ranks --simd --exchange blocking 4 grids matched scalar last order 2.00015708011441
+4 ranks --simd --exchange immediate 4 grids matched scalar last order 2.00015708011441
+4 ranks --simd --exchange split 4 grids matched scalar last order 2.00015708011441
+4 ranks --simd --exchange overlap 4 grids matched scalar last order 2.00015708011441
+ranks=8 cases=2880 max_abs_diff=0
+8 ranks --exchange blocking 4 grids matched scalar last order 2.00015708011441
+8 ranks --exchange immediate 4 grids matched scalar last order 2.00015708011441
+8 ranks --exchange split 4 grids matched scalar last order 2.00015708011441
+8 ranks --exchange overlap 4 grids matched scalar last order 2.00015708011441
+8 ranks --simd --exchange blocking 4 grids matched scalar last order 2.00015708011441
+8 ranks --simd --exchange immediate 4 grids matched scalar last order 2.00015708011441
+8 ranks --simd --exchange split 4 grids matched scalar last order 2.00015708011441
+8 ranks --simd --exchange overlap 4 grids matched scalar last order 2.00015708011441
+ranks=16 cases=2880 max_abs_diff=0
+16 ranks --exchange blocking 3 grids matched scalar last order 2.00015708011441
+16 ranks --exchange immediate 3 grids matched scalar last order 2.00015708011441
+16 ranks --exchange split 3 grids matched scalar last order 2.00015708011441
+16 ranks --exchange overlap 3 grids matched scalar last order 2.00015708011441
+16 ranks --simd --exchange blocking 3 grids matched scalar last order 2.00015708011441
+16 ranks --simd --exchange immediate 3 grids matched scalar last order 2.00015708011441
+16 ranks --simd --exchange split 3 grids matched scalar last order 2.00015708011441
+16 ranks --simd --exchange overlap 3 grids matched scalar last order 2.00015708011441
+55: heat2d_mpi --simd --exchange blocking pulse 4 1 max_abs_diff 0
+55: heat2d_mpi --simd --exchange immediate pulse 4 1 max_abs_diff 0
+55: heat2d_mpi --simd --exchange split pulse 4 1 max_abs_diff 0
+55: heat2d_mpi --simd --exchange overlap pulse 4 1 max_abs_diff 0
+55: heat2d_mpi --simd --exchange blocking pulse 9 0 max_abs_diff 0
+55: heat2d_mpi --simd --exchange immediate pulse 9 0 max_abs_diff 0
+55: heat2d_mpi --simd --exchange split pulse 9 0 max_abs_diff 0
+55: heat2d_mpi --simd --exchange overlap pulse 9 0 max_abs_diff 0
+55: heat2d_mpi --simd --exchange blocking sine 9 15 max_abs_diff 5.551115123125783e-16
+55: heat2d_mpi --simd --exchange immediate sine 9 15 max_abs_diff 5.551115123125783e-16
+55: heat2d_mpi --simd --exchange split sine 9 15 max_abs_diff 5.551115123125783e-16
+55: heat2d_mpi --simd --exchange overlap sine 9 15 max_abs_diff 5.551115123125783e-16
+55: heat2d_mpi --simd --exchange blocking pulse 13 8 max_abs_diff 1.3877787807814457e-17
+55: heat2d_mpi --simd --exchange immediate pulse 13 8 max_abs_diff 1.3877787807814457e-17
+55: heat2d_mpi --simd --exchange split pulse 13 8 max_abs_diff 1.3877787807814457e-17
+55: heat2d_mpi --simd --exchange overlap pulse 13 8 max_abs_diff 1.3877787807814457e-17
+55: heat2d_mpi --simd --exchange blocking sine 12 11 max_abs_diff 1.1102230246251565e-16
+55: heat2d_mpi --simd --exchange immediate sine 12 11 max_abs_diff 1.1102230246251565e-16
+55: heat2d_mpi --simd --exchange split sine 12 11 max_abs_diff 1.1102230246251565e-16
+55: heat2d_mpi --simd --exchange overlap sine 12 11 max_abs_diff 1.1102230246251565e-16
+55: heat2d_mpi --simd --exchange blocking pulse 14 17 max_abs_diff 3.469446951953614e-18
+55: heat2d_mpi --simd --exchange immediate pulse 14 17 max_abs_diff 3.469446951953614e-18
+55: heat2d_mpi --simd --exchange split pulse 14 17 max_abs_diff 3.469446951953614e-18
+55: heat2d_mpi --simd --exchange overlap pulse 14 17 max_abs_diff 3.469446951953614e-18
+55: heat2d_mpi --simd --exchange blocking rejected unstable dt
+55: heat2d_mpi --simd --exchange immediate rejected unstable dt
+55: heat2d_mpi --simd --exchange split rejected unstable dt
+55: heat2d_mpi --simd --exchange overlap rejected unstable dt

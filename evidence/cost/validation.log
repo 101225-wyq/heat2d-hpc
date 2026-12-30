@@ -1,0 +1,202 @@
+Heat2D H121-H122  |  adaptive vs sweep-cost  |  5bf8a2ee0253e51b83e1be744111b837f3097600
+Tue Dec 29 14:23:31 CST 2026
+6.18.33.2-microsoft-standard-WSL2
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.28.3
+mpirun (Open MPI) 4.1.6
+3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0] 1.18.1 2.5.5 3.11.2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+Versions above in order: Python, SciPy, NumPy, Matplotlib
+Ubuntu 24.04 WSL2, CPU 8 (core 4, siblings 8-9), serial, one thread, no frequency lock
+Ninja Release -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+heat2d_direction SHA256 cdd92323b151381c30b9420d8e2c0859fa89833db079e169a8be5daa65ac768e  (measurement and clean Release identical)
+
+cost_calibrate.py on 45 archived pairs and 10 pilots
+ns per unknown (X, Y), two-chain slope, one-chain intercept and slope
+289.0953844792623 272.5019452288942 0.03713878599341318 0.06899287148695143 0.06795759198989945
+cost_run.py --cpu 8, one warmup and 20 rounds per case
+14:23:32 28 triple 32 16 20
+14:23:47 28 x-extra 64 64 20
+14:24:06 32 x-extra 16 16 20
+14:24:29 28 triple 24 16 20
+14:24:42 28 triple 48 24 20
+14:24:59 28 triple 48 12 20
+14:25:14 28 triple 12 48 20
+14:25:29 32 edge-chain 32 16 20
+14:25:54 32 edge-chain 48 8 20
+14:26:20 28 offset-chain 16 8 20
+14:26:31 28 offset-chain 32 8 20
+14:26:46 32 four-chain 24 16 20
+14:27:09 28 x-chain 8 32 20
+14:27:23 28 y-chain 32 8 20
+14:27:36 28 x-chain 32 4 20
+14:27:48 28 x-chain 24 24 20
+14:28:02 28 y-extra 24 16 20
+
+cost_verify.py, cost_report.py, independent two-layer fields
+17 cases, 1700 timings, 2720 audited steps
+error 0.002762672263986632
+node 1.952935046563003e-15
+region 1.6986069737964514e-14
+global 1.6931106742781583e-14
+cumulative 2.972173830835534e-13
+residual 9.999709995102313e-14
+field_delta 5.550448989311008e-12
+transpose_delta 3.651745572597065e-12
+spectral_delta 1.3295198275642406e-11
+max error spread 1.411537553508424e-12
+prior adaptive 2 of 3 best picks, sum iterations 1445 sum medians (ms) 380.42348949999996 median selection (us) 17.99
+prior sweep-cost 3 of 3 best picks, sum iterations 1451 sum medians (ms) 369.847158 median selection (us) 22.516
+prior iter_ratio median and max absolute errors 0.022073876413014726 0.06073337251727706
+prior cost_ratio median and max absolute errors 0.02176668746160071 0.03241916407337708
+holdout adaptive 9 of 14 best picks, sum iterations 5831 sum medians (ms) 1460.892858 median selection (us) 17.145
+holdout sweep-cost 11 of 14 best picks, sum iterations 5878 sum medians (ms) 1430.5242145 median selection (us) 21.400750000000002
+holdout iter_ratio median and max absolute errors 0.021964960069332184 0.046473258176761734
+holdout cost_ratio median and max absolute errors 0.02988004372290204 0.06882476841894558
+switched adaptive 3 of 9 best picks, sum iterations 3848 sum medians (ms) 971.264615 median selection (us) 17.51
+switched sweep-cost 6 of 9 best picks, sum iterations 3901 sum medians (ms) 934.6242615 median selection (us) 21.713
+switched iter_ratio median and max absolute errors 0.016968134099692778 0.043035347812464986
+switched cost_ratio median and max absolute errors 0.03400225502642651 0.06882476841894558
+all adaptive 11 of 17 best picks, sum iterations 7276 sum medians (ms) 1841.3163475 median selection (us) 17.3555
+all sweep-cost 14 of 17 best picks, sum iterations 7329 sum medians (ms) 1800.3713725 median selection (us) 21.632
+all iter_ratio median and max absolute errors 0.022073876413014726 0.06073337251727706
+all cost_ratio median and max absolute errors 0.02575783241937757 0.06882476841894558
+Audit counts above refer to original orientation only. Another 2720 steps checked after transposition.
+
+profile and history/field checks: cost_verify.py, cost_report.py and cost_records.py
+Fixed candidates: line-xyx, line-yxy. Diagnostic only: none.
+Selection includes cuts and decision. Decision is a subset. Units from program: ns.
+pairs below: batch n layout rx ry old+new best old/new iters, select us, total ms, P90 ms, savings %, wins, paired median and order bounds ms, iteration and advance ratios (predicted, observed)
+p 28 triple 32 16 xy y 410 416 17.355 21.713 94.401 89.689 114.337 111.729 4.991 16.0 -3.818 -4.714 -2.283 0.964 0.986 1.02 1.042
+p 28 x-extra 64 64 yy y 523 523 17.99 22.516 125.981 121.517 144.723 147.054 3.543 10.0 -0.213 -6.103 3.68 0.998 0.979 1.056 1.024
+p 32 x-extra 16 16 yy y 512 512 22.209 26.608 160.042 158.642 187.559 185.078 0.875 9.0 1.034 -5.751 3.567 0.998 0.938 1.057 1.063
+p 28 triple 24 16 xy y 408 416 17.51 21.509 100.027 94.655 108.636 106.739 5.37 17.0 -3.813 -4.5 -1.013 0.978 0.981 1.036 1.105
+p 28 triple 48 24 xy y 416 418 17.991 22.625 100.466 94.745 104.879 104.867 5.694 17.0 -5.617 -5.938 -4.981 0.964 0.995 1.02 1.054
+p 28 triple 48 12 xx x 393 393 17.165 21.632 88.649 91.32 105.932 106.803 -3.013 8.0 0.572 -0.332 1.475 0.928 0.901 0.983 0.973
+p 28 triple 12 48 yy y 389 389 16.831 20.778 89.497 87.223 98.317 93.208 2.54 11.0 -0.668 -6.223 2.305 1.077 1.118 1.14 1.181
+p 32 edge-chain 32 16 xy y 480 507 20.834 25.062 139.236 140.053 156.277 160.659 -0.587 11.0 -0.131 -1.486 2.922 0.964 0.947 1.02 1.008
+p 32 edge-chain 48 8 xx x 480 480 20.674 24.677 144.371 143.923 171.904 158.641 0.31 13.0 -0.823 -1.656 0.108 0.908 0.938 0.962 0.987
+p 28 offset-chain 16 8 xy x 384 416 16.487 20.865 91.019 90.071 105.956 97.341 1.041 6.0 0.973 -1.077 2.064 0.963 0.923 1.02 0.972
+p 28 offset-chain 32 8 xx x 395 395 16.552 20.509 89.451 89.249 114.912 102.156 0.225 10.0 -0.006 -1.221 0.325 0.928 0.882 0.983 0.941
+p 32 four-chain 24 16 xy x 449 480 21.321 25.638 141.591 140.991 162.306 167.824 0.424 5.0 1.58 0.033 6.567 0.978 0.935 1.036 0.991
+p 28 x-chain 8 32 xy y 416 384 17.998 22.315 103.253 88.943 123.754 107.401 13.859 18.0 -13.085 -14.98 -12.367 1.066 1.083 1.129 1.174
+p 28 y-chain 32 8 yx y 416 384 16.311 20.8 95.856 94.168 107.979 104.949 1.761 15.0 -1.895 -5.127 -0.658 0.938 0.923 0.993 1.005
+p 28 x-chain 32 4 xx x 320 320 17.125 21.02 73.572 73.664 88.605 80.449 -0.124 11.0 -0.202 -2.932 1.347 0.757 0.757 0.801 0.816
+p 28 x-chain 24 24 xx x 416 416 16.939 21.292 98.49 100.21 119.119 114.427 -1.746 10.0 0.068 -5.375 5.474 0.93 0.945 0.984 0.992
+p 28 y-extra 24 16 xy y 469 480 16.303 20.549 105.416 101.309 120.622 115.165 3.897 18.0 -4.108 -8.367 -3.355 0.98 0.977 1.038 1.036
+r 28 y-extra 24 16 xy y 469 480 17.648 22.384 114.697 111.52 129.874 125.625 2.77 18.0 -4.642 -6.548 -3.618 0.98 0.977 1.038 1.123
+r 28 y-chain 32 8 yx x 416 384 17.062 21.274 92.876 90.479 103.767 93.294 2.581 19.0 -2.387 -2.911 -2.161 0.938 0.923 0.993 0.976
+r 28 x-chain 8 32 xy y 416 384 17.915 22.114 103.632 95.526 119.203 106.527 7.822 19.0 -11.751 -13.596 -9.52 1.066 1.083 1.129 1.14
+r 32 four-chain 24 16 xy y 449 480 21.025 24.712 140.279 143.026 160.668 162.437 -1.958 4.0 1.481 0.423 3.372 0.978 0.935 1.036 1.003
+r 28 offset-chain 16 8 xy x 384 416 17.762 22.348 94.554 97.037 107.168 107.532 -2.626 3.0 2.664 1.745 3.497 0.963 0.923 1.02 0.989
+r 32 edge-chain 32 16 xy y 480 507 20.645 24.695 139.404 139.365 153.713 179.628 0.028 11.0 -0.049 -0.578 7.824 0.964 0.947 1.02 1.004
+r 28 triple 48 24 xy y 416 418 16.632 20.704 105.283 102.413 108.564 107.365 2.726 18.0 -3.506 -4.261 -3.047 0.964 0.995 1.02 1.031
+r 28 triple 24 16 xy y 408 416 18.116 22.745 99.364 98.078 122.044 117.64 1.294 14.0 -3.521 -4.498 1.002 0.978 0.981 1.036 1.053
+r 28 triple 32 16 xy x 410 416 18.021 23.662 106.934 101.628 120.712 118.73 4.962 15.0 -5.753 -12.651 -0.367 0.964 0.986 1.02 0.998
+main 17 sum iters, selection median, sum medians, sum p90, #wins, reduction%, faster, ci_low_gain, ci_low_loss, best(old/new), cost direction hits
+7276.0 7329.0 17.355 21.632 1841.3163 1800.3714 2135.8184 2064.491 205.0 2.224 13 6 1 11 14 14
+held 14 sum iters, selection median, sum medians, sum p90, #wins, reduction%, faster, ci_low_gain, ci_low_loss, best(old/new), cost direction hits
+5831.0 5878.0 17.145 21.401 1460.8929 1430.5242 1689.1999 1620.6295 170.0 2.079 10 5 1 9 11 11
+changed 9 sum iters, selection median, sum medians, sum p90, #wins, reduction%, faster, ci_low_gain, ci_low_loss, best(old/new), cost direction hits
+3848.0 3901.0 17.51 21.713 971.2646 934.6243 1104.7458 1076.6757 123.0 3.772 8 6 1 3 6 6
+same 8 sum iters, selection median, sum medians, sum p90, #wins, reduction%, faster, ci_low_gain, ci_low_loss, best(old/new), cost direction hits
+3428.0 3428.0 17.145 21.462 870.0517 865.7471 1031.0726 987.8152 82.0 0.495 5 0 0 8 8 8
+repeat 9 sum iters, selection median, sum medians, sum p90, #wins, reduction%, faster, ci_low_gain, ci_low_loss, best(old/new), cost direction hits
+3848.0 3901.0 17.915 22.384 997.0223 979.0708 1125.7142 1118.7777 121.0 1.801 7 5 2 2 7 7
+adaptive selection_us 16.303 17.3555 22.2085
+adaptive decision_us 2.76 3.2165 3.665
+adaptive selection_pct 0.013876676290436546 0.017431035945942773 0.02327645749633231
+sweep-cost selection_us 20.5085 21.632 26.6085
+sweep-cost decision_us 6.969 7.4725 7.861
+sweep-cost selection_pct 0.01677271542225701 0.022723993489757312 0.028535824412632978
+
+material_balance implicit, 5 layouts x 200 steps per method, rtol=1e-15
+metric / max over all 13 methods / max sweep-cost
+max_node 1.2149873629700627e-14 9.709970661179144e-15
+max_region 2.7324300770732673e-14 1.7451537650878482e-14
+max_step 3.6512459722359836e-14 2.3051005548779813e-14
+max_cumulative 9.162939504370193e-13 5.210823092460792e-13
+
+implicit_reference.py, rtol=1e-12, dense 13 x (81 x 4 + 1), 9 transpose pairs and 12 additional strong-chain cases
+jacobi: 81 boundary patterns + zero RHS: max error 1.52665e-11, max reconstructed relative residual 7.50949e-13
+none: 81 boundary patterns + zero RHS: max error 3.55482e-12, max reconstructed relative residual 9.91078e-13
+line-x: 81 boundary patterns + zero RHS: max error 2.90822e-11, max reconstructed relative residual 9.43973e-13
+line-y: 81 boundary patterns + zero RHS: max error 1.49893e-11, max reconstructed relative residual 8.16101e-13
+line-add: 81 boundary patterns + zero RHS: max error 1.73419e-11, max reconstructed relative residual 9.77801e-13
+line-xyx: 81 boundary patterns + zero RHS: max error 1.83103e-11, max reconstructed relative residual 9.90643e-13
+line-yxy: 81 boundary patterns + zero RHS: max error 2.33871e-11, max reconstructed relative residual 9.89248e-13
+block-xy: 81 boundary patterns + zero RHS: max error 2.87996e-11, max reconstructed relative residual 9.89732e-13
+block-auto: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.93653e-13
+block-var: 81 boundary patterns + zero RHS: max error 7.33102e-12, max reconstructed relative residual 9.5563e-13
+adaptive-v1: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.93653e-13
+adaptive-v1 vs transposed adaptive-v1, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+adaptive: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.89732e-13
+adaptive vs transposed adaptive, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+sweep-cost: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.89732e-13
+sweep-cost vs transposed sweep-cost, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+line-x vs transposed line-y, both layers: max difference 0, max reconstructed relative residual 1.59484e-15
+line-xyx vs transposed line-yxy, both layers: max difference 0, max reconstructed relative residual 6.542e-14
+line-add vs transposed line-add, both layers: max difference 0, max reconstructed relative residual 1.22824e-13
+block-xy vs transposed block-xy, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+block-auto vs transposed block-auto, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+block-var vs transposed block-var, both layers: max difference 0, max reconstructed relative residual 4.45927e-14
+sweep-cost strong chain and transpose: max error 1.03384e-12, max reconstructed relative residual 1.70405e-14, max difference 0
+
+two_layer.csv 10 0.04 D:100 D:20 N:0 N:0 1e-13 2000 sweep-cost
+unknowns=12 nnz=46 iterations=110 max_iterations=11 max_relative_residual=3.0265583755632687e-16
+
+Clean archive. CMake flags and commands in docs/cost.md.
+Release serial -j5
+21/75 Test #21: implicit_selector ................   Passed    0.06 sec
+22/75 Test #26: cost_reject ......................   Passed    0.01 sec
+24/75 Test #20: implicit_balance_sweep-cost ......   Passed    0.14 sec
+27/75 Test #27: cost_no_sweep ....................   Passed    0.07 sec
+39/75 Test #25: cost_fields ......................   Passed    0.84 sec
+53/75 Test #43: cost_records .....................   Passed    1.62 sec
+100% tests passed, 0 tests failed out of 75
+Total Test time (real) =  26.29 sec
+Release serial -DCMAKE_DISABLE_FIND_PACKAGE_Python3=TRUE -j4
+100% tests passed, 0 tests failed out of 62
+Total Test time (real) =   2.09 sec
+Debug -Og ASan + UBSan detect_leaks=1 HEAT2D_NONUNIFORM_PACKED=OFF -j4
+100% tests passed, 0 tests failed out of 75
+Total Test time (real) = 137.63 sec
+Release HEAT2D_OPENMP=ON HEAT2D_MPI=ON -j22
+100% tests passed, 0 tests failed out of 283
+Total Test time (real) = 254.46 sec
+
+Clean build replay using the same timed samples, byte comparison
+PASS history.csv samples.csv summary.csv balance.csv repeat.csv pairs.csv pilot.csv
+Additional reversed-order repeat. Original CPU, both field layers and all accepted history entries matched.
+14:28:23 28 y-extra 24 16 20
+14:28:40 28 y-chain 32 8 20
+14:28:51 28 x-chain 8 32 20
+14:29:05 32 four-chain 24 16 20
+14:29:26 28 offset-chain 16 8 20
+14:29:40 32 edge-chain 32 16 20
+14:30:04 28 triple 48 24 20
+14:30:19 28 triple 24 16 20
+14:30:34 28 triple 32 16 20
+28 y-extra 24 16 adaptive / sweep-cost ms 114.6973825 111.520004 wins 18 of 20 paired delta ms -4.64226
+28 y-chain 32 8 adaptive / sweep-cost ms 92.8759135 90.47883 wins 19 of 20 paired delta ms -2.3872885
+28 x-chain 8 32 adaptive / sweep-cost ms 103.6317405 95.5256385 wins 19 of 20 paired delta ms -11.7512515
+32 four-chain 24 16 adaptive / sweep-cost ms 140.279018 143.025874 wins 4 of 20 paired delta ms 1.4808895
+28 offset-chain 16 8 adaptive / sweep-cost ms 94.554095 97.036922 wins 3 of 20 paired delta ms 2.663939
+32 edge-chain 32 16 adaptive / sweep-cost ms 139.4035885 139.364624 wins 11 of 20 paired delta ms -0.049294
+28 triple 48 24 adaptive / sweep-cost ms 105.2833735 102.4129895 wins 18 of 20 paired delta ms -3.5064525
+28 triple 24 16 adaptive / sweep-cost ms 99.363683 98.078398 wins 14 of 20 paired delta ms -3.521247
+28 triple 32 16 adaptive / sweep-cost ms 106.933525 101.6275015 wins 15 of 20 paired delta ms -5.753056
+adaptive sum medians (ms) 997.0223195 median selection (us) 17.9145
+sweep-cost sum medians (ms) 979.0707815 median selection (us) 22.3845
+PASS comparison.png
+PASS legacy pair_report.py (pair and var modes), selector_report.py V1, tune_report.py, tune_repeat.py
+
+SHA256
+f75dd5934d455f3ffa99502ff95ad50cf667af0919e5a2e5550ac497ce6aec92  balance.csv
+188fb59cd3302582ab94ae1d1e1a2fa67ec58f26010e04a4028c4a9b1d8fa67d  comparison.png
+bfa7e515c3d049bf69549b3dd6e35bfbae38564e2f1a6cca749e83363c6215e9  history.csv
+be9b5c9eb461295039cde316b400eb555acb40cdb4cc8c9c9b9870b46c79f6a2  pairs.csv
+71b6c98ec70b56f9ec4416f54ac3801b00e0d3d9273fb5173824c4ca5690166e  pilot.csv
+f1ed264901182829c716b59dee470dc2a522a60b5645bbd73cfc6f7997f877f8  repeat.csv
+99ebfdae318933e0e27a642800e3766b309f8daca0f11862e4432dc0ad849ae4  samples.csv
+04cc64b1ad483b01d28303b19e02d55d902cdec39550cb62db88374e1aad6a02  summary.csv

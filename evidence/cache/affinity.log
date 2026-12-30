@@ -1,0 +1,127 @@
+heat2d_compare 1 serial 1024 60 5
+heat2d_compare 1 omp 1024 60 5
+heat2d_compare 2 omp 1024 60 5
+thread=0 cpus=0
+thread=1 cpus=2
+heat2d_compare 4 omp 1024 60 5
+thread=0 cpus=0
+thread=1 cpus=2
+thread=2 cpus=4
+thread=3 cpus=6
+heat2d_compare 8 omp 1024 60 5
+thread=0 cpus=0
+thread=1 cpus=2
+thread=2 cpus=4
+thread=3 cpus=6
+thread=4 cpus=8
+thread=5 cpus=10
+thread=6 cpus=12
+thread=7 cpus=14
+heat2d_compare 16 omp 1024 60 5
+thread=0 cpus=0
+thread=1 cpus=2
+thread=2 cpus=4
+thread=3 cpus=6
+thread=4 cpus=8
+thread=5 cpus=10
+thread=6 cpus=12
+thread=7 cpus=14
+thread=8 cpus=16
+thread=9 cpus=18
+thread=10 cpus=20
+thread=11 cpus=22
+thread=12 cpus=24
+thread=13 cpus=26
+thread=14 cpus=28
+thread=15 cpus=30
+heat2d_compare 1 serial 2048 60 5
+heat2d_compare 1 omp 2048 60 5
+heat2d_compare 2 omp 2048 60 5
+thread=0 cpus=0
+thread=1 cpus=2
+heat2d_compare 4 omp 2048 60 5
+thread=0 cpus=0
+thread=1 cpus=2
+thread=2 cpus=4
+thread=3 cpus=6
+heat2d_compare 8 omp 2048 60 5
+thread=0 cpus=0
+thread=1 cpus=2
+thread=2 cpus=4
+thread=3 cpus=6
+thread=4 cpus=8
+thread=5 cpus=10
+thread=6 cpus=12
+thread=7 cpus=14
+heat2d_compare 16 omp 2048 60 5
+thread=0 cpus=0
+thread=1 cpus=2
+thread=2 cpus=4
+thread=3 cpus=6
+thread=4 cpus=8
+thread=5 cpus=10
+thread=6 cpus=12
+thread=7 cpus=14
+thread=8 cpus=16
+thread=9 cpus=18
+thread=10 cpus=20
+thread=11 cpus=22
+thread=12 cpus=24
+thread=13 cpus=26
+thread=14 cpus=28
+thread=15 cpus=30
+heat2d_triad 1 8388608 16 5
+heat2d_triad 2 8388608 16 5
+thread=0 cpus=0
+thread=1 cpus=2
+heat2d_triad 4 8388608 16 5
+thread=0 cpus=0
+thread=1 cpus=2
+thread=2 cpus=4
+thread=3 cpus=6
+heat2d_triad 8 8388608 16 5
+thread=0 cpus=0
+thread=1 cpus=2
+thread=2 cpus=4
+thread=3 cpus=6
+thread=4 cpus=8
+thread=5 cpus=10
+thread=6 cpus=12
+thread=7 cpus=14
+heat2d_triad 16 8388608 16 5
+thread=0 cpus=0
+thread=1 cpus=2
+thread=2 cpus=4
+thread=3 cpus=6
+thread=4 cpus=8
+thread=5 cpus=10
+thread=6 cpus=12
+thread=7 cpus=14
+thread=8 cpus=16
+thread=9 cpus=18
+thread=10 cpus=20
+thread=11 cpus=22
+thread=12 cpus=24
+thread=13 cpus=26
+thread=14 cpus=28
+thread=15 cpus=30
+cache_probe 1 1024 60 0
+cache_probe 1 1024 60 4
+cache_probe 1 1024 60 4
+cache_probe 1 1024 60 0
+cache_probe 1 1024 60 0
+cache_probe 1 1024 60 4
+cache_probe 1 1024 60 4
+cache_probe 1 1024 60 0
+cache_probe 1 1024 60 0
+cache_probe 1 1024 60 4
+cache_probe 1 2048 60 0
+cache_probe 1 2048 60 4
+cache_probe 1 2048 60 4
+cache_probe 1 2048 60 0
+cache_probe 1 2048 60 0
+cache_probe 1 2048 60 4
+cache_probe 1 2048 60 4
+cache_probe 1 2048 60 0
+cache_probe 1 2048 60 0
+cache_probe 1 2048 60 4

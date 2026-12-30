@@ -1,0 +1,17 @@
+phase,mode,level,group,pairs,irq_window_us,nonzero_irq,nonzero_hvs,nonzero_hyp,nonzero_soft,host_window_us,dispatched,migrated,wait_raw,dispatches,guest_pct
+profile,direct-tuned,watch,gap,41,1236.061,12,8,0,9,11751.6,41,16,67532,2503,82.8005624477155
+profile,direct-tuned,watch,ordinary,41,1203.328,15,13,0,8,11536.9,41,6,55643,2118,91.53743455974133
+profile,direct,thin,gap,58,,,,,,11737.7,58,12,67490,2550,85.4962595210226
+profile,direct,thin,ordinary,58,,,,,,11703.85,58,6,74150,2814,88.9202406308902
+profile,direct,watch,gap,56,1234.763,20,15,0,11,11780.75,56,19,70657,2623,86.30955323111196
+profile,direct,watch,ordinary,56,1202.211,16,10,0,7,11920.8,56,18,76258,2779,87.61220546213688
+profile,direct-tuned,thin,gap,49,,,,,,11690.4,49,7,62519,2333,86.21158733863629
+profile,direct-tuned,thin,ordinary,49,,,,,,11678.4,49,5,57476,2214,92.24742444253157
+replica,direct,thin,gap,74,,,,,,11545.9,74,13,74908,2859,86.23136218317282
+replica,direct,thin,ordinary,74,,,,,,11682.0,74,9,75198,2872,90.5037319982201
+replica,direct-tuned,thin,gap,36,,,,,,11517.15,36,3,44959,1729,86.36858202808232
+replica,direct-tuned,thin,ordinary,36,,,,,,11361.95,36,4,43555,1697,89.61839295887887
+replica,direct-tuned,watch,gap,39,1221.3,13,10,0,6,11666.7,39,10,44649,1662,86.6558496192948
+replica,direct-tuned,watch,ordinary,39,1186.619,9,6,0,2,12093.5,39,6,50987,1943,89.27732349600382
+replica,direct,watch,gap,58,1215.9845,29,24,0,12,11636.45,58,17,62387,2304,86.27726574052657
+replica,direct,watch,ordinary,58,1200.373,18,13,0,6,11612.35,58,13,52888,1972,89.36940698270607

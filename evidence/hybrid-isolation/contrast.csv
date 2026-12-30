@@ -1,0 +1,6 @@
+contrast,estimate_ms,blocks,loo_low_ms,loo_high_ms,positive_loo
+fresh_order_gap,-7.389906,16,-17.0343865,-2.846418,0
+shared_order_gap,4.888805,16,0.995349,6.515075,16
+shared_minus_fresh_gap,12.278711,16,5.2098985,22.727311,16
+probe_total,-6.3301035,12,-10.4971035,-3.8737335,0
+probe_first_solve,-1.936685,12,-2.387021,-0.9901075,0

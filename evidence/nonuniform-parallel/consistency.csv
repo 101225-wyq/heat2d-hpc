@@ -1,0 +1,10 @@
+backend,workers,pairs,max_current,max_previous
+omp,1,1810,0,0
+omp,2,1810,0,0
+omp,4,1810,0,0
+omp,8,1810,0,0
+mpi,1,1810,0,0
+mpi,2,1810,0,0
+mpi,3,1810,0,0
+mpi,4,1810,0,0
+mpi,5,1810,0,0

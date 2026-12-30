@@ -1,0 +1,10 @@
+Kernel: 6.18.33.2-microsoft-standard-WSL2
+CPU: AMD Ryzen 9 8945HX with Radeon Graphics
+Logical CPUs: 32
+MPI: mpirun (Open MPI) 4.1.6
+Load before: (1.46533203125, 0.98388671875, 0.44775390625)
+Warm-ups per case: 1
+Sizes: [1024, 2048]
+Workers: [1, 2, 4, 8, 16]
+Windows power plan: Balanced (before and after run). WSL 2.7.10.0. Host activity not isolated.
+Load after: (1.365234375, 1.07177734375, 0.52294921875)

@@ -1,0 +1,21 @@
+2026-12-30 10:03:16 CST Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+CPUs 8 10 12 14 SMT siblings 8-9 10-11 12-13 14-15
+mpiexec --bind-to none -n 4, rank pinning, one thread per process
+Three balanced squares, seed 133, DRNR, warmup 4, formal 48, diagnostic 48
+CLOCK_THREAD_CPUTIME_ID for compute CPU, steady clock for rows, MPI_Wtime for elapsed intervals
+material_bench SHA256 93a0b588fbe201228878ba7c66c056e8b8a09765f152f1a3f1af3e7e22f73d8f
+mpiexec (OpenRTE) 4.1.6
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.28.3
+Python 3.12.3
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_FLAGS:STRING=-Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+HEAT2D_COUNTERS:BOOL=OFF
+HEAT2D_MPI:BOOL=ON
+HEAT2D_NONUNIFORM_BATCH:BOOL=OFF
+HEAT2D_NONUNIFORM_PACKED:BOOL=ON
+HEAT2D_NONUNIFORM_SKIP_SOLO_BARRIERS:BOOL=OFF
+HEAT2D_OPENMP:BOOL=ON
+HEAT2D_SIMD:BOOL=OFF

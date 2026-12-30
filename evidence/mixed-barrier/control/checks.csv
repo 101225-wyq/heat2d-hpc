@@ -1,0 +1,17 @@
+job,slot,mode,rank,step,pulse,marker_ns,arrival_ns,common_ns,exit_ns,post_step,kind,reason,hops
+1,1,direct,0,24,arrival,162859,148584,789,1234,25,worker,elapsed,3
+1,1,direct,3,64,exit,155805,-2695,1092,152018,66,exit,inherited_worker,3
+1,2,direct-pair,0,24,arrival,159883,146390,250,-16950,25,worker,elapsed,3
+1,2,direct-pair,3,64,exit,151497,-882,150,150465,66,exit,inherited_worker,3
+2,1,direct-pair,0,24,arrival,172697,159488,220,-15303,25,worker,elapsed,3
+2,1,direct-pair,3,64,exit,154382,-1392,180,152810,66,exit,inherited_worker,3
+2,2,direct,0,24,arrival,159392,141414,645,1459,25,worker,elapsed,3
+2,2,direct,3,64,exit,156997,-5991,1502,149504,66,exit,inherited_worker,3
+3,1,direct,0,24,arrival,164151,148840,1104,599,25,worker,elapsed,3
+3,1,direct,3,64,exit,155254,-1984,1112,152158,66,exit,inherited_worker,3
+3,2,direct-pair,0,24,arrival,160173,147058,210,-252,25,worker,elapsed,3
+3,2,direct-pair,3,64,exit,152389,-1403,180,150806,66,exit,inherited_worker,3
+4,1,direct-pair,0,24,arrival,162828,149182,210,-261,25,worker,elapsed,3
+4,1,direct-pair,3,64,exit,154322,-1458,200,152664,66,exit,inherited_worker,3
+4,2,direct,0,24,arrival,159672,142670,672,1593,25,worker,elapsed,3
+4,2,direct,3,64,exit,186633,-6137,1132,179364,66,exit,inherited_worker,0

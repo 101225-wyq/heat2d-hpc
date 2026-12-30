@@ -1,0 +1,18 @@
+2026-12-27 14:41:30 CST Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+CPUs [0, 2, 4, 6, 8, 10, 12, 14] siblings ['0-1', '2-3', '4-5', '6-7', '8-9', '10-11', '12-13', '14-15']
+mpirun --bind-to none; per-worker sched_setaffinity; OMP_WAIT_POLICY=ACTIVE
+8 warmup steps, 96 timed steps, no diagnostic; reset from the same seed
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++
+CMAKE_CXX_FLAGS:STRING=-Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+HEAT2D_COUNTERS:BOOL=OFF
+HEAT2D_MPI:BOOL=ON
+HEAT2D_OPENMP:BOOL=ON
+HEAT2D_SIMD:BOOL=OFF
+mpirun (Open MPI) 4.1.6
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Only the two-thread end-of-step synchronization changes.
+libgomp1:amd64	14.2.0-4ubuntu2~24.04.1
+4x2 DRNR N=256 K=16 plain only, 8 trials per job

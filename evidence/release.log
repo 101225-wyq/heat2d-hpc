@@ -1,0 +1,46 @@
+ 1/16 Test  #1: grid_index .......................   Passed    0.00 sec
+ 2/16 Test  #2: field_buffers ....................   Passed    0.00 sec
+ 3/16 Test  #3: serial_pulse_and_stability .......   Passed    0.00 sec
+ 4/16 Test  #4: serial_convergence ...............   Passed    0.05 sec
+5: ranks=1 nx=10 ny=7 steps=5 max_abs_diff=0
+5: ranks=1 nx=8 ny=1 steps=4 max_abs_diff=0
+ 5/16 Test  #5: mpi_1 ............................   Passed    0.58 sec
+6: ranks=2 nx=10 ny=7 steps=5 max_abs_diff=0
+6: ranks=2 nx=8 ny=2 steps=4 max_abs_diff=0
+ 6/16 Test  #6: mpi_2 ............................   Passed    0.57 sec
+7: ranks=3 nx=10 ny=7 steps=5 max_abs_diff=0
+7: ranks=3 nx=8 ny=3 steps=4 max_abs_diff=0
+ 7/16 Test  #7: mpi_3 ............................   Passed    0.63 sec
+8: ranks=4 nx=10 ny=7 steps=5 max_abs_diff=0
+8: ranks=4 nx=8 ny=4 steps=4 max_abs_diff=0
+ 8/16 Test  #8: mpi_4 ............................   Passed    0.73 sec
+ 9/16 Test  #9: mpi_reject_empty .................   Passed    2.61 sec
+10: threads=1 max_abs_diff=0
+10/16 Test #10: omp_1 ............................   Passed    0.00 sec
+11: threads=2 max_abs_diff=0
+11/16 Test #11: omp_2 ............................   Passed    0.00 sec
+12: threads=4 max_abs_diff=0
+12/16 Test #12: omp_4 ............................   Passed    0.00 sec
+13: threads=8 max_abs_diff=0
+13/16 Test #13: omp_8 ............................   Passed    0.01 sec
+14: threads=16 max_abs_diff=0
+14/16 Test #14: omp_16 ...........................   Passed    0.01 sec
+15: repeat,seconds,max_abs_diff
+15/16 Test #15: column_equivalence ...............   Passed    0.00 sec
+16: heat2d_solve pulse 4 1 max_abs_diff 0
+16: heat2d_omp pulse 4 1 max_abs_diff 0
+16: heat2d_mpi pulse 4 1 max_abs_diff 0
+16: heat2d_solve pulse 9 0 max_abs_diff 0
+16: heat2d_omp pulse 9 0 max_abs_diff 0
+16: heat2d_mpi pulse 9 0 max_abs_diff 0
+16: heat2d_solve sine 9 15 max_abs_diff 5.551115123125783e-16
+16: heat2d_omp sine 9 15 max_abs_diff 5.551115123125783e-16
+16: heat2d_mpi sine 9 15 max_abs_diff 5.551115123125783e-16
+16: heat2d_solve pulse 13 8 max_abs_diff 1.3877787807814457e-17
+16: heat2d_omp pulse 13 8 max_abs_diff 1.3877787807814457e-17
+16: heat2d_mpi pulse 13 8 max_abs_diff 1.3877787807814457e-17
+16: heat2d_solve rejected unstable dt
+16: heat2d_omp rejected unstable dt
+16: heat2d_mpi rejected unstable dt
+16/16 Test #16: cli_reference ....................   Passed    5.30 sec
+100% tests passed, 0 tests failed out of 16

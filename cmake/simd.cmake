@@ -1,0 +1,141 @@
+if(NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64)$" OR
+   NOT CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    message(FATAL_ERROR "The controlled SIMD experiment requires x86-64 and G++")
+endif()
+# Different ISA flags apply only to the corresponding object files.
+# Never enable fast-math or FMA contraction for these comparisons.
+set(strict_fp -fno-fast-math -ffp-contract=off)
+set(vector_flags -mavx2 -mprefer-vector-width=256)
+target_compile_options(diffusion PRIVATE ${strict_fp})
+foreach(name scalar auto256 avx2)
+    if(name STREQUAL "avx2")
+        add_library(k_${name} OBJECT src/simd/avx2.cpp)
+    else()
+        add_library(k_${name} OBJECT src/simd/control.cpp)
+    endif()
+    target_link_libraries(k_${name} PRIVATE grid)
+    target_compile_options(k_${name} PRIVATE ${strict_fp})
+    if(name STREQUAL "scalar")
+        target_compile_definitions(k_scalar PRIVATE HEAT2D_SCALAR_CONTROL)
+    else()
+        target_compile_options(k_${name} PRIVATE ${vector_flags})
+    endif()
+    if(NOT name STREQUAL "auto256")
+        target_compile_options(k_${name} PRIVATE -fno-tree-vectorize)
+    endif()
+endforeach()
+
+add_library(simd_kernels src/simd/dispatch.cpp)
+target_link_libraries(simd_kernels PUBLIC diffusion PRIVATE k_scalar k_auto256 k_avx2)
+target_compile_definitions(heat2d_solve PRIVATE HEAT2D_SIMD)
+target_link_libraries(heat2d_solve PRIVATE simd_kernels)
+
+if(BUILD_TESTING)
+    add_executable(simd_tests tests/simd_tests.cpp)
+    target_link_libraries(simd_tests PRIVATE simd_kernels)
+    add_test(NAME simd_field COMMAND simd_tests)
+    foreach(name scalar auto256 avx2 avx2_blocked8 blocked8 auto256_blocked8)
+        add_test(NAME convergence_${name} COMMAND heat2d_solve --kernel ${name} verify)
+    endforeach()
+    add_test(NAME simd_reference COMMAND ${Python3_EXECUTABLE} -B
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/cli.py ${CMAKE_CURRENT_BINARY_DIR} simd)
+endif()
+
+add_executable(heat2d_worksets tools/worksets.cpp)
+target_link_libraries(heat2d_worksets PRIVATE simd_kernels)
+if(BUILD_TESTING)
+    add_test(NAME workset_tail COMMAND heat2d_worksets 23 17 2)
+endif()
+
+add_executable(heat2d_roof tools/roof_cal.cpp)
+target_link_libraries(heat2d_roof PRIVATE grid)
+target_compile_options(heat2d_roof PRIVATE ${strict_fp} -mprefer-vector-width=256)
+if(BUILD_TESTING)
+    add_test(NAME roof_compute COMMAND heat2d_roof compute 40 1001 2)
+    add_test(NAME roof_stream_odd COMMAND heat2d_roof stream 1157 5 2)
+    add_test(NAME roof_stream_even COMMAND heat2d_roof stream 1156 4 2)
+    add_test(NAME roof_records COMMAND ${Python3_EXECUTABLE} -B
+             ${CMAKE_CURRENT_SOURCE_DIR}/tests/roof_records.py)
+endif()
+
+if(HEAT2D_COUNTERS)
+    add_executable(simd_probe tools/cache_probe.cpp)
+    target_link_libraries(simd_probe PRIVATE simd_kernels)
+    target_compile_definitions(simd_probe PRIVATE HEAT2D_SIMD_PROBE)
+endif()
+
+if(HEAT2D_OPENMP)
+    # Keep the dispatcher and original kernels usable without AVX2.
+    add_library(omp_wide OBJECT src/simd/openmp.cpp)
+    target_link_libraries(omp_wide PRIVATE grid OpenMP::OpenMP_CXX)
+    target_compile_options(omp_wide PRIVATE ${strict_fp} ${vector_flags})
+    target_compile_options(diffusion_omp PRIVATE ${strict_fp})
+    target_compile_definitions(diffusion_omp PRIVATE HEAT2D_OMP_SIMD)
+    target_link_libraries(diffusion_omp PRIVATE omp_wide)
+    if(BUILD_TESTING)
+        add_executable(omp_simd_tests tests/omp_simd_tests.cpp)
+        target_link_libraries(omp_simd_tests PRIVATE diffusion_omp simd_kernels)
+        foreach(p 1 2 4 8 16 32)
+            add_test(NAME omp_simd_${p} COMMAND omp_simd_tests)
+            set_tests_properties(omp_simd_${p} PROPERTIES
+                ENVIRONMENT "OMP_NUM_THREADS=${p};OMP_DYNAMIC=false;OMP_WAIT_POLICY=PASSIVE"
+                PROCESSORS ${p} TIMEOUT 90)
+        endforeach()
+        add_test(NAME omp_simd_reference COMMAND ${Python3_EXECUTABLE} -B
+                 ${CMAKE_CURRENT_SOURCE_DIR}/tests/cli.py ${CMAKE_CURRENT_BINARY_DIR} omp_simd)
+        add_test(NAME omp_simd_convergence COMMAND heat2d_omp --simd verify)
+        add_test(NAME omp_simd_local_convergence COMMAND heat2d_omp --simd-local verify)
+        set_tests_properties(omp_simd_convergence omp_simd_local_convergence PROPERTIES
+            ENVIRONMENT "OMP_NUM_THREADS=4;OMP_DYNAMIC=false" PROCESSORS 4)
+    endif()
+endif()
+
+if(HEAT2D_OPENMP AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    add_executable(heat2d_omp_scale tools/omp_scale.cpp tools/omp_stream.cpp)
+    target_link_libraries(heat2d_omp_scale PRIVATE diffusion_omp simd_kernels)
+    target_compile_options(heat2d_omp_scale PRIVATE ${strict_fp})
+    set_source_files_properties(tools/omp_stream.cpp PROPERTIES COMPILE_OPTIONS "${vector_flags}")
+    if(BUILD_TESTING)
+        add_test(NAME omp_scale_records COMMAND ${Python3_EXECUTABLE} -B
+                 ${CMAKE_CURRENT_SOURCE_DIR}/tests/omp_scale_records.py ${CMAKE_CURRENT_BINARY_DIR})
+    endif()
+endif()
+
+if(HEAT2D_MPI)
+    target_compile_definitions(heat2d_mpi PRIVATE HEAT2D_MPI_SIMD)
+    target_link_libraries(heat2d_mpi PRIVATE simd_kernels)
+    if(BUILD_TESTING)
+        add_executable(mpi_fields tests/mpi_fields.cpp)
+        target_compile_definitions(mpi_fields PRIVATE HEAT2D_MPI_SIMD)
+        target_link_libraries(mpi_fields PRIVATE MPI::MPI_CXX simd_kernels)
+        foreach(p 1 2 3 4)
+            add_test(NAME mpi_fields_${p}
+                     COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} ${p}
+                             ${MPIEXEC_PREFLAGS} $<TARGET_FILE:mpi_fields> ${MPIEXEC_POSTFLAGS})
+            set_tests_properties(mpi_fields_${p} PROPERTIES PROCESSORS ${p} TIMEOUT 60)
+        endforeach()
+        add_test(NAME mpi_simd_convergence
+                 COMMAND ${MPIEXEC_EXECUTABLE} ${MPIEXEC_NUMPROC_FLAG} 3
+                         ${MPIEXEC_PREFLAGS} $<TARGET_FILE:heat2d_mpi> ${MPIEXEC_POSTFLAGS} --simd verify)
+        add_test(NAME mpi_simd_reference COMMAND ${Python3_EXECUTABLE} -B
+                 ${CMAKE_CURRENT_SOURCE_DIR}/tests/cli.py ${CMAKE_CURRENT_BINARY_DIR} mpi_simd)
+        set_tests_properties(mpi_simd_convergence mpi_simd_reference PROPERTIES PROCESSORS 3 TIMEOUT 120)
+    endif()
+endif()
+
+if(HEAT2D_MPI AND CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    add_executable(heat2d_mpi_overlap tools/mpi_overlap.cpp)
+    target_compile_definitions(heat2d_mpi_overlap PRIVATE HEAT2D_MPI_SIMD)
+    target_link_libraries(heat2d_mpi_overlap PRIVATE MPI::MPI_CXX simd_kernels)
+    target_compile_options(heat2d_mpi_overlap PRIVATE ${strict_fp})
+    add_executable(heat2d_mpi_scale tools/mpi_scale.cpp)
+    target_link_libraries(heat2d_mpi_scale PRIVATE MPI::MPI_CXX simd_kernels)
+    target_compile_options(heat2d_mpi_scale PRIVATE ${strict_fp})
+    if(BUILD_TESTING)
+        add_test(NAME unified_records COMMAND ${Python3_EXECUTABLE} -B
+                 ${CMAKE_CURRENT_SOURCE_DIR}/tests/unified_records.py ${CMAKE_CURRENT_BINARY_DIR})
+        add_test(NAME overlap_records COMMAND ${Python3_EXECUTABLE} -B
+                 ${CMAKE_CURRENT_SOURCE_DIR}/tests/overlap_records.py ${CMAKE_CURRENT_BINARY_DIR})
+        set_tests_properties(unified_records overlap_records PROPERTIES PROCESSORS 2 TIMEOUT 90)
+    endif()
+endif()

@@ -1,0 +1,22 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: ./build-quality
+ninja: no work to do.
+Internal ctest changing into directory: ./build-quality
+Test project ./build-quality
+    Start 1: grid_index
+1/6 Test #1: grid_index .......................   Passed    0.04 sec
+    Start 2: field_buffers
+2/6 Test #2: field_buffers ....................   Passed    0.02 sec
+    Start 3: serial_pulse_and_stability
+3/6 Test #3: serial_pulse_and_stability .......   Passed    0.02 sec
+    Start 4: serial_convergence
+4/6 Test #4: serial_convergence ...............   Passed    0.36 sec
+    Start 5: temporal_blocks
+5/6 Test #5: temporal_blocks ..................   Passed    0.22 sec
+    Start 6: blocked_convergence
+6/6 Test #6: blocked_convergence ..............   Passed    0.36 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   1.04 sec

@@ -1,0 +1,143 @@
+2026-12-26   Heat2D hybrid scheduling   Ubuntu 24.04 / WSL2
+Solver and instrumented kernels e7b900a, full flags in environment.txt
+
+Release OpenMP + MPI
+19/45 Test #19: hybrid_fields_1x2 ................   Passed    1.40 sec
+20/45 Test #20: hybrid_fields_2x1 ................   Passed    0.76 sec
+21/45 Test #21: hybrid_fields_2x4 ................   Passed    1.72 sec
+22/45 Test #22: hybrid_fields_3x2 ................   Passed    1.76 sec
+23/45 Test #23: hybrid_convergence ...............   Passed    1.02 sec
+24/45 Test #24: hybrid_local_verify ..............   Passed    1.06 sec
+25/45 Test #25: hybrid_linear_verify .............   Passed    1.09 sec
+26/45 Test #26: hybrid_split_verify ..............   Passed    1.09 sec
+27/45 Test #27: hybrid_overlap_verify ............   Passed    0.87 sec
+28/45 Test #28: hybrid_alternating_verify ........   Passed    0.86 sec
+29/45 Test #29: hybrid_weighted_verify ...........   Passed    0.88 sec
+30/45 Test #30: hybrid_combined_verify ...........   Passed    0.87 sec
+31/45 Test #31: hybrid_probe .....................   Passed    1.35 sec
+32/45 Test #32: hybrid_balance_time ..............   Passed    0.61 sec
+33/45 Test #33: hybrid_balance_profile ...........   Passed    0.59 sec
+35/45 Test #35: hybrid_reference .................   Passed   61.10 sec
+36/45 Test #36: hybrid_balance_records ...........   Passed    1.17 sec
+37/45 Test #37: hybrid_diagnostics ...............   Passed    0.73 sec
+38/45 Test #38: hybrid_records ...................   Passed    0.18 sec
+100% tests passed, 0 tests failed out of 45
+Total Test time (real) =  91.95 sec
+
+Release OpenMP + MPI + SIMD
+19/76 Test #19: hybrid_fields_1x2 ................   Passed    1.04 sec
+20/76 Test #20: hybrid_fields_2x1 ................   Passed    0.76 sec
+21/76 Test #21: hybrid_fields_2x4 ................   Passed    1.94 sec
+22/76 Test #22: hybrid_fields_3x2 ................   Passed    1.75 sec
+23/76 Test #23: hybrid_convergence ...............   Passed    1.07 sec
+24/76 Test #24: hybrid_local_verify ..............   Passed    1.08 sec
+25/76 Test #25: hybrid_linear_verify .............   Passed    1.08 sec
+26/76 Test #26: hybrid_split_verify ..............   Passed    1.06 sec
+27/76 Test #27: hybrid_overlap_verify ............   Passed    0.86 sec
+28/76 Test #28: hybrid_alternating_verify ........   Passed    0.83 sec
+29/76 Test #29: hybrid_weighted_verify ...........   Passed    0.86 sec
+30/76 Test #30: hybrid_combined_verify ...........   Passed    0.86 sec
+31/76 Test #31: hybrid_probe .....................   Passed    1.32 sec
+32/76 Test #32: hybrid_balance_time ..............   Passed    0.60 sec
+33/76 Test #33: hybrid_balance_profile ...........   Passed    0.64 sec
+35/76 Test #35: hybrid_reference .................   Passed   61.29 sec
+36/76 Test #36: hybrid_balance_records ...........   Passed    1.11 sec
+37/76 Test #37: hybrid_diagnostics ...............   Passed    0.71 sec
+38/76 Test #38: hybrid_records ...................   Passed    0.18 sec
+100% tests passed, 0 tests failed out of 76
+Total Test time (real) = 127.26 sec
+
+Debug ASan + UBSan hybrid subset, leak check disabled
+ 1/19 Test #19: hybrid_fields_1x2 ................   Passed    1.62 sec
+ 2/19 Test #20: hybrid_fields_2x1 ................   Passed    1.09 sec
+ 3/19 Test #21: hybrid_fields_2x4 ................   Passed    2.03 sec
+ 4/19 Test #22: hybrid_fields_3x2 ................   Passed    2.21 sec
+ 5/19 Test #23: hybrid_convergence ...............   Passed    1.21 sec
+ 6/19 Test #24: hybrid_local_verify ..............   Passed    1.22 sec
+ 7/19 Test #25: hybrid_linear_verify .............   Passed    1.20 sec
+ 8/19 Test #26: hybrid_split_verify ..............   Passed    1.22 sec
+ 9/19 Test #27: hybrid_overlap_verify ............   Passed    1.00 sec
+10/19 Test #28: hybrid_alternating_verify ........   Passed    1.00 sec
+11/19 Test #29: hybrid_weighted_verify ...........   Passed    1.00 sec
+12/19 Test #30: hybrid_combined_verify ...........   Passed    1.02 sec
+13/19 Test #31: hybrid_probe .....................   Passed    1.38 sec
+14/19 Test #32: hybrid_balance_time ..............   Passed    0.68 sec
+15/19 Test #33: hybrid_balance_profile ...........   Passed    0.66 sec
+16/19 Test #35: hybrid_reference .................   Passed   57.84 sec
+17/19 Test #36: hybrid_balance_records ...........   Passed    1.18 sec
+18/19 Test #37: hybrid_diagnostics ...............   Passed    0.72 sec
+19/19 Test #38: hybrid_records ...................   Passed    0.17 sec
+100% tests passed, 0 tests failed out of 19
+Total Test time (real) =  78.48 sec
+
+Independent Python reference, 3 MPI ranks x 2 threads, 6 inputs x 8 schedules
+Maximum absolute difference 5.551115123125783e-16
+heat2d_hybrid --threads 2 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule local pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule linear pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule split pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule overlap pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule alternating pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule weighted pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule combined pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule local pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule linear pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule split pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule overlap pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule alternating pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule weighted pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule combined pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule local sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule linear sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule split sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule overlap sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule alternating sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule weighted sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule combined sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule local pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule linear pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule split pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule overlap pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule alternating pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule weighted pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule combined pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule local sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule linear sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule split sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule overlap sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule alternating sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule weighted sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule combined sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule local pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule linear pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule split pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule overlap pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule alternating pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule weighted pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule combined pulse 14 17 max_abs_diff 3.469446951953614e-18
+
+Two-layer serial cross-checks (fields.log)   13200 cases across 11 layouts, maximum absolute difference 0
+Analytical convergence (convergence.log)   16/16 tables matched evidence/convergence.csv
+timings.csv   2432 raw rows, 768 solves, both layers, maximum absolute difference 0
+threads.csv   3360 raw rows, 480 solves, both layers, maximum absolute difference 0
+confirm.csv   512 raw rows, 128 solves, both layers, maximum absolute difference 0
+
+Previous experiment, 1024 x 1024, 4 x 2, same-repeat reanalysis of ../hybrid-wait/ranks.csv
+forward   baseline/overlap   ratio of medians 0.874305   paired median 0.968365   wins 2/5
+reverse   baseline/overlap   ratio of medians 0.776108   paired median 1.006840   wins 3/5
+
+Clean build from staged files, Release hybrid subset and offline reproduction
+
+100% tests passed, 0 tests failed out of 19
+
+Total Test time (real) =  76.94 sec
+4x2 combined verify matched serial
+Verified 16 longer runs (medians)
+Verified 96 summaries, 168 contrasts
+All three CSVs matched
+Plot matched

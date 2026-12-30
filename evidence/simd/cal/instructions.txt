@@ -1,0 +1,21 @@
+70:	c5 25 59 d8          	vmulpd %ymm0,%ymm11,%ymm11
+77:	c4 41 7d 59 d2       	vmulpd %ymm10,%ymm0,%ymm10
+7c:	c4 41 7d 59 c9       	vmulpd %ymm9,%ymm0,%ymm9
+81:	c4 41 7d 59 c0       	vmulpd %ymm8,%ymm0,%ymm8
+86:	c5 fd 59 ff          	vmulpd %ymm7,%ymm0,%ymm7
+8a:	c5 fd 59 f6          	vmulpd %ymm6,%ymm0,%ymm6
+8e:	c5 25 58 d9          	vaddpd %ymm1,%ymm11,%ymm11
+92:	c5 fd 59 ed          	vmulpd %ymm5,%ymm0,%ymm5
+96:	c5 2d 58 d1          	vaddpd %ymm1,%ymm10,%ymm10
+9a:	c5 fd 59 e4          	vmulpd %ymm4,%ymm0,%ymm4
+9e:	c5 35 58 c9          	vaddpd %ymm1,%ymm9,%ymm9
+a2:	c5 fd 59 db          	vmulpd %ymm3,%ymm0,%ymm3
+a6:	c5 3d 58 c1          	vaddpd %ymm1,%ymm8,%ymm8
+aa:	c5 fd 59 d2          	vmulpd %ymm2,%ymm0,%ymm2
+ae:	c5 c5 58 f9          	vaddpd %ymm1,%ymm7,%ymm7
+b2:	c5 cd 58 f1          	vaddpd %ymm1,%ymm6,%ymm6
+b6:	c5 d5 58 e9          	vaddpd %ymm1,%ymm5,%ymm5
+ba:	c5 dd 58 e1          	vaddpd %ymm1,%ymm4,%ymm4
+be:	c5 e5 58 d9          	vaddpd %ymm1,%ymm3,%ymm3
+c2:	c5 ed 58 d1          	vaddpd %ymm1,%ymm2,%ymm2
+158:	c5 f5 58 04 07       	vaddpd (%rdi,%rax,1),%ymm1,%ymm0

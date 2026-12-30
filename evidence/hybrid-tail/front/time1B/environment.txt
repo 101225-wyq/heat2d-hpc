@@ -1,0 +1,15 @@
+6.18.33.2-microsoft-standard-WSL2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+CPU order=[0, 2, 4, 6, 8, 10, 12, 14] power=Windows Balanced
+mpirun (Open MPI) 4.1.6
+c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Open MPI --bind-to none, taskset per rank, explicit OMP_PLACES
+OMP_DYNAMIC=false OMP_PROC_BIND=close GOMP_SPINCOUNT=300000
+Per mode, 1 warmup then 8 timed or 4 diagnostic rounds. CPU order above is the default. Actual CPUs and quiet-start samples in load.csv.
+load before=(3.486328125, 3.9326171875, 2.0439453125)
+/usr/bin/c++  -I./include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -fopenmp -MD -MT CMakeFiles/hybrid_adaptive.dir/tools/hybrid_adaptive.cpp.o -MF CMakeFiles/hybrid_adaptive.dir/tools/hybrid_adaptive.cpp.o.d -o CMakeFiles/hybrid_adaptive.dir/tools/hybrid_adaptive.cpp.o -c ./tools/hybrid_adaptive.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/diffusion.dir/src/solver.cpp.o -MF CMakeFiles/diffusion.dir/src/solver.cpp.o.d -o CMakeFiles/diffusion.dir/src/solver.cpp.o -c ./src/solver.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/diffusion.dir/src/blocked.cpp.o -MF CMakeFiles/diffusion.dir/src/blocked.cpp.o.d -o CMakeFiles/diffusion.dir/src/blocked.cpp.o -c ./src/blocked.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/grid.cpp.o -MF CMakeFiles/grid.dir/src/grid.cpp.o.d -o CMakeFiles/grid.dir/src/grid.cpp.o -c ./src/grid.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/field.cpp.o -MF CMakeFiles/grid.dir/src/field.cpp.o.d -o CMakeFiles/grid.dir/src/field.cpp.o -c ./src/field.cpp
+load after=(4.56689453125, 4.14892578125, 2.1455078125)

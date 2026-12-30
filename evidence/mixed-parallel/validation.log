@@ -1,0 +1,152 @@
+Heat2D H61/H62 | 2026-12-27 | 12c701f | Ubuntu 24.04 WSL2 | Windows Balanced
+G++ 13.3 / Open MPI 4.1.6 / C++17 / Release -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+17 mixed_* tests with both backends, including archive checks. Pure MPI or pure OpenMP also tested separately.
+Debug flags -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie
+Debug executable linker flags -no-pie
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+SIMD-enabled configuration checks the ordinary mixed kernels alongside the SIMD suite.
+CTest excerpts and totals
+
+Serial Release + NumPy replay of the H60 data
+5/20 Test  #5: mixed_fields .....................   Passed    0.00 sec
+6/20 Test  #6: mixed_balance ....................   Passed    0.01 sec
+7/20 Test  #7: mixed_convergence ................   Passed    0.22 sec
+8/20 Test  #8: mixed_corner .....................   Passed    0.01 sec
+9/20 Test  #9: mixed_conflict ...................   Passed    0.01 sec
+10/20 Test #10: mixed_reject .....................   Passed    0.01 sec
+100% tests passed, 0 tests failed out of 20
+Total Test time (real) =   0.70 sec
+Matched independent.csv
+Matched spectrum.csv
+Matched convergence.csv
+Matched balance.csv
+
+OpenMP + MPI Release, full regression
+5/120 Test   #5: mixed_fields .....................   Passed    0.01 sec
+6/120 Test   #6: mixed_balance ....................   Passed    0.01 sec
+7/120 Test   #7: mixed_convergence ................   Passed    0.21 sec
+8/120 Test   #8: mixed_corner .....................   Passed    0.00 sec
+9/120 Test   #9: mixed_conflict ...................   Passed    0.00 sec
+10/120 Test  #10: mixed_reject .....................   Passed    0.00 sec
+33/120 Test  #33: mixed_omp_1 ......................   Passed    0.01 sec
+34/120 Test  #34: mixed_omp_2 ......................   Passed    0.02 sec
+35/120 Test  #35: mixed_omp_3 ......................   Passed    0.02 sec
+36/120 Test  #36: mixed_omp_4 ......................   Passed    0.02 sec
+37/120 Test  #37: mixed_omp_verify .................   Passed    0.08 sec
+38/120 Test  #38: mixed_mpi_1 ......................   Passed    0.53 sec
+39/120 Test  #39: mixed_mpi_2 ......................   Passed    0.58 sec
+40/120 Test  #40: mixed_mpi_3 ......................   Passed    0.66 sec
+41/120 Test  #41: mixed_mpi_4 ......................   Passed    0.75 sec
+42/120 Test  #42: mixed_mpi_verify .................   Passed    0.90 sec
+93/120 Test  #93: mixed_parallel_records ...........   Passed    0.14 sec
+100% tests passed, 0 tests failed out of 120
+Total Test time (real) = 261.90 sec
+
+OpenMP + MPI + SIMD Release, mixed tests
+1/17 Test  #5: mixed_fields .....................   Passed    0.01 sec
+2/17 Test  #6: mixed_balance ....................   Passed    0.01 sec
+3/17 Test  #7: mixed_convergence ................   Passed    0.22 sec
+4/17 Test  #8: mixed_corner .....................   Passed    0.00 sec
+5/17 Test  #9: mixed_conflict ...................   Passed    0.00 sec
+6/17 Test #10: mixed_reject .....................   Passed    0.00 sec
+7/17 Test #33: mixed_omp_1 ......................   Passed    0.01 sec
+8/17 Test #34: mixed_omp_2 ......................   Passed    0.02 sec
+9/17 Test #35: mixed_omp_3 ......................   Passed    0.02 sec
+10/17 Test #36: mixed_omp_4 ......................   Passed    0.02 sec
+11/17 Test #37: mixed_omp_verify .................   Passed    0.11 sec
+12/17 Test #38: mixed_mpi_1 ......................   Passed    0.59 sec
+13/17 Test #39: mixed_mpi_2 ......................   Passed    0.81 sec
+14/17 Test #40: mixed_mpi_3 ......................   Passed    0.89 sec
+15/17 Test #41: mixed_mpi_4 ......................   Passed    0.83 sec
+16/17 Test #42: mixed_mpi_verify .................   Passed    0.85 sec
+17/17 Test #93: mixed_parallel_records ...........   Passed    0.14 sec
+100% tests passed, 0 tests failed out of 17
+Total Test time (real) =   4.54 sec
+
+OpenMP + MPI Debug, ASan + UBSan, mixed tests
+1/17 Test  #5: mixed_fields .....................   Passed    0.02 sec
+2/17 Test  #6: mixed_balance ....................   Passed    0.02 sec
+3/17 Test  #7: mixed_convergence ................   Passed    1.91 sec
+4/17 Test  #8: mixed_corner .....................   Passed    0.01 sec
+5/17 Test  #9: mixed_conflict ...................   Passed    0.01 sec
+6/17 Test #10: mixed_reject .....................   Passed    0.01 sec
+7/17 Test #33: mixed_omp_1 ......................   Passed    0.05 sec
+8/17 Test #34: mixed_omp_2 ......................   Passed    0.06 sec
+9/17 Test #35: mixed_omp_3 ......................   Passed    0.07 sec
+10/17 Test #36: mixed_omp_4 ......................   Passed    0.05 sec
+11/17 Test #37: mixed_omp_verify .................   Passed    0.54 sec
+12/17 Test #38: mixed_mpi_1 ......................   Passed    0.66 sec
+13/17 Test #39: mixed_mpi_2 ......................   Passed    0.80 sec
+14/17 Test #40: mixed_mpi_3 ......................   Passed    0.97 sec
+15/17 Test #41: mixed_mpi_4 ......................   Passed    1.15 sec
+16/17 Test #42: mixed_mpi_verify .................   Passed    1.53 sec
+17/17 Test #93: mixed_parallel_records ...........   Passed    0.17 sec
+100% tests passed, 0 tests failed out of 17
+Total Test time (real) =   8.06 sec
+
+OpenMP without MPI, mixed OpenMP tests
+1/5 Test #25: mixed_omp_1 ......................   Passed    0.01 sec
+2/5 Test #26: mixed_omp_2 ......................   Passed    0.02 sec
+3/5 Test #27: mixed_omp_3 ......................   Passed    0.02 sec
+4/5 Test #28: mixed_omp_4 ......................   Passed    0.02 sec
+5/5 Test #29: mixed_omp_verify .................   Passed    0.09 sec
+100% tests passed, 0 tests failed out of 5
+Total Test time (real) =   0.17 sec
+
+MPI without OpenMP, mixed MPI tests
+1/5 Test #27: mixed_mpi_1 ......................   Passed    0.50 sec
+2/5 Test #28: mixed_mpi_2 ......................   Passed    0.56 sec
+3/5 Test #29: mixed_mpi_3 ......................   Passed    0.63 sec
+4/5 Test #30: mixed_mpi_4 ......................   Passed    0.74 sec
+5/5 Test #31: mixed_mpi_verify .................   Passed    0.81 sec
+100% tests passed, 0 tests failed out of 5
+Total Test time (real) =   3.25 sec
+
+Fresh git archive 12c701f, strict Release, both backends, mixed tests + offline replay
+1/17 Test  #5: mixed_fields .....................   Passed    0.00 sec
+2/17 Test  #6: mixed_balance ....................   Passed    0.01 sec
+3/17 Test  #7: mixed_convergence ................   Passed    0.19 sec
+4/17 Test  #8: mixed_corner .....................   Passed    0.00 sec
+5/17 Test  #9: mixed_conflict ...................   Passed    0.00 sec
+6/17 Test #10: mixed_reject .....................   Passed    0.00 sec
+33: workers=1 wall_sets=81 field_pairs=1251 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+7/17 Test #33: mixed_omp_1 ......................   Passed    0.01 sec
+34: workers=2 wall_sets=81 field_pairs=1251 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+8/17 Test #34: mixed_omp_2 ......................   Passed    0.02 sec
+35: workers=3 wall_sets=81 field_pairs=1251 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+9/17 Test #35: mixed_omp_3 ......................   Passed    0.02 sec
+36: workers=4 wall_sets=81 field_pairs=1251 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+10/17 Test #36: mixed_omp_4 ......................   Passed    0.02 sec
+11/17 Test #37: mixed_omp_verify .................   Passed    0.08 sec
+38: workers=1 wall_sets=81 field_pairs=1251 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+12/17 Test #38: mixed_mpi_1 ......................   Passed    0.50 sec
+39: workers=2 wall_sets=81 field_pairs=1251 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+13/17 Test #39: mixed_mpi_2 ......................   Passed    0.57 sec
+40: workers=3 wall_sets=81 field_pairs=1251 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+14/17 Test #40: mixed_mpi_3 ......................   Passed    0.73 sec
+41: workers=4 wall_sets=81 field_pairs=1251 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+15/17 Test #41: mixed_mpi_4 ......................   Passed    0.82 sec
+16/17 Test #42: mixed_mpi_verify .................   Passed    0.89 sec
+17/17 Test #93: mixed_parallel_records ...........   Passed    0.14 sec
+100% tests passed, 0 tests failed out of 17
+Total Test time (real) =   4.03 sec
+Matched CLI uniform and eigenmode CSV across all backends
+Matched halo.csv
+Matched summary.csv
+Matched performance.png
+
+3x3 nodes, P=3, deliberately truncated halo vs production, see halo.csv
+Uniform and verify agreed in serial, OpenMP (4 threads) and MPI (3/4 ranks)
+DRNR,0,0,40.0,40.0,40.0,0.0
+DRNR,1,0,23.0,23.0,23.0,0.0
+DRNR,2,0,15.5,15.5,10.5,-5.0
+DRNR,0,1,40.0,40.0,40.0,0.0
+DRNR,1,1,22.5,22.5,22.5,0.0
+DRNR,2,1,15.0,15.0,10.0,-5.0
+DRNR,0,2,40.0,40.0,40.0,0.0
+DRNR,1,2,20.0,20.0,20.0,0.0
+DRNR,2,2,12.5,12.5,7.5,-5.0
+
+12 blocks x 3 backends x 2 sizes x 4 layouts = 288 timed advances
+All 288 two-layer comparisons agree with the serial recomputation (steps 96 and 95).
+A new measurement is not expected to reproduce the original wall-clock times.

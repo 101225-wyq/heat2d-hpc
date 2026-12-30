@@ -1,0 +1,105 @@
+Heat2D H131-H132 | MPI material walls and assembly reuse | 99b9efa32d48c13bd318c36b4a4f56a53683019b
+2026-12-29 | Linux WSL2 Ubuntu 24.04 | Python 3.12.3 | Matplotlib 3.11.2 NumPy 2.5.5
+Release Ninja -O3 -DNDEBUG -ffp-contract=off -Wall -Wextra -Wpedantic -Werror
+See environment.txt for toolchain and flags. Four MPI ranks. Implicit PCG not included.
+Clean git archive tree 449cedc44dc45b64bbe5999adc1974d113062963
+material_bench, measured and clean builds, SHA256 b2ef70d331d4ca5e7720da960d5c8b20b6d784bbcf71f3116f028a950c768e6c
+
+CTest | full Release -j22: 337 passed, hybrid_reference timed out. No timeout changes.
+338/338 Test #313: hybrid_reference ......................***Timeout 240.11 sec
+Release -j1 -R ^hybrid_reference$ retry | 100% tests passed, 0 tests failed out of 1 | Total Test time (real) = 147.08 sec
+Release serial, all tests | 100% tests passed, 0 tests failed out of 85 | Total Test time (real) =  41.37 sec
+Release OpenMP only, material_omp_* | 100% tests passed, 0 tests failed out of 5 | Total Test time (real) =   7.15 sec
+Release MPI only, material_mpi_* and material_wall_rows | 100% tests passed, 0 tests failed out of 37 | Total Test time (real) =  85.29 sec
+ASan + UBSan, material_* | 100% tests passed, 0 tests failed out of 49 | Total Test time (real) = 147.93 sec
+clean build, material_* | 100% tests passed, 0 tests failed out of 49 | Total Test time (real) =  46.76 sec
+Sanitizers: -Og -g -ffp-contract=off -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie -no-pie
+ASAN_OPTIONS=detect_leaks=0. No leak detection or sanitization of the optional performance campaign.
+
+Independent translation-unit compiler diagnostic with -fopt-info-vec-optimized:
+src/material.cpp:81:20: optimized: loop vectorized using 16 byte vectors
+src/material.cpp:81:20: optimized:  loop versioned for vectorization because of possible aliasing
+src/material.cpp:116:20: optimized: loop vectorized using 16 byte vectors
+src/material.cpp:116:20: optimized:  loop versioned for vectorization because of possible aliasing
+src/material.cpp:116:20: optimized: loop vectorized using 16 byte vectors
+src/material.cpp:116:20: optimized:  loop versioned for vectorization because of possible aliasing
+
+Numerical and timing evidence
+4 policies x (5 rank counts, 6 scale cases, 18 analytic walls) match archived references
+Figures and summaries recreated from the original measurement files. No timing values were regenerated.
+PASS archived plot reproduced byte-for-byte, 14 invalid-record variants rejected
+PASS 100 steps two_layer.csv each MPI policy vs serial cmp (three ranks)
+PASS direct CLI reread: balance.csv, scale.csv, interface.csv reproduced byte-for-byte.
+PASS 345 additional assembly comparisons across wall/reuse/wall-reuse and ranks 1..5.
+PASS 6 additional overflow recovery/continuation cases per configuration (0,7,8,9,10,15 accepted).
+PASS previous archived MPI heat and analytic results matched by all four policies.
+compact mpi workers=1 pairs=1426 max_current=0 max_previous=0
+compact mpi workers=2 pairs=1426 max_current=0 max_previous=0
+compact mpi workers=3 pairs=1426 max_current=0 max_previous=0
+compact mpi workers=4 pairs=1426 max_current=0 max_previous=0
+compact mpi workers=5 pairs=1426 max_current=0 max_previous=0
+wall mpi workers=1 pairs=1426 max_current=0 max_previous=0
+wall mpi workers=2 pairs=1426 max_current=0 max_previous=0
+wall mpi workers=3 pairs=1426 max_current=0 max_previous=0
+wall mpi workers=4 pairs=1426 max_current=0 max_previous=0
+wall mpi workers=5 pairs=1426 max_current=0 max_previous=0
+reuse mpi workers=1 pairs=1426 max_current=0 max_previous=0
+reuse mpi workers=2 pairs=1426 max_current=0 max_previous=0
+reuse mpi workers=3 pairs=1426 max_current=0 max_previous=0
+reuse mpi workers=4 pairs=1426 max_current=0 max_previous=0
+reuse mpi workers=5 pairs=1426 max_current=0 max_previous=0
+wall-reuse mpi workers=1 pairs=1426 max_current=0 max_previous=0
+wall-reuse mpi workers=2 pairs=1426 max_current=0 max_previous=0
+wall-reuse mpi workers=3 pairs=1426 max_current=0 max_previous=0
+wall-reuse mpi workers=4 pairs=1426 max_current=0 max_previous=0
+wall-reuse mpi workers=5 pairs=1426 max_current=0 max_previous=0
+
+balance.csv | rows=120
+max_current=0.0
+max_previous=0.0
+max_node=3.278322437735154e-16
+max_region=1.3814802437856627e-15
+max_slab=1.9275132569695694e-15
+max_step=1.925349934822282e-15
+max_cumulative=7.96070108839914e-15
+steps audited=12000
+
+scale.csv | rows=24
+max_current=0.0
+max_previous=0.0
+max_node=5.822841969115982e-18
+max_region=1.9575180782220123e-15
+max_slab=7.555982659806087e-16
+max_step=5.9824130406599906e-15
+max_cumulative=1.0210974192432263e-13
+steps audited=1152
+
+interface.csv | rows=72
+finest max_error min=0.0006327838382276241 max=0.0006418830569288048
+finest relative_flux_error min=3.2554304144172264e-05 max=3.317034531802321e-05
+finest order_max min=1.9705198803602233 max=1.9879368883001016
+finest order_l2 min=1.989671171862289 max=1.999745233245722
+finest order_flux min=1.9778060415885985 max=2.0011294427242294
+
+samples.csv | rows=864
+max_current=0.0
+max_previous=0.0
+
+432 formal + 432 diagnostic runs, 10368 rank calls, 36 groups verified
+rows=125000 walls=50000 overflow=19600
+72 timed MPI launches in 12 balanced blocks. Rank placement rotates every block.
+1728 diagnostic rank hits. No separate hit instrumentation in formal runs.
+Formal 48 steps include scatter/gather, assembly or comparison, advancing and releasing the slab.
+See docs/material-wall.md for separate timing of 1 x 48 and 4 x 12 steps.
+
+SHA256 (paths relative to evidence/material-wall/)
+7d8f63717a004eeca89c78af1d430c31d1548e5acca81633d46bea865e2ad6c4  balance.csv
+91823640968025040d6ede1491d8a28217badaafa701c8a8d25319985c82fb17  calls.csv.gz
+fafa57268fbec6225841de9c4308a0323b1d418623a8cb1f4ebdd951092cef74  environment.txt
+61fce8070b6dc6d36cc779f002938affaaf52873601e51dda2af842a018d3529  interface.csv
+76de4ccea9fd2aea0894d881d0ecba750170d04a5b2a2c0d4bf1040b57c7cfc3  load.csv
+1feaef51f849781aad1834c3eabc9a0d724474f030cfd30ffb5eb676a6756ebd  performance.png
+aba23f83e339e693baa20931490b0e44f39e7bc7ecdb1eda3266c0f9986bbbf3  samples.csv
+d68c2ed470a077a6690af942902a224765fc1fe494572d21bfe152f44aa7e0e9  scale.csv
+f157aec6176ae55329a6a9075ef4c776ff43870ed83fa3e22eb6af3ac9adb2d6  summary.csv
+417f5bdcd7693a9ab40607415570bb3b9064fc877f499032b89b06fe55e18335  workers.csv

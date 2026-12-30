@@ -1,0 +1,82 @@
+Heat2D H57/H58 | 2026-12-27 | d48bcf7 | Ubuntu 24.04 WSL2
+G++ 13.3 / C++17 / Release -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+Python 3.12.3 / NumPy 2.5.5 / Matplotlib 3.11.2 / OPENBLAS_NUM_THREADS=1 for clean replay
+Robin is serial in every configuration. CTest excerpts and totals follow.
+Targeted filter: ^(field_buffers|serial_.*|robin_.*|neumann_.*)$
+Debug flags: -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie ; linker -no-pie
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+
+Serial Release
+5/14 Test  #5: robin_fields .....................   Passed    0.00 sec
+6/14 Test  #6: robin_balance ....................   Passed    0.00 sec
+7/14 Test  #7: robin_convergence ................   Passed    0.22 sec
+8/14 Test  #8: robin_uniform ....................   Passed    0.00 sec
+9/14 Test  #9: robin_reject .....................   Passed    0.00 sec
+10/14 Test #10: neumann_fields ...................   Passed    0.00 sec
+11/14 Test #11: neumann_convergence ..............   Passed    0.05 sec
+12/14 Test #12: neumann_pulse ....................   Passed    0.00 sec
+100% tests passed, 0 tests failed out of 14
+Total Test time (real) =   0.42 sec
+
+OpenMP + MPI Release
+5/103 Test   #5: robin_fields .....................   Passed    0.00 sec
+6/103 Test   #6: robin_balance ....................   Passed    0.00 sec
+7/103 Test   #7: robin_convergence ................   Passed    0.19 sec
+8/103 Test   #8: robin_uniform ....................   Passed    0.00 sec
+9/103 Test   #9: robin_reject .....................   Passed    0.00 sec
+10/103 Test  #10: neumann_fields ...................   Passed    0.00 sec
+11/103 Test  #11: neumann_convergence ..............   Passed    0.05 sec
+12/103 Test  #12: neumann_pulse ....................   Passed    0.00 sec
+100% tests passed, 0 tests failed out of 103
+Total Test time (real) = 251.92 sec
+
+OpenMP + MPI + SIMD Release, targeted
+1/11 Test  #2: field_buffers ....................   Passed    0.00 sec
+2/11 Test  #3: serial_pulse_and_stability .......   Passed    0.00 sec
+3/11 Test  #4: serial_convergence ...............   Passed    0.04 sec
+4/11 Test  #5: robin_fields .....................   Passed    0.00 sec
+5/11 Test  #6: robin_balance ....................   Passed    0.00 sec
+6/11 Test  #7: robin_convergence ................   Passed    0.17 sec
+7/11 Test  #8: robin_uniform ....................   Passed    0.00 sec
+8/11 Test  #9: robin_reject .....................   Passed    0.00 sec
+9/11 Test #10: neumann_fields ...................   Passed    0.00 sec
+10/11 Test #11: neumann_convergence ..............   Passed    0.05 sec
+11/11 Test #12: neumann_pulse ....................   Passed    0.00 sec
+100% tests passed, 0 tests failed out of 11
+Total Test time (real) =   0.30 sec
+
+OpenMP + MPI Debug, ASan + UBSan, targeted
+1/11 Test  #2: field_buffers ....................   Passed    0.02 sec
+2/11 Test  #3: serial_pulse_and_stability .......   Passed    0.01 sec
+3/11 Test  #4: serial_convergence ...............   Passed    0.40 sec
+4/11 Test  #5: robin_fields .....................   Passed    0.02 sec
+5/11 Test  #6: robin_balance ....................   Passed    0.01 sec
+6/11 Test  #7: robin_convergence ................   Passed    1.44 sec
+7/11 Test  #8: robin_uniform ....................   Passed    0.01 sec
+8/11 Test  #9: robin_reject .....................   Passed    0.01 sec
+9/11 Test #10: neumann_fields ...................   Passed    0.01 sec
+10/11 Test #11: neumann_convergence ..............   Passed    0.40 sec
+11/11 Test #12: neumann_pulse ....................   Passed    0.01 sec
+100% tests passed, 0 tests failed out of 11
+Total Test time (real) =   2.35 sec
+
+Fresh git archive d48bcf7, serial Release, independent replay with --plot
+5/14 Test  #5: robin_fields .....................   Passed    0.00 sec
+6/14 Test  #6: robin_balance ....................   Passed    0.00 sec
+7/14 Test  #7: robin_convergence ................   Passed    0.17 sec
+8/14 Test  #8: robin_uniform ....................   Passed    0.00 sec
+9/14 Test  #9: robin_reject .....................   Passed    0.00 sec
+10/14 Test #10: neumann_fields ...................   Passed    0.00 sec
+11/14 Test #11: neumann_convergence ..............   Passed    0.05 sec
+12/14 Test #12: neumann_pulse ....................   Passed    0.00 sec
+100% tests passed, 0 tests failed out of 14
+Total Test time (real) =   0.38 sec
+Matched convergence.csv
+Matched balance.csv
+Matched independent.csv
+Matched spectrum.csv
+Matched robin.png
+Neumann convergence unchanged
+
+SIMD-enabled and sanitizer builds: convergence.csv and balance.csv match byte for byte.
+Independent control-volume CLI and spectral checks: scripts/robin_check.py, see independent.csv and spectrum.csv.

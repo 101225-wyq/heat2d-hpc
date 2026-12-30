@@ -1,0 +1,169 @@
+Heat2D H63/H64 | 2026-12-27 | kernel 30c6222 | Ubuntu 24.04 WSL2
+G++ 13.3 / Open MPI 4.1.6 / C++17 / Release -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+Timing build: HEAT2D_MPI=ON HEAT2D_OPENMP=ON HEAT2D_SIMD=OFF
+Debug flags -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie
+Debug executable linker flags -no-pie
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+CTest excerpts and totals. The 8x1 test runs separately with eight MPI slots.
+
+Preflight MPI + hybrid and separate 8x1, before timing
+1/11 Test #38: mixed_mpi_1 ......................   Passed    0.53 sec
+2/11 Test #39: mixed_mpi_2 ......................   Passed    0.58 sec
+3/11 Test #40: mixed_mpi_3 ......................   Passed    0.63 sec
+4/11 Test #41: mixed_mpi_4 ......................   Passed    0.73 sec
+5/11 Test #42: mixed_mpi_verify .................   Passed    0.83 sec
+43: workers=1 threads=8 profile_pairs=6 active_blocks=33 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1257 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+6/11 Test #43: mixed_hybrid_1x8 .................   Passed    1.26 sec
+44: workers=2 threads=4 profile_pairs=6 active_blocks=33 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1257 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+7/11 Test #44: mixed_hybrid_2x4 .................   Passed    1.58 sec
+45: workers=3 threads=2 profile_pairs=6 active_blocks=27 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1257 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+8/11 Test #45: mixed_hybrid_3x2 .................   Passed    1.51 sec
+46: workers=4 threads=2 profile_pairs=6 active_blocks=36 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1257 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+9/11 Test #46: mixed_hybrid_4x2 .................   Passed    1.72 sec
+47: workers=4 threads=1 profile_pairs=6 active_blocks=24 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1257 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+10/11 Test #47: mixed_hybrid_4x1 .................   Passed    0.76 sec
+48: 128,8192,7.62939453125e-06,0.0625,0.00049434090274047549,0.00016714684988272899,0.00049434090274047549,0.00049434090274047549,2.0001174410996461,2.0004885244437012
+11/11 Test #48: mixed_hybrid_verify ..............   Passed    2.46 sec
+100% tests passed, 0 tests failed out of 11
+Total Test time (real) =  12.62 sec
+workers=8 threads=1 profile_pairs=6 active_blocks=48 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1257 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+field_pairs total = 7542
+active_blocks total = 201
+heat_steps total = 3600
+
+Release MPI + OpenMP, all tests
+43/127 Test  #43: mixed_hybrid_1x8 .................   Passed    1.22 sec
+44/127 Test  #44: mixed_hybrid_2x4 .................   Passed    1.57 sec
+45/127 Test  #45: mixed_hybrid_3x2 .................   Passed    1.53 sec
+46/127 Test  #46: mixed_hybrid_4x2 .................   Passed    1.67 sec
+47/127 Test  #47: mixed_hybrid_4x1 .................   Passed    0.75 sec
+48/127 Test  #48: mixed_hybrid_verify ..............   Passed    2.35 sec
+99/127 Test  #99: mixed_hybrid_records .............   Passed    1.23 sec
+100% tests passed, 0 tests failed out of 127
+Total Test time (real) = 279.18 sec
+
+Serial Release, all tests
+5/20 Test  #5: mixed_fields .....................   Passed    0.01 sec
+6/20 Test  #6: mixed_balance ....................   Passed    0.01 sec
+7/20 Test  #7: mixed_convergence ................   Passed    0.19 sec
+8/20 Test  #8: mixed_corner .....................   Passed    0.00 sec
+9/20 Test  #9: mixed_conflict ...................   Passed    0.00 sec
+10/20 Test #10: mixed_reject .....................   Passed    0.00 sec
+100% tests passed, 0 tests failed out of 20
+Total Test time (real) =   0.67 sec
+
+MPI only, mixed_*
+1/11 Test  #5: mixed_fields .....................   Passed    0.00 sec
+2/11 Test  #6: mixed_balance ....................   Passed    0.01 sec
+3/11 Test  #7: mixed_convergence ................   Passed    0.19 sec
+4/11 Test  #8: mixed_corner .....................   Passed    0.00 sec
+5/11 Test  #9: mixed_conflict ...................   Passed    0.00 sec
+6/11 Test #10: mixed_reject .....................   Passed    0.00 sec
+7/11 Test #27: mixed_mpi_1 ......................   Passed    0.50 sec
+8/11 Test #28: mixed_mpi_2 ......................   Passed    0.55 sec
+9/11 Test #29: mixed_mpi_3 ......................   Passed    0.64 sec
+10/11 Test #30: mixed_mpi_4 ......................   Passed    0.73 sec
+11/11 Test #31: mixed_mpi_verify .................   Passed    0.80 sec
+100% tests passed, 0 tests failed out of 11
+Total Test time (real) =   3.44 sec
+
+OpenMP only, mixed_*
+1/11 Test  #5: mixed_fields .....................   Passed    0.00 sec
+2/11 Test  #6: mixed_balance ....................   Passed    0.01 sec
+3/11 Test  #7: mixed_convergence ................   Passed    0.18 sec
+4/11 Test  #8: mixed_corner .....................   Passed    0.00 sec
+5/11 Test  #9: mixed_conflict ...................   Passed    0.00 sec
+6/11 Test #10: mixed_reject .....................   Passed    0.00 sec
+7/11 Test #25: mixed_omp_1 ......................   Passed    0.01 sec
+8/11 Test #26: mixed_omp_2 ......................   Passed    0.01 sec
+9/11 Test #27: mixed_omp_3 ......................   Passed    0.02 sec
+10/11 Test #28: mixed_omp_4 ......................   Passed    0.02 sec
+11/11 Test #29: mixed_omp_verify .................   Passed    0.09 sec
+100% tests passed, 0 tests failed out of 11
+Total Test time (real) =   0.37 sec
+
+SIMD enabled Release, mixed_hybrid_* and separate 8x1
+1/7 Test #43: mixed_hybrid_1x8 .................   Passed    1.37 sec
+2/7 Test #44: mixed_hybrid_2x4 .................   Passed    1.73 sec
+3/7 Test #45: mixed_hybrid_3x2 .................   Passed    1.52 sec
+4/7 Test #46: mixed_hybrid_4x2 .................   Passed    1.84 sec
+5/7 Test #47: mixed_hybrid_4x1 .................   Passed    0.82 sec
+6/7 Test #48: mixed_hybrid_verify ..............   Passed    2.48 sec
+7/7 Test #99: mixed_hybrid_records .............   Passed    1.19 sec
+100% tests passed, 0 tests failed out of 7
+Total Test time (real) =  10.96 sec
+workers=8 threads=1 profile_pairs=6 active_blocks=48 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1257 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+
+ASan + UBSan Debug, mixed_hybrid_* and separate 8x1
+1/7 Test #43: mixed_hybrid_1x8 .................   Passed    1.32 sec
+2/7 Test #44: mixed_hybrid_2x4 .................   Passed    2.52 sec
+3/7 Test #45: mixed_hybrid_3x2 .................   Passed    2.15 sec
+4/7 Test #46: mixed_hybrid_4x2 .................   Passed    2.57 sec
+5/7 Test #47: mixed_hybrid_4x1 .................   Passed    1.04 sec
+6/7 Test #48: mixed_hybrid_verify ..............   Passed    3.33 sec
+7/7 Test #99: mixed_hybrid_records .............   Passed    1.33 sec
+100% tests passed, 0 tests failed out of 7
+Total Test time (real) =  14.28 sec
+workers=8 threads=1 profile_pairs=6 active_blocks=48 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1257 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+
+Rebuild of mixed targets from git archive 30c6222, mixed_* and CLI comparisons
+1/24 Test   #5: mixed_fields .....................   Passed    0.00 sec
+2/24 Test   #6: mixed_balance ....................   Passed    0.01 sec
+3/24 Test   #7: mixed_convergence ................   Passed    0.29 sec
+4/24 Test   #8: mixed_corner .....................   Passed    0.01 sec
+5/24 Test   #9: mixed_conflict ...................   Passed    0.00 sec
+6/24 Test  #10: mixed_reject .....................   Passed    0.00 sec
+7/24 Test  #33: mixed_omp_1 ......................   Passed    0.01 sec
+8/24 Test  #34: mixed_omp_2 ......................   Passed    0.02 sec
+9/24 Test  #35: mixed_omp_3 ......................   Passed    0.02 sec
+10/24 Test  #36: mixed_omp_4 ......................   Passed    0.02 sec
+11/24 Test  #37: mixed_omp_verify .................   Passed    0.09 sec
+12/24 Test  #38: mixed_mpi_1 ......................   Passed    0.52 sec
+13/24 Test  #39: mixed_mpi_2 ......................   Passed    0.57 sec
+14/24 Test  #40: mixed_mpi_3 ......................   Passed    0.68 sec
+15/24 Test  #41: mixed_mpi_4 ......................   Passed    0.75 sec
+16/24 Test  #42: mixed_mpi_verify .................   Passed    0.86 sec
+17/24 Test  #43: mixed_hybrid_1x8 .................   Passed    1.21 sec
+18/24 Test  #44: mixed_hybrid_2x4 .................   Passed    1.75 sec
+19/24 Test  #45: mixed_hybrid_3x2 .................   Passed    1.85 sec
+20/24 Test  #46: mixed_hybrid_4x2 .................   Passed    1.77 sec
+21/24 Test  #47: mixed_hybrid_4x1 .................   Passed    0.76 sec
+22/24 Test  #48: mixed_hybrid_verify ..............   Passed    2.62 sec
+23/24 Test  #99: mixed_hybrid_records .............   Passed    1.25 sec
+24/24 Test #100: mixed_parallel_records ...........   Passed    0.14 sec
+100% tests passed, 0 tests failed out of 24
+Total Test time (real) =  15.21 sec
+Matched CLI + eigen
+workers=8 threads=1 profile_pairs=6 active_blocks=48 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1257 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+Matched halo.csv
+Matched summary.csv
+Matched rotation.csv
+Matched performance.png
+Matched rotation-check.csv
+
+Final Release mixed_* regression
+17/24 Test  #43: mixed_hybrid_1x8 .................   Passed    0.99 sec
+18/24 Test  #44: mixed_hybrid_2x4 .................   Passed    1.40 sec
+19/24 Test  #45: mixed_hybrid_3x2 .................   Passed    1.48 sec
+20/24 Test  #46: mixed_hybrid_4x2 .................   Passed    1.63 sec
+21/24 Test  #47: mixed_hybrid_4x1 .................   Passed    0.75 sec
+22/24 Test  #48: mixed_hybrid_verify ..............   Passed    2.36 sec
+23/24 Test  #99: mixed_hybrid_records .............   Passed    1.30 sec
+100% tests passed, 0 tests failed out of 24
+Total Test time (real) =  13.63 sec
+
+OMP_THREAD_LIMIT=1 OMP_NUM_THREADS=2, -n 2 uniform, exit 1, empty stdout
+OpenMP team smaller than requested on at least one rank
+
+Coordinate rotation from tests/mixed_rotation.py on 34x34 nodes
+ranks,threads,N,steps,original_error,rotated_error,rotation_error
+1,8,33,96,0.0,3.552713678800501e-15,3.552713678800501e-15
+2,4,33,96,0.0,3.552713678800501e-15,3.552713678800501e-15
+4,2,33,96,0.0,3.552713678800501e-15,3.552713678800501e-15
+8,1,33,96,0.0,3.552713678800501e-15,3.552713678800501e-15
+
+480 regular + 480 diagnostic runs
+max_current max = 0.0
+max_previous max = 0.0
+profile_current max = 0.0
+profile_previous max = 0.0

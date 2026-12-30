@@ -1,0 +1,34 @@
+bb5e527bd9b6e67fe35210f8043f063b3ae6c8c2
+
+6.18.33.2-microsoft-standard-WSL2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+serial and OpenMP: 1 rank; MPI: 1 worker per rank; CPUs in CSV
+load before=(4.560546875, 2.02734375, 0.84912109375)
+1 Data 32K
+1 Instruction 32K
+2 Unified 1024K
+3 Unified 32768K
+c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -fopenmp -MD -MT CMakeFiles/heat2d_omp_scale.dir/tools/omp_scale.cpp.o -MF CMakeFiles/heat2d_omp_scale.dir/tools/omp_scale.cpp.o.d -o CMakeFiles/heat2d_omp_scale.dir/tools/omp_scale.cpp.o -c ./tools/omp_scale.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -fopenmp -mavx2 -mprefer-vector-width=256 -MD -MT CMakeFiles/heat2d_omp_scale.dir/tools/omp_stream.cpp.o -MF CMakeFiles/heat2d_omp_scale.dir/tools/omp_stream.cpp.o.d -o CMakeFiles/heat2d_omp_scale.dir/tools/omp_stream.cpp.o -c ./tools/omp_stream.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -mavx2 -mprefer-vector-width=256 -fopenmp -MD -MT CMakeFiles/omp_wide.dir/src/simd/openmp.cpp.o -MF CMakeFiles/omp_wide.dir/src/simd/openmp.cpp.o.d -o CMakeFiles/omp_wide.dir/src/simd/openmp.cpp.o -c ./src/simd/openmp.cpp
+/usr/bin/c++ -DHEAT2D_OMP_SIMD -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -fopenmp -MD -MT CMakeFiles/diffusion_omp.dir/src/openmp.cpp.o -MF CMakeFiles/diffusion_omp.dir/src/openmp.cpp.o.d -o CMakeFiles/diffusion_omp.dir/src/openmp.cpp.o -c ./src/openmp.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -MD -MT CMakeFiles/diffusion.dir/src/solver.cpp.o -MF CMakeFiles/diffusion.dir/src/solver.cpp.o.d -o CMakeFiles/diffusion.dir/src/solver.cpp.o -c ./src/solver.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -MD -MT CMakeFiles/diffusion.dir/src/blocked.cpp.o -MF CMakeFiles/diffusion.dir/src/blocked.cpp.o.d -o CMakeFiles/diffusion.dir/src/blocked.cpp.o -c ./src/blocked.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/grid.cpp.o -MF CMakeFiles/grid.dir/src/grid.cpp.o.d -o CMakeFiles/grid.dir/src/grid.cpp.o -c ./src/grid.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/field.cpp.o -MF CMakeFiles/grid.dir/src/field.cpp.o.d -o CMakeFiles/grid.dir/src/field.cpp.o -c ./src/field.cpp
+/usr/bin/c++ -DHEAT2D_SCALAR_CONTROL -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -fno-tree-vectorize -MD -MT CMakeFiles/k_scalar.dir/src/simd/control.cpp.o -MF CMakeFiles/k_scalar.dir/src/simd/control.cpp.o.d -o CMakeFiles/k_scalar.dir/src/simd/control.cpp.o -c ./src/simd/control.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -mavx2 -mprefer-vector-width=256 -MD -MT CMakeFiles/k_auto256.dir/src/simd/control.cpp.o -MF CMakeFiles/k_auto256.dir/src/simd/control.cpp.o.d -o CMakeFiles/k_auto256.dir/src/simd/control.cpp.o -c ./src/simd/control.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -mavx2 -mprefer-vector-width=256 -fno-tree-vectorize -MD -MT CMakeFiles/k_avx2.dir/src/simd/avx2.cpp.o -MF CMakeFiles/k_avx2.dir/src/simd/avx2.cpp.o.d -o CMakeFiles/k_avx2.dir/src/simd/avx2.cpp.o -c ./src/simd/avx2.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/simd_kernels.dir/src/simd/dispatch.cpp.o -MF CMakeFiles/simd_kernels.dir/src/simd/dispatch.cpp.o.d -o CMakeFiles/simd_kernels.dir/src/simd/dispatch.cpp.o -c ./src/simd/dispatch.cpp
+/usr/bin/c++  -I./include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -MD -MT CMakeFiles/heat2d_mpi_scale.dir/tools/mpi_scale.cpp.o -MF CMakeFiles/heat2d_mpi_scale.dir/tools/mpi_scale.cpp.o.d -o CMakeFiles/heat2d_mpi_scale.dir/tools/mpi_scale.cpp.o -c ./tools/mpi_scale.cpp
+heat2d_omp_scale sha256=74a4ebd6a8b425613ec037a5f0762e5391c8088d44a65b669dadb991c7c8600a
+heat2d_mpi_scale sha256=b99bcdc2dc38522fb517e814e71e9ca5d385e93c61ec27efdfe6943061298a4f
+host power plan=Windows Balanced 381b4222-f694-41f0-9685-ff5bb260df2e
+confirm=True
+mpirun (Open MPI) 4.1.6
+
+Report bugs to http://www.open-mpi.org/community/help/
+mpirun --bind-to none; each MPI worker sets its own singleton affinity
+OMP_DYNAMIC=false OMP_PROC_BIND=close OMP_PLACES=explicit GOMP_SPINCOUNT=300000
+load after= (7.130859375, 3.716796875, 1.57958984375)

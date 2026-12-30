@@ -1,0 +1,112 @@
+Internal ctest changing into directory: ./build-unified
+Test project ./build-unified
+      Start  1: grid_index
+ 1/53 Test  #1: grid_index .......................   Passed    0.00 sec
+      Start  2: field_buffers
+ 2/53 Test  #2: field_buffers ....................   Passed    0.00 sec
+      Start  3: serial_pulse_and_stability
+ 3/53 Test  #3: serial_pulse_and_stability .......   Passed    0.00 sec
+      Start  4: serial_convergence
+ 4/53 Test  #4: serial_convergence ...............   Passed    0.05 sec
+      Start  5: mpi_1
+ 5/53 Test  #5: mpi_1 ............................   Passed    0.60 sec
+      Start  6: mpi_2
+ 6/53 Test  #6: mpi_2 ............................   Passed    0.56 sec
+      Start  7: mpi_3
+ 7/53 Test  #7: mpi_3 ............................   Passed    0.65 sec
+      Start  8: mpi_4
+ 8/53 Test  #8: mpi_4 ............................   Passed    0.76 sec
+      Start  9: mpi_reject_empty
+ 9/53 Test  #9: mpi_reject_empty .................   Passed    2.63 sec
+      Start 10: omp_1
+10/53 Test #10: omp_1 ............................   Passed    0.01 sec
+      Start 11: omp_2
+11/53 Test #11: omp_2 ............................   Passed    0.01 sec
+      Start 12: omp_4
+12/53 Test #12: omp_4 ............................   Passed    0.01 sec
+      Start 13: omp_8
+13/53 Test #13: omp_8 ............................   Passed    0.01 sec
+      Start 14: omp_16
+14/53 Test #14: omp_16 ...........................   Passed    0.01 sec
+      Start 15: column_equivalence
+15/53 Test #15: column_equivalence ...............   Passed    0.01 sec
+      Start 16: cli_reference
+16/53 Test #16: cli_reference ....................   Passed    6.61 sec
+      Start 17: cache_records
+17/53 Test #17: cache_records ....................   Passed    0.10 sec
+      Start 18: temporal_blocks
+18/53 Test #18: temporal_blocks ..................   Passed    0.03 sec
+      Start 19: blocked_convergence
+19/53 Test #19: blocked_convergence ..............   Passed    0.05 sec
+      Start 20: local_convergence
+20/53 Test #20: local_convergence ................   Passed    0.02 sec
+      Start 21: triad_reference
+21/53 Test #21: triad_reference ..................   Passed    0.01 sec
+      Start 22: compare_serial
+22/53 Test #22: compare_serial ...................   Passed    0.00 sec
+      Start 23: compare_omp
+23/53 Test #23: compare_omp ......................   Passed    0.00 sec
+      Start 24: simd_field
+24/53 Test #24: simd_field .......................   Passed    0.02 sec
+      Start 25: convergence_scalar
+25/53 Test #25: convergence_scalar ...............   Passed    0.07 sec
+      Start 26: convergence_auto256
+26/53 Test #26: convergence_auto256 ..............   Passed    0.03 sec
+      Start 27: convergence_avx2
+27/53 Test #27: convergence_avx2 .................   Passed    0.03 sec
+      Start 28: convergence_avx2_blocked8
+28/53 Test #28: convergence_avx2_blocked8 ........   Passed    0.04 sec
+      Start 29: convergence_blocked8
+29/53 Test #29: convergence_blocked8 .............   Passed    0.05 sec
+      Start 30: convergence_auto256_blocked8
+30/53 Test #30: convergence_auto256_blocked8 .....   Passed    0.03 sec
+      Start 31: simd_reference
+31/53 Test #31: simd_reference ...................   Passed    0.22 sec
+      Start 32: workset_tail
+32/53 Test #32: workset_tail .....................   Passed    0.01 sec
+      Start 33: roof_compute
+33/53 Test #33: roof_compute .....................   Passed    0.00 sec
+      Start 34: roof_stream_odd
+34/53 Test #34: roof_stream_odd ..................   Passed    0.00 sec
+      Start 35: roof_stream_even
+35/53 Test #35: roof_stream_even .................   Passed    0.00 sec
+      Start 36: roof_records
+36/53 Test #36: roof_records .....................   Passed    0.19 sec
+      Start 37: omp_simd_1
+37/53 Test #37: omp_simd_1 .......................   Passed    0.02 sec
+      Start 38: omp_simd_2
+38/53 Test #38: omp_simd_2 .......................   Passed    0.15 sec
+      Start 39: omp_simd_4
+39/53 Test #39: omp_simd_4 .......................   Passed    0.29 sec
+      Start 40: omp_simd_8
+40/53 Test #40: omp_simd_8 .......................   Passed    0.58 sec
+      Start 41: omp_simd_16
+41/53 Test #41: omp_simd_16 ......................   Passed    1.14 sec
+      Start 42: omp_simd_32
+42/53 Test #42: omp_simd_32 ......................   Passed    2.30 sec
+      Start 43: omp_simd_reference
+43/53 Test #43: omp_simd_reference ...............   Passed    0.12 sec
+      Start 44: omp_simd_convergence
+44/53 Test #44: omp_simd_convergence .............   Passed    0.02 sec
+      Start 45: omp_simd_local_convergence
+45/53 Test #45: omp_simd_local_convergence .......   Passed    0.02 sec
+      Start 46: omp_scale_records
+46/53 Test #46: omp_scale_records ................   Passed    0.26 sec
+      Start 47: mpi_fields_1
+47/53 Test #47: mpi_fields_1 .....................   Passed    0.51 sec
+      Start 48: mpi_fields_2
+48/53 Test #48: mpi_fields_2 .....................   Passed    0.57 sec
+      Start 49: mpi_fields_3
+49/53 Test #49: mpi_fields_3 .....................   Passed    0.63 sec
+      Start 50: mpi_fields_4
+50/53 Test #50: mpi_fields_4 .....................   Passed    0.72 sec
+      Start 51: mpi_simd_convergence
+51/53 Test #51: mpi_simd_convergence .............   Passed    0.63 sec
+      Start 52: mpi_simd_reference
+52/53 Test #52: mpi_simd_reference ...............   Passed    6.44 sec
+      Start 53: unified_records
+53/53 Test #53: unified_records ..................   Passed    1.22 sec
+
+100% tests passed, 0 tests failed out of 53
+
+Total Test time (real) =  28.44 sec

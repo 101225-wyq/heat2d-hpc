@@ -1,0 +1,18 @@
+2026-12-29 19:55:27 CST Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+CPUs [8, 10, 12, 14] SMT siblings ['8-9', '10-11', '12-13', '14-15']
+serial first CPU, OMP close/active, MPI --bind-to none + rank pinning
+DRNR, 4 warmup steps, 48 measured, 48 separate diagnostic, seed 127
+mpiexec (OpenRTE) 4.1.6
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.28.3
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_FLAGS:STRING=-Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+HEAT2D_COUNTERS:BOOL=OFF
+HEAT2D_MPI:BOOL=ON
+HEAT2D_NONUNIFORM_BATCH:BOOL=OFF
+HEAT2D_NONUNIFORM_PACKED:BOOL=ON
+HEAT2D_NONUNIFORM_SKIP_SOLO_BARRIERS:BOOL=OFF
+HEAT2D_OPENMP:BOOL=ON
+HEAT2D_SIMD:BOOL=OFF

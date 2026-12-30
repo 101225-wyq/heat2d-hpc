@@ -1,0 +1,96 @@
+Heat2D H51 / H52, 2026-12-26 on Ubuntu 24.04 WSL2, Windows Balanced
+Parent 53014c3, sources + data ad6e3ee. Fixed CPU placement with --explicit-groups.
+Open MPI 4.1.6, g++ 13.3, -O3 -DNDEBUG -ffp-contract=off, explicit SIMD off for timing.
+Performance runs precede regression testing. Initial live and position checks passed before timing.
+
+Release MPI + OpenMP
+39/92 Test #39: hybrid_adaptive-block8_verify ....   Passed    0.97 sec
+46/92 Test #46: hybrid_position_sine .............   Passed    1.72 sec
+47/92 Test #47: hybrid_wave_2x2 ..................   Passed    9.13 sec
+48/92 Test #48: hybrid_wave_2x3 ..................   Passed    1.61 sec
+49/92 Test #49: hybrid_wave_3x2 ..................   Passed    1.71 sec
+50/92 Test #50: hybrid_wave_2x4 ..................   Passed    1.76 sec
+60/92 Test #60: hybrid_timing_pair ...............   Passed    2.18 sec
+67/92 Test #67: hybrid_timing_round ..............   Passed    1.31 sec
+69/92 Test #69: hybrid_reference .................   Passed  191.25 sec
+71/92 Test #71: hybrid_wave_records ..............   Passed    0.50 sec
+72/92 Test #72: hybrid_warmup_records ............   Passed    0.35 sec
+73/92 Test #73: hybrid_isolation_records .........   Passed    1.09 sec
+74/92 Test #74: hybrid_recovery_records ..........   Passed    0.27 sec
+75/92 Test #75: hybrid_position_records ..........   Passed    1.36 sec
+76/92 Test #76: hybrid_front_records .............   Passed    1.01 sec
+100% tests passed, 0 tests failed out of 92
+Total Test time (real) = 308.66 sec
+
+Release MPI + OpenMP + SIMD targeted
+1/8 Test #39: hybrid_adaptive-block8_verify ....   Passed    0.97 sec
+2/8 Test #46: hybrid_position_sine .............   Passed    1.51 sec
+3/8 Test #67: hybrid_timing_round ..............   Passed    0.98 sec
+4/8 Test #72: hybrid_warmup_records ............   Passed    0.37 sec
+5/8 Test #73: hybrid_isolation_records .........   Passed    1.12 sec
+6/8 Test #74: hybrid_recovery_records ..........   Passed    0.28 sec
+7/8 Test #75: hybrid_position_records ..........   Passed    1.43 sec
+8/8 Test #76: hybrid_front_records .............   Passed    1.15 sec
+100% tests passed, 0 tests failed out of 8
+Total Test time (real) =   7.80 sec
+
+Debug ASan + UBSan targeted, detect_leaks=0 halt_on_error=1
+1/8 Test #39: hybrid_adaptive-block8_verify ....   Passed    1.18 sec
+2/8 Test #46: hybrid_position_sine .............   Passed    2.26 sec
+3/8 Test #67: hybrid_timing_round ..............   Passed    2.19 sec
+4/8 Test #72: hybrid_warmup_records ............   Passed    0.34 sec
+5/8 Test #73: hybrid_isolation_records .........   Passed    1.08 sec
+6/8 Test #74: hybrid_recovery_records ..........   Passed    0.27 sec
+7/8 Test #75: hybrid_position_records ..........   Passed    1.38 sec
+8/8 Test #76: hybrid_front_records .............   Passed    0.95 sec
+100% tests passed, 0 tests failed out of 8
+Total Test time (real) =   9.66 sec
+
+Clean archive ad6e3ee Release targeted
+Matched evidence/hybrid-warmup/effects.csv
+Matched evidence/hybrid-warmup/launch.csv
+Matched evidence/hybrid-warmup/order.csv
+Matched evidence/hybrid-warmup/pairs.csv
+Matched evidence/hybrid-warmup/state.csv
+Matched evidence/hybrid-warmup/summary.csv
+Matched evidence/hybrid-warmup/targets.csv
+Matched evidence/hybrid-warmup/warmup.png
+4/14 Test #39: hybrid_adaptive-block8_verify ....   Passed    1.12 sec
+6/14 Test #46: hybrid_position_sine .............   Passed    1.87 sec
+8/14 Test #60: hybrid_timing_pair ...............   Passed    2.11 sec
+9/14 Test #67: hybrid_timing_round ..............   Passed    1.23 sec
+10/14 Test #72: hybrid_warmup_records ............   Passed    0.35 sec
+11/14 Test #73: hybrid_isolation_records .........   Passed    1.02 sec
+12/14 Test #74: hybrid_recovery_records ..........   Passed    0.25 sec
+13/14 Test #75: hybrid_position_records ..........   Passed    1.43 sec
+14/14 Test #76: hybrid_front_records .............   Passed    0.93 sec
+100% tests passed, 0 tests failed out of 14
+Total Test time (real) =  14.74 sec
+
+New explicit mode on all builds
+4094x513, 96 steps, 4x2, PDWTWTD: 42 solves, both layers, masks and timing checked
+Rejected P, TW and DW plans before solving
+
+Release, SIMD, ASan + UBSan and clean Release forced / no-trigger checks
+4094x513 96 steps 4x2 limit_ms=0 order=FMSBEbe hits=[0, 1, 1, 1, 1, 2, 2] 42 solves, masks and both layers checked
+4094x513 96 steps 4x2 limit_ms=60000 order=FMSBEbe hits=[0, 0, 0, 0, 0, 0, 0] 42 solves, masks and both layers checked
+A-H static and A-J migration checks on Release and clean archive
+A 0 2 4 6 8 10 12 14 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+B 4 6 8 10 12 14 0 2 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+C 8 10 12 14 0 2 4 6 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+D 12 14 0 2 4 6 8 10 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+E 2 0 6 4 10 8 14 12 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+F 6 4 10 8 14 12 2 0 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+G 10 8 14 12 2 0 6 4 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+H 14 12 2 0 6 4 10 8 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+4094x513 96 steps A-J masks and both layers matched
+Serial convergence CSV, last row
+128,2048,7.62939453125e-06,0.015625,5.6870462027402979e-06,2.00015708011441
+
+960 target solves + 480 added warmup solves + 120 primer solves. Both layer max abs differences = 0.
+
+Independent NumPy 2.5.5 audit: 100 sequential jobs, 260 fixed maps, 1040 rank windows and 1560 exact two-layer matches.
+Maximum pre_busy, pre_max and swap_pages: 0.021964555052790345 0.058823529411764705 0.0
+fresh D-W min/max span (ms) -1098.077798 -373.9434540000001
+shared D-W min/max span (ms) -1024.9499830000004 -328.9918200000001
+All quantiles, paired median differences, slow first counts and warmup wins matched.

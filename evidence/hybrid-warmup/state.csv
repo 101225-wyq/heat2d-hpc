@@ -1,0 +1,5 @@
+mode,prior_last,n,slow_first,median_first_ms,median_target_ms
+D,fast,28,1,71.4764145,421.603943
+D,slow,2,0,71.911671,484.739294
+W,fast,27,0,72.969775,429.735993
+W,slow,3,0,73.796452,418.698903

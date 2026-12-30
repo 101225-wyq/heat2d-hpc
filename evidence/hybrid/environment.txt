@@ -1,0 +1,17 @@
+6.18.33.2-microsoft-standard-WSL2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+CPUs=[0, 2, 4, 6, 8, 10, 12, 14] power=Windows Balanced
+mpirun (Open MPI) 4.1.6
+c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+taskset per rank, OMP_DYNAMIC=false OMP_PROC_BIND=close explicit places
+GOMP_SPINCOUNT=300000, one warmup then five samples per layout per batch
+load before=(0.82470703125, 1.04345703125, 0.59521484375)
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -fopenmp -MD -MT CMakeFiles/heat2d_bench.dir/src/bench.cpp.o -MF CMakeFiles/heat2d_bench.dir/src/bench.cpp.o.d -o CMakeFiles/heat2d_bench.dir/src/bench.cpp.o -c ./src/bench.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -fopenmp -MD -MT CMakeFiles/diffusion_omp.dir/src/openmp.cpp.o -MF CMakeFiles/diffusion_omp.dir/src/openmp.cpp.o.d -o CMakeFiles/diffusion_omp.dir/src/openmp.cpp.o -c ./src/openmp.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/diffusion.dir/src/solver.cpp.o -MF CMakeFiles/diffusion.dir/src/solver.cpp.o.d -o CMakeFiles/diffusion.dir/src/solver.cpp.o -c ./src/solver.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/diffusion.dir/src/blocked.cpp.o -MF CMakeFiles/diffusion.dir/src/blocked.cpp.o.d -o CMakeFiles/diffusion.dir/src/blocked.cpp.o -c ./src/blocked.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/grid.cpp.o -MF CMakeFiles/grid.dir/src/grid.cpp.o.d -o CMakeFiles/grid.dir/src/grid.cpp.o -c ./src/grid.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/field.cpp.o -MF CMakeFiles/grid.dir/src/field.cpp.o.d -o CMakeFiles/grid.dir/src/field.cpp.o -c ./src/field.cpp
+/usr/bin/c++  -I./include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/heat2d_mpi.dir/src/mpi.cpp.o -MF CMakeFiles/heat2d_mpi.dir/src/mpi.cpp.o.d -o CMakeFiles/heat2d_mpi.dir/src/mpi.cpp.o -c ./src/mpi.cpp
+/usr/bin/c++ -DHEAT2D_HYBRID -I./include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -fopenmp -MD -MT CMakeFiles/heat2d_hybrid.dir/src/mpi.cpp.o -MF CMakeFiles/heat2d_hybrid.dir/src/mpi.cpp.o.d -o CMakeFiles/heat2d_hybrid.dir/src/mpi.cpp.o -c ./src/mpi.cpp
+load after=(2.8837890625, 1.576171875, 0.80419921875)

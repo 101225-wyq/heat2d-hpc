@@ -1,0 +1,61 @@
+ 1/57 Test  #1: grid_index .......................   Passed    0.00 sec
+ 2/57 Test  #2: field_buffers ....................   Passed    0.00 sec
+ 3/57 Test  #3: serial_pulse_and_stability .......   Passed    0.00 sec
+ 4/57 Test  #4: serial_convergence ...............   Passed    0.05 sec
+ 5/57 Test  #5: mpi_1 ............................   Passed    0.50 sec
+ 6/57 Test  #6: mpi_2 ............................   Passed    0.56 sec
+ 7/57 Test  #7: mpi_3 ............................   Passed    0.63 sec
+ 8/57 Test  #8: mpi_4 ............................   Passed    0.72 sec
+ 9/57 Test  #9: mpi_immediate_verify .............   Passed    0.65 sec
+10/57 Test #10: mpi_split_verify .................   Passed    0.66 sec
+11/57 Test #11: mpi_overlap_verify ...............   Passed    0.66 sec
+12/57 Test #12: mpi_reject_empty .................   Passed    2.63 sec
+13/57 Test #13: omp_1 ............................   Passed    0.00 sec
+14/57 Test #14: omp_2 ............................   Passed    0.00 sec
+15/57 Test #15: omp_4 ............................   Passed    0.01 sec
+16/57 Test #16: omp_8 ............................   Passed    0.01 sec
+17/57 Test #17: omp_16 ...........................   Passed    0.01 sec
+18/57 Test #18: column_equivalence ...............   Passed    0.00 sec
+19/57 Test #19: cli_reference ....................   Passed    6.68 sec
+20/57 Test #20: cache_records ....................   Passed    0.10 sec
+21/57 Test #21: temporal_blocks ..................   Passed    0.04 sec
+22/57 Test #22: blocked_convergence ..............   Passed    0.05 sec
+23/57 Test #23: local_convergence ................   Passed    0.02 sec
+24/57 Test #24: triad_reference ..................   Passed    0.01 sec
+25/57 Test #25: compare_serial ...................   Passed    0.00 sec
+26/57 Test #26: compare_omp ......................   Passed    0.01 sec
+27/57 Test #27: simd_field .......................   Passed    0.02 sec
+28/57 Test #28: convergence_scalar ...............   Passed    0.09 sec
+29/57 Test #29: convergence_auto256 ..............   Passed    0.03 sec
+30/57 Test #30: convergence_avx2 .................   Passed    0.04 sec
+31/57 Test #31: convergence_avx2_blocked8 ........   Passed    0.03 sec
+32/57 Test #32: convergence_blocked8 .............   Passed    0.05 sec
+33/57 Test #33: convergence_auto256_blocked8 .....   Passed    0.03 sec
+34/57 Test #34: simd_reference ...................   Passed    0.23 sec
+35/57 Test #35: workset_tail .....................   Passed    0.00 sec
+36/57 Test #36: roof_compute .....................   Passed    0.00 sec
+37/57 Test #37: roof_stream_odd ..................   Passed    0.00 sec
+38/57 Test #38: roof_stream_even .................   Passed    0.00 sec
+39/57 Test #39: roof_records .....................   Passed    0.21 sec
+40/57 Test #40: omp_simd_1 .......................   Passed    0.02 sec
+41/57 Test #41: omp_simd_2 .......................   Passed    0.15 sec
+42/57 Test #42: omp_simd_4 .......................   Passed    0.32 sec
+43/57 Test #43: omp_simd_8 .......................   Passed    0.63 sec
+44/57 Test #44: omp_simd_16 ......................   Passed    1.26 sec
+45/57 Test #45: omp_simd_32 ......................   Passed    2.46 sec
+46/57 Test #46: omp_simd_reference ...............   Passed    0.13 sec
+47/57 Test #47: omp_simd_convergence .............   Passed    0.02 sec
+48/57 Test #48: omp_simd_local_convergence .......   Passed    0.02 sec
+49/57 Test #49: omp_scale_records ................   Passed    0.25 sec
+50/57 Test #50: mpi_fields_1 .....................   Passed    0.57 sec
+51/57 Test #51: mpi_fields_2 .....................   Passed    0.69 sec
+52/57 Test #52: mpi_fields_3 .....................   Passed    0.81 sec
+53/57 Test #53: mpi_fields_4 .....................   Passed    1.02 sec
+54/57 Test #54: mpi_simd_convergence .............   Passed    0.68 sec
+55/57 Test #55: mpi_simd_reference ...............   Passed   25.25 sec
+56/57 Test #56: unified_records ..................   Passed    1.24 sec
+57/57 Test #57: overlap_records ..................   Passed    3.49 sec
+100% tests passed, 0 tests failed out of 57
+Total Test time (real) =  53.81 sec
+三项验证均通过
+Verified 11 tables. New numerical field and figures in the temporary build directory

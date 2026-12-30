@@ -1,0 +1,5 @@
+scope,mode,n,slow_first,p90_first_ms,hit2,hit3,hit4,eligible,fast_next,fast_both
+fresh,F,64,8,103.6762171,4,2,3,9,3,2
+fresh,e,64,7,101.3992364,7,1,1,9,5,5
+shared,F,64,7,104.6451461,4,0,4,8,2,2
+shared,e,64,7,101.1884476,5,3,3,11,6,6

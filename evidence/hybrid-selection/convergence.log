@@ -1,0 +1,10 @@
+adaptive ranks=1 threads=8 serial CSV matched
+adaptive ranks=2 threads=4 serial CSV matched
+adaptive ranks=3 threads=2 serial CSV matched
+adaptive ranks=4 threads=2 serial CSV matched
+adaptive ranks=8 threads=1 serial CSV matched
+adaptive-v1 ranks=1 threads=8 serial CSV matched
+adaptive-v1 ranks=2 threads=4 serial CSV matched
+adaptive-v1 ranks=3 threads=2 serial CSV matched
+adaptive-v1 ranks=4 threads=2 serial CSV matched
+adaptive-v1 ranks=8 threads=1 serial CSV matched

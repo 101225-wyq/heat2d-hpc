@@ -1,0 +1,101 @@
+Heat2D H129-H130 | MPI material reductions and compact coefficients | dab483c7114c161a02d89731ca75ec01c63970f0
+2026-12-29 | Linux WSL2 Ubuntu 24.04 | Python 3.12.3 | Matplotlib 3.11.2 NumPy 2.5.5
+Release Ninja -O3 -DNDEBUG -ffp-contract=off -Wall -Wextra -Wpedantic -Werror
+See environment.txt for toolchain and flags. Four MPI ranks. Implicit PCG not included.
+Clean git archive tree bf769694b97b9f9ef1d4dae635032a1570c0ae67
+material_bench, measured and clean builds, SHA256 74bfd1e24e47b1e07ac920837b3b1de74b3ea235c1b3ba3bbb82bec5115531fc
+
+CTest | full Release -j22: 320 passed, hybrid_reference timed out. No timeout changes.
+321/321 Test #296: hybrid_reference ......................***Timeout 240.11 sec
+Release -j1 -R ^hybrid_reference$ retry | 100% tests passed, 0 tests failed out of 1 | Total Test time (real) = 177.66 sec
+Release serial, all tests | 100% tests passed, 0 tests failed out of 85 | Total Test time (real) =  35.81 sec
+Release OpenMP only, material_omp_* | 100% tests passed, 0 tests failed out of 5 | Total Test time (real) =   6.43 sec
+Release MPI only, material_mpi_* | 100% tests passed, 0 tests failed out of 21 | Total Test time (real) =  69.12 sec
+ASan + UBSan, material_* | 100% tests passed, 0 tests failed out of 32 | Total Test time (real) =  69.89 sec
+clean build, material_* | 100% tests passed, 0 tests failed out of 32 | Total Test time (real) =  77.97 sec
+documented commands, material_* | 100% tests passed, 0 tests failed out of 32 | Total Test time (real) =  75.33 sec
+Sanitizers: -Og -g -ffp-contract=off -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie -no-pie
+ASAN_OPTIONS=detect_leaks=0. No leak detection or sanitization of the optional performance campaign.
+
+Independent translation-unit compiler diagnostic with -fopt-info-vec-optimized:
+src/material.cpp:81:20: optimized: loop vectorized using 16 byte vectors
+src/material.cpp:81:20: optimized:  loop versioned for vectorization because of possible aliasing
+
+Numerical and timing evidence
+4 policies x (5 rank counts, 6 scale cases, 18 analytic walls) match archived references
+Figures and summaries recreated from the original measurement files; no timing values were regenerated.
+PASS archived plot reproduced byte-for-byte, synthetic clocks and invalid-record rejection
+PASS 100 steps two_layer.csv each MPI policy vs serial cmp (three ranks)
+PASS direct CLI reread: balance.csv, scale.csv, interface.csv reproduced byte-for-byte.
+PASS 6 additional overflow recovery/continuation cases per configuration (0,7,8,9,10,15 accepted).
+PASS previous archived MPI heat and analytic results matched by all four policies.
+base mpi workers=1 pairs=1426 max_current=0 max_previous=0
+base mpi workers=2 pairs=1426 max_current=0 max_previous=0
+base mpi workers=3 pairs=1426 max_current=0 max_previous=0
+base mpi workers=4 pairs=1426 max_current=0 max_previous=0
+base mpi workers=5 pairs=1426 max_current=0 max_previous=0
+batch mpi workers=1 pairs=1426 max_current=0 max_previous=0
+batch mpi workers=2 pairs=1426 max_current=0 max_previous=0
+batch mpi workers=3 pairs=1426 max_current=0 max_previous=0
+batch mpi workers=4 pairs=1426 max_current=0 max_previous=0
+batch mpi workers=5 pairs=1426 max_current=0 max_previous=0
+compact mpi workers=1 pairs=1426 max_current=0 max_previous=0
+compact mpi workers=2 pairs=1426 max_current=0 max_previous=0
+compact mpi workers=3 pairs=1426 max_current=0 max_previous=0
+compact mpi workers=4 pairs=1426 max_current=0 max_previous=0
+compact mpi workers=5 pairs=1426 max_current=0 max_previous=0
+both mpi workers=1 pairs=1426 max_current=0 max_previous=0
+both mpi workers=2 pairs=1426 max_current=0 max_previous=0
+both mpi workers=3 pairs=1426 max_current=0 max_previous=0
+both mpi workers=4 pairs=1426 max_current=0 max_previous=0
+both mpi workers=5 pairs=1426 max_current=0 max_previous=0
+
+balance.csv | rows=120
+max_current=0.0
+max_previous=0.0
+max_node=3.278322437735154e-16
+max_region=1.3814802437856627e-15
+max_slab=1.9275132569695694e-15
+max_step=1.925349934822282e-15
+max_cumulative=7.96070108839914e-15
+steps audited=12000
+
+scale.csv | rows=24
+max_current=0.0
+max_previous=0.0
+max_node=5.822841969115982e-18
+max_region=1.9575180782220123e-15
+max_slab=7.555982659806087e-16
+max_step=5.9824130406599906e-15
+max_cumulative=1.0210974192432263e-13
+steps audited=1152
+
+interface.csv | rows=72
+finest max_error min=0.0006327838382276241 max=0.0006418830569288048
+finest relative_flux_error min=3.2554304144172264e-05 max=3.317034531802321e-05
+finest order_max min=1.9705198803602233 max=1.9879368883001016
+finest order_l2 min=1.989671171862289 max=1.999745233245722
+finest order_flux min=1.9778060415885985 max=2.0011294427242294
+
+samples.csv | rows=576
+max_current=0.0
+max_previous=0.0
+
+288 timed, 288 diagnostic, 1152 rank records, 55296 steps, 24 groups verified
+48 launches, each matched block shares rank binding. The 4 CPU rotations occur three times each.
+All per-step ns checked against rank phases and the final-arrival bound on this Linux host.
+Formal timing: 48 steps with setup + scatter/gather. Phase tracing ran separately.
+See docs/material-reduce.md for the distinction between lead and completion time.
+
+SHA256 (paths relative to evidence/material-reduce/)
+fb4a7238a8cbc77d399d177cb85a1f17113f39a837af6c7696b320b51a15df49  balance.csv
+a39d2464c65cedba13959fb3207f57ee822ef94c8351fd35e86c68cab51c7078  environment.txt
+7daeced0cb2f1e074a5ace593f21e1c5b9104da12c7c65208d8d36cbc45a668e  interface.csv
+04f69827f79f0b814021e8241f1f680acfaaac0506a1e3d5d245540581005293  load.csv
+695d8eabda68b9f1c518e3161f6cad50d99007db5a7fc1661dce39188e308450  performance.png
+0995fe3abf4fec9033d276b2b3faab80431698b13d20b84dfc8b502823e05c18  ranks.csv
+938dae75bff6090ac8856fddf415e4761296d5aafe305f41f068f1d592b25093  samples.csv
+6aa57569fb08a16aba769e0fc67bba3301ca26889f3640c866ac4feb14841342  scale.csv
+670639abf1e9601ba3e152e6224a7fabda68ac0abee8e2c8fb11484382652050  steps.csv.gz
+fc35e121f6636b0dfed85f269924a0157a498fe01c314cee0fed767aa4426686  summary.csv
+5f4ee52ec7a1f8ddbd673c52335c3cedcb816e1a954791085e2394bcd18bff13  workers.csv

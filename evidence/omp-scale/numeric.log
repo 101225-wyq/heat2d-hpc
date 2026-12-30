@@ -1,0 +1,34 @@
+37: threads=1 cases=336 max_abs_diff=0
+38: threads=2 cases=336 max_abs_diff=0
+39: threads=4 cases=336 max_abs_diff=0
+40: threads=8 cases=336 max_abs_diff=0
+41: threads=16 cases=336 max_abs_diff=0
+42: threads=32 cases=336 max_abs_diff=0
+43: heat2d_omp --simd pulse 4 1 max_abs_diff 0
+43: heat2d_omp --simd-local pulse 4 1 max_abs_diff 0
+43: heat2d_omp --simd pulse 9 0 max_abs_diff 0
+43: heat2d_omp --simd-local pulse 9 0 max_abs_diff 0
+43: heat2d_omp --simd sine 9 15 max_abs_diff 5.551115123125783e-16
+43: heat2d_omp --simd-local sine 9 15 max_abs_diff 5.551115123125783e-16
+43: heat2d_omp --simd pulse 13 8 max_abs_diff 1.3877787807814457e-17
+43: heat2d_omp --simd-local pulse 13 8 max_abs_diff 1.3877787807814457e-17
+43: heat2d_omp --simd sine 12 11 max_abs_diff 1.1102230246251565e-16
+43: heat2d_omp --simd-local sine 12 11 max_abs_diff 1.1102230246251565e-16
+43: heat2d_omp --simd pulse 14 17 max_abs_diff 3.469446951953614e-18
+43: heat2d_omp --simd-local pulse 14 17 max_abs_diff 3.469446951953614e-18
+43: heat2d_omp --simd rejected unstable dt
+43: heat2d_omp --simd-local rejected unstable dt
+The following tests passed:
+100% tests passed, 0 tests failed out of 9
+--simd threads=1 convergence.csv identical
+--simd-local threads=1 convergence.csv identical
+--simd threads=2 convergence.csv identical
+--simd-local threads=2 convergence.csv identical
+--simd threads=4 convergence.csv identical
+--simd-local threads=4 convergence.csv identical
+--simd threads=8 convergence.csv identical
+--simd-local threads=8 convergence.csv identical
+--simd threads=16 convergence.csv identical
+--simd-local threads=16 convergence.csv identical
+--simd threads=32 convergence.csv identical
+--simd-local threads=32 convergence.csv identical

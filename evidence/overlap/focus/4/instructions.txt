@@ -1,0 +1,44 @@
+scalar
+dd:	f2 0f 59 c4          	mulsd  %xmm4,%xmm0
+f7:	f2 0f 59 d1          	mulsd  %xmm1,%xmm2
+
+baseline
+264:	66 0f 58 f2          	addpd  %xmm2,%xmm6
+268:	66 0f 5c c6          	subpd  %xmm6,%xmm0
+26c:	66 0f 58 c7          	addpd  %xmm7,%xmm0
+275:	66 0f 59 c5          	mulpd  %xmm5,%xmm0
+279:	66 0f 58 c2          	addpd  %xmm2,%xmm0
+283:	66 0f 5c d6          	subpd  %xmm6,%xmm2
+287:	66 0f 58 d7          	addpd  %xmm7,%xmm2
+28b:	66 0f 59 d4          	mulpd  %xmm4,%xmm2
+28f:	66 0f 58 c2          	addpd  %xmm2,%xmm0
+
+auto256
+22c:	c5 6d 58 c2          	vaddpd %ymm2,%ymm2,%ymm8
+230:	c4 c1 7d 5c c0       	vsubpd %ymm8,%ymm0,%ymm0
+235:	c4 c1 7d 58 04 02    	vaddpd (%r10,%rax,1),%ymm0,%ymm0
+23b:	c5 fd 59 c7          	vmulpd %ymm7,%ymm0,%ymm0
+23f:	c5 fd 58 c2          	vaddpd %ymm2,%ymm0,%ymm0
+24a:	c4 c1 6d 5c d0       	vsubpd %ymm8,%ymm2,%ymm2
+24f:	c4 c1 6d 58 14 01    	vaddpd (%r9,%rax,1),%ymm2,%ymm2
+255:	c5 ed 59 d6          	vmulpd %ymm6,%ymm2,%ymm2
+259:	c5 fd 58 c2          	vaddpd %ymm2,%ymm0,%ymm0
+
+avx2
+d0:	c5 cd 58 ee          	vaddpd %ymm6,%ymm6,%ymm5
+d4:	c5 c5 5c c5          	vsubpd %ymm5,%ymm7,%ymm0
+de:	c5 fd 58 04 f8       	vaddpd (%rax,%rdi,8),%ymm0,%ymm0
+e3:	c5 c5 5c ed          	vsubpd %ymm5,%ymm7,%ymm5
+e7:	c5 d5 58 6c fe 08    	vaddpd 0x8(%rsi,%rdi,8),%ymm5,%ymm5
+ed:	c5 fd 59 c2          	vmulpd %ymm2,%ymm0,%ymm0
+f1:	c5 d5 59 ec          	vmulpd %ymm4,%ymm5,%ymm5
+f5:	c5 d5 58 ee          	vaddpd %ymm6,%ymm5,%ymm5
+f9:	c5 fd 58 c5          	vaddpd %ymm5,%ymm0,%ymm0
+
+heat2d_mpi_overlap auto256
+12a8b:	c5 fd 59 c7          	vmulpd %ymm7,%ymm0,%ymm0
+12aa5:	c5 ed 59 d6          	vmulpd %ymm6,%ymm2,%ymm2
+
+heat2d_mpi_overlap auto256_rows
+12ecb:	c5 fd 59 c4          	vmulpd %ymm4,%ymm0,%ymm0
+12ee5:	c5 c5 59 fa          	vmulpd %ymm2,%ymm7,%ymm7

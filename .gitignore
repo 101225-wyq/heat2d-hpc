@@ -1,0 +1,26 @@
+# Out-of-source builds, tools and local Python environments
+/build*/
+/cmake-build-*/
+/CMakeUserPresets.json
+/compile_commands.json
+/.venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Private plans, review artifacts, machine settings and credentials
+/LEARNING-BACKLOG.md
+/.local-only/
+/.env
+/.env.*
+*.key
+*.pem
+
+# Keep tracked experiment data visible. Generate scratch files here.
+/scratch/
+/runs/

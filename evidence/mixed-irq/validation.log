@@ -1,0 +1,499 @@
+2026-12-27 | Heat2D H81-H82 | da5318d
+WSL2 Ubuntu 24.04, GCC 13.3, Open MPI 4.1.6, C++17, OpenMP, MPI
+Strict Release HEAT2D_SIMD=OFF -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+DRNR N=256, 96 steps, direct K=16, 4 x 2, CPUs 0 2 4 6 8 10 12 14, OMP_WAIT_POLICY=ACTIVE
+See docs/mixed-irq.md for commands and limitations. Test durations are not production timings.
+Each 1..96-step untraced prefix verified against serial for target DRNR.
+Binary SHA256, observed = clean rebuild
+mixed_hybrid_bench f34c13566df65f74a25c41c499498c3cb76e75b78a3c545f3e0309ba06b9c909
+mixed_cpu_bench 62c71c9ef49bac72e0445bf03b21713eefe4c44dc8690cb3306fef9cdbb37179
+host decompressed CSV bytes=29649944 SHA256=6250d8461212a11691b85589077e27ddacf725d13cdc24d88a1ee1f4c494474b
+profile/slices decompressed CSV bytes=6333559 SHA256=fa1c7df94e66f63595de863aaa5a2db4a68f2ab4f9ebbd6ee9814e0e7463a011
+replica/slices decompressed CSV bytes=6327536 SHA256=9e7731f4e938ba977325e5739cb463ee1e0cf99dd2d09ab9184ccc91cff8c3aa
+
+Before measurement: CTest plus 8 x 1 shape, both layers, heat and strong cooling
+Six shapes: field_pairs=161328 active_blocks=4242 heat_steps=50400 max_abs_diff=0.0 max_block_error=3.094746681142624e-15 max_step_error=5.140161842172308e-15 max_cumulative_error=2.3930510351100054e-14
+48: workers=4 threads=1 mode=blocking profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: workers=4 threads=1 mode=split profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: workers=4 threads=1 mode=overlap profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: workers=4 threads=1 mode=poll profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: poll_range_pairs=16 rows=265 cols=65 mode=poll max_range_diff=0
+48: workers=4 threads=1 mode=limited profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: poll_range_pairs=16 rows=265 cols=65 mode=limited max_range_diff=0
+48: workers=4 threads=1 mode=recv profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: poll_range_pairs=16 rows=265 cols=65 mode=recv max_range_diff=0
+48: workers=4 threads=1 mode=some profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: poll_range_pairs=16 rows=265 cols=65 mode=some max_range_diff=0
+48: workers=4 threads=1 mode=staged profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: poll_range_pairs=16 rows=265 cols=65 mode=staged max_range_diff=0
+48: workers=4 threads=1 mode=direct profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: poll_range_pairs=16 rows=265 cols=65 mode=direct max_range_diff=0
+48: strong_horizontal_cooling=passed mode=direct
+48: workers=4 threads=1 mode=direct-compact profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: poll_range_pairs=16 rows=265 cols=65 mode=direct-compact max_range_diff=0
+48: strong_horizontal_cooling=passed mode=direct-compact
+48: workers=4 threads=1 mode=direct-wide profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: poll_range_pairs=16 rows=265 cols=65 mode=direct-wide max_range_diff=0
+48: strong_horizontal_cooling=passed mode=direct-wide
+48: workers=4 threads=1 mode=direct-tuned profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: poll_range_pairs=16 rows=265 cols=65 mode=direct-tuned max_range_diff=0
+48: strong_horizontal_cooling=passed mode=direct-tuned
+48: workers=4 threads=1 mode=direct-pair profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: poll_range_pairs=16 rows=265 cols=65 mode=direct-pair max_range_diff=0
+48: strong_horizontal_cooling=passed mode=direct-pair
+48: workers=4 threads=1 mode=shift profile_pairs=9 active_blocks=36 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+48: poll_range_pairs=16 rows=265 cols=65 mode=shift max_range_diff=0
+47: workers=4 threads=2 mode=blocking profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: workers=2 threads=4 mode=blocking profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: workers=4 threads=2 mode=split profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: workers=2 threads=4 mode=split profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: workers=4 threads=2 mode=overlap profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: workers=2 threads=4 mode=overlap profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: workers=4 threads=2 mode=poll profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: poll_range_pairs=16 rows=529 cols=65 mode=poll max_range_diff=0
+45: workers=2 threads=4 mode=poll profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: poll_range_pairs=16 rows=529 cols=65 mode=poll max_range_diff=0
+47: workers=4 threads=2 mode=limited profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: poll_range_pairs=16 rows=529 cols=65 mode=limited max_range_diff=0
+45: workers=2 threads=4 mode=limited profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: poll_range_pairs=16 rows=529 cols=65 mode=limited max_range_diff=0
+47: workers=4 threads=2 mode=recv profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: poll_range_pairs=16 rows=529 cols=65 mode=recv max_range_diff=0
+45: workers=2 threads=4 mode=recv profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: poll_range_pairs=16 rows=529 cols=65 mode=recv max_range_diff=0
+47: workers=4 threads=2 mode=some profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: poll_range_pairs=16 rows=529 cols=65 mode=some max_range_diff=0
+45: workers=2 threads=4 mode=some profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: poll_range_pairs=16 rows=529 cols=65 mode=some max_range_diff=0
+47: workers=4 threads=2 mode=staged profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: poll_range_pairs=16 rows=529 cols=65 mode=staged max_range_diff=0
+47: workers=4 threads=2 mode=direct profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: poll_range_pairs=16 rows=529 cols=65 mode=direct max_range_diff=0
+47: strong_horizontal_cooling=passed mode=direct
+45: workers=2 threads=4 mode=staged profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: poll_range_pairs=16 rows=529 cols=65 mode=staged max_range_diff=0
+47: workers=4 threads=2 mode=direct-compact profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: poll_range_pairs=16 rows=529 cols=65 mode=direct-compact max_range_diff=0
+47: strong_horizontal_cooling=passed mode=direct-compact
+45: workers=2 threads=4 mode=direct profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: poll_range_pairs=16 rows=529 cols=65 mode=direct max_range_diff=0
+45: strong_horizontal_cooling=passed mode=direct
+47: workers=4 threads=2 mode=direct-wide profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: poll_range_pairs=16 rows=529 cols=65 mode=direct-wide max_range_diff=0
+47: strong_horizontal_cooling=passed mode=direct-wide
+45: workers=2 threads=4 mode=direct-compact profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: poll_range_pairs=16 rows=529 cols=65 mode=direct-compact max_range_diff=0
+45: strong_horizontal_cooling=passed mode=direct-compact
+47: workers=4 threads=2 mode=direct-tuned profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: poll_range_pairs=16 rows=529 cols=65 mode=direct-tuned max_range_diff=0
+47: strong_horizontal_cooling=passed mode=direct-tuned
+47: workers=4 threads=2 mode=direct-pair profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: poll_range_pairs=16 rows=529 cols=65 mode=direct-pair max_range_diff=0
+47: strong_horizontal_cooling=passed mode=direct-pair
+45: workers=2 threads=4 mode=direct-wide profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: poll_range_pairs=16 rows=529 cols=65 mode=direct-wide max_range_diff=0
+45: strong_horizontal_cooling=passed mode=direct-wide
+47: workers=4 threads=2 mode=shift profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+47: poll_range_pairs=16 rows=529 cols=65 mode=shift max_range_diff=0
+45: workers=2 threads=4 mode=direct-tuned profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: poll_range_pairs=16 rows=529 cols=65 mode=direct-tuned max_range_diff=0
+45: strong_horizontal_cooling=passed mode=direct-tuned
+45: workers=2 threads=4 mode=direct-pair profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: poll_range_pairs=16 rows=529 cols=65 mode=direct-pair max_range_diff=0
+45: strong_horizontal_cooling=passed mode=direct-pair
+46: workers=3 threads=2 mode=blocking profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: workers=2 threads=4 mode=shift profile_pairs=9 active_blocks=45 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+45: poll_range_pairs=16 rows=529 cols=65 mode=shift max_range_diff=0
+46: workers=3 threads=2 mode=split profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+44: workers=1 threads=8 mode=blocking profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: workers=3 threads=2 mode=overlap profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+44: workers=1 threads=8 mode=split profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: workers=3 threads=2 mode=poll profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: poll_range_pairs=16 rows=397 cols=65 mode=poll max_range_diff=0
+44: workers=1 threads=8 mode=overlap profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: workers=3 threads=2 mode=limited profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: poll_range_pairs=16 rows=397 cols=65 mode=limited max_range_diff=0
+44: workers=1 threads=8 mode=poll profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+44: poll_range_pairs=16 rows=529 cols=65 mode=poll max_range_diff=0
+46: workers=3 threads=2 mode=recv profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: poll_range_pairs=16 rows=397 cols=65 mode=recv max_range_diff=0
+44: workers=1 threads=8 mode=limited profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+44: poll_range_pairs=16 rows=529 cols=65 mode=limited max_range_diff=0
+44: workers=1 threads=8 mode=recv profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+44: poll_range_pairs=16 rows=529 cols=65 mode=recv max_range_diff=0
+46: workers=3 threads=2 mode=some profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: poll_range_pairs=16 rows=397 cols=65 mode=some max_range_diff=0
+44: workers=1 threads=8 mode=some profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+44: poll_range_pairs=16 rows=529 cols=65 mode=some max_range_diff=0
+46: workers=3 threads=2 mode=staged profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: poll_range_pairs=16 rows=397 cols=65 mode=staged max_range_diff=0
+46: workers=3 threads=2 mode=direct profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: poll_range_pairs=16 rows=397 cols=65 mode=direct max_range_diff=0
+46: strong_horizontal_cooling=passed mode=direct
+44: workers=1 threads=8 mode=staged profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+44: poll_range_pairs=16 rows=529 cols=65 mode=staged max_range_diff=0
+46: workers=3 threads=2 mode=direct-compact profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: poll_range_pairs=16 rows=397 cols=65 mode=direct-compact max_range_diff=0
+46: strong_horizontal_cooling=passed mode=direct-compact
+44: workers=1 threads=8 mode=direct profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+44: poll_range_pairs=16 rows=529 cols=65 mode=direct max_range_diff=0
+44: strong_horizontal_cooling=passed mode=direct
+46: workers=3 threads=2 mode=direct-wide profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: poll_range_pairs=16 rows=397 cols=65 mode=direct-wide max_range_diff=0
+46: strong_horizontal_cooling=passed mode=direct-wide
+44: workers=1 threads=8 mode=direct-compact profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+44: poll_range_pairs=16 rows=529 cols=65 mode=direct-compact max_range_diff=0
+44: strong_horizontal_cooling=passed mode=direct-compact
+46: workers=3 threads=2 mode=direct-tuned profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: poll_range_pairs=16 rows=397 cols=65 mode=direct-tuned max_range_diff=0
+46: strong_horizontal_cooling=passed mode=direct-tuned
+46: workers=3 threads=2 mode=direct-pair profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: poll_range_pairs=16 rows=397 cols=65 mode=direct-pair max_range_diff=0
+46: strong_horizontal_cooling=passed mode=direct-pair
+44: workers=1 threads=8 mode=direct-wide profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+44: poll_range_pairs=16 rows=529 cols=65 mode=direct-wide max_range_diff=0
+44: strong_horizontal_cooling=passed mode=direct-wide
+46: workers=3 threads=2 mode=shift profile_pairs=9 active_blocks=45 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+46: poll_range_pairs=16 rows=397 cols=65 mode=shift max_range_diff=0
+44: workers=1 threads=8 mode=direct-tuned profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+44: poll_range_pairs=16 rows=529 cols=65 mode=direct-tuned max_range_diff=0
+44: strong_horizontal_cooling=passed mode=direct-tuned
+44: workers=1 threads=8 mode=direct-pair profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+44: poll_range_pairs=16 rows=529 cols=65 mode=direct-pair max_range_diff=0
+44: strong_horizontal_cooling=passed mode=direct-pair
+44: workers=1 threads=8 mode=shift profile_pairs=9 active_blocks=45 max_block_error=2.3332030751888055e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+44: poll_range_pairs=16 rows=529 cols=65 mode=shift max_range_diff=0
+100% tests passed, 0 tests failed out of 11
+Total Test time (real) =  46.11 sec
+workers=8 threads=1 mode=blocking profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+workers=8 threads=1 mode=split profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+workers=8 threads=1 mode=overlap profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+workers=8 threads=1 mode=poll profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+poll_range_pairs=16 rows=529 cols=65 mode=poll max_range_diff=0
+workers=8 threads=1 mode=limited profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+poll_range_pairs=16 rows=529 cols=65 mode=limited max_range_diff=0
+workers=8 threads=1 mode=recv profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+poll_range_pairs=16 rows=529 cols=65 mode=recv max_range_diff=0
+workers=8 threads=1 mode=some profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+poll_range_pairs=16 rows=529 cols=65 mode=some max_range_diff=0
+workers=8 threads=1 mode=staged profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+poll_range_pairs=16 rows=529 cols=65 mode=staged max_range_diff=0
+workers=8 threads=1 mode=direct profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+poll_range_pairs=16 rows=529 cols=65 mode=direct max_range_diff=0
+strong_horizontal_cooling=passed mode=direct
+workers=8 threads=1 mode=direct-compact profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+poll_range_pairs=16 rows=529 cols=65 mode=direct-compact max_range_diff=0
+strong_horizontal_cooling=passed mode=direct-compact
+workers=8 threads=1 mode=direct-wide profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+poll_range_pairs=16 rows=529 cols=65 mode=direct-wide max_range_diff=0
+strong_horizontal_cooling=passed mode=direct-wide
+workers=8 threads=1 mode=direct-tuned profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+poll_range_pairs=16 rows=529 cols=65 mode=direct-tuned max_range_diff=0
+strong_horizontal_cooling=passed mode=direct-tuned
+workers=8 threads=1 mode=direct-pair profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+poll_range_pairs=16 rows=529 cols=65 mode=direct-pair max_range_diff=0
+strong_horizontal_cooling=passed mode=direct-pair
+workers=8 threads=1 mode=shift profile_pairs=9 active_blocks=72 max_block_error=2.3193252873809911e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=5.1401618421723083e-15 max_cumulative_error=1.902124291408569e-14
+poll_range_pairs=16 rows=529 cols=65 mode=shift max_range_diff=0
+Matched heat, rotation, eigen direct
+Matched heat, rotation, eigen direct-wide
+Matched heat, rotation, eigen direct-tuned
+
+All kernels matched serial convergence, rotation and 96-step heat tables.
+ranks,threads,N,steps,original_error,rotated_error,rotation_error
+1,8,33,96,0.0,3.552713678800501e-15,3.552713678800501e-15
+2,4,33,96,0.0,3.552713678800501e-15,3.552713678800501e-15
+4,2,33,96,0.0,3.552713678800501e-15,3.552713678800501e-15
+8,1,33,96,0.0,3.552713678800501e-15,3.552713678800501e-15
+N,layout,interval,steps,max_abs_diff,max_step_error,max_cumulative_error
+256,DRNR,16,96,0,7.2869355067692841e-16,9.709479382069737e-16
+256,RNDR,16,96,0,7.8290950912249561e-16,1.0526849235511192e-15
+1024,DRNR,1,96,0,3.3150213842545877e-15,3.5452749295785953e-15
+1024,RNDR,1,96,0,3.8319782941493736e-15,3.5520450521677621e-15
+
+Comparison with serial at steps 95 and 96. Positive controls excluded from performance.
+first: jobs=60 solves=720 max_diff_both_layers=0
+repeat: jobs=60 solves=720 max_diff_both_layers=0
+control: jobs=4 solves=8 max_diff_both_layers=0
+profile: jobs=48 solves=1152 max_diff_both_layers=0
+replica: jobs=48 solves=1152 max_diff_both_layers=0
+cost: jobs=32 solves=384 max_diff_both_layers=0
+
+controls
+phase,mode,level,job,slot,cpu,step,begin,end,host_est_ns,wall,cpu_time,margin,cycles,ins,off,preempt,valid,ref_wall,ref_cpu,ref_cycles,ref_ins,excess,kind,irq_window_ns,hvs,hyp,cal,res,other,timer,soft,first_sample,last_sample,host_window_ns,wait,dispatches,guest,elapsed,hypervisor,migrations,external,virtual
+control,direct,pulse,1,1,2,32,33,64,1798361280771728262,648769,653587,6217,1225547,1882820,0,0,1,9299.5,11597.0,19820.5,82811.0,639469.5,cycles,48686302,20,0,0,0,0,0,5,1215,1218,18159500,1670,53,70978,163952,4157,4,71,5
+control,direct,pulse,1,1,12,64,1,17,1798361280773086937,301178,58371,7557,19047,43187,279416,0,1,4731.5,6612.5,10607.5,43078.0,296446.5,paused,48014582,24,0,1,0,0,0,6,1215,1218,18159500,583,16,74728,158232,2423,4,96,6
+control,direct,pulse,2,2,2,32,33,64,1798361282124269861,641280,644771,4370,1231248,1882828,0,0,1,9299.5,11597.0,19820.5,82811.0,631980.5,cycles,2095830,0,0,0,0,0,0,0,1486,1488,13233200,1982,74,87124,147038,5251,0,85,2
+control,direct,pulse,2,2,12,64,1,17,1798361282125424737,283494,53732,5511,14608,43186,187802,0,1,4731.5,6612.5,10607.5,43078.0,278762.5,paused,1591773,1,0,0,0,0,0,0,1486,1488,13233200,705,25,91724,103031,3201,0,88,4
+control,direct,pulse,3,1,2,32,33,64,1798361283376449354,609535,613091,4811,1220288,1882815,0,0,1,9299.5,11597.0,19820.5,82811.0,600235.5,cycles,1931872,0,0,0,0,0,0,0,1736,1739,16841300,1841,62,67331,152952,4168,4,23,5
+control,direct,pulse,3,1,12,64,1,17,1798361283377503962,333237,71144,5931,17731,43186,311014,0,1,4731.5,6612.5,10607.5,43078.0,328505.5,paused,1521884,2,0,0,0,0,0,2,1737,1739,11822800,537,16,77329,102736,2349,5,20,4
+control,direct,pulse,4,2,2,32,33,64,1798361284671416678,609298,612079,3450,1219101,1882815,0,0,1,9299.5,11597.0,19820.5,82811.0,599998.5,cycles,2029354,2,0,0,0,0,0,0,1995,1998,17067700,3621,138,124176,148189,8279,1,59,5
+control,direct,pulse,4,2,12,64,1,17,1798361284672634833,331027,76135,7591,25859,43186,306150,0,1,4731.5,6612.5,10607.5,43078.0,326295.5,paused,1780190,3,0,0,0,0,0,1,1996,1998,11831000,835,24,75754,98198,3457,9,50,10
+control,direct-tuned,pulse,1,2,2,32,33,64,1798361280840284900,631125,636004,6458,1264406,1840065,0,0,1,5741.0,8090.5,12880.0,40061.0,625384.0,cycles,2080225,2,0,0,0,0,0,1,1229,1232,17386200,2249,77,132048,149475,6341,0,107,4
+control,direct-tuned,pulse,1,2,12,64,1,17,1798361280841545781,277666,52219,6798,11394,21121,258054,0,1,2764.5,5240.0,6622.5,21013.0,274901.5,paused,1717080,1,0,0,0,0,0,0,1229,1232,17386200,1563,48,114724,148482,6887,5,112,10
+control,direct-tuned,pulse,2,1,2,32,33,64,1798361282102193466,635830,640302,6430,1236459,1840074,0,0,1,5741.0,8090.5,12880.0,40061.0,630089.0,cycles,2065600,0,0,0,0,0,0,0,1481,1484,17849800,1502,44,58938,122603,3338,4,73,3
+control,direct-tuned,pulse,2,1,12,64,1,17,1798361282103189861,285434,51828,5260,10691,21121,265414,0,1,2764.5,5240.0,6622.5,21013.0,282669.5,paused,1173407,1,0,0,0,0,0,2,1481,1484,17849800,465,16,65635,148125,2404,2,84,4
+control,direct-tuned,pulse,3,2,2,32,33,64,1798361283396591160,631358,635783,6372,1212835,1840066,0,0,1,5741.0,8090.5,12880.0,40061.0,625617.0,cycles,1604706,0,0,0,0,0,0,0,1741,1743,11795100,2448,91,87120,102273,5925,0,24,3
+control,direct-tuned,pulse,3,2,12,64,1,17,1798361283397601992,284890,50535,5571,9869,21121,260576,0,1,2764.5,5240.0,6622.5,21013.0,282125.5,paused,1674115,2,0,1,0,0,0,2,1741,1743,11795100,913,28,93853,101901,2909,7,29,12
+control,direct-tuned,pulse,4,1,2,32,33,64,1798361284650647889,606097,609594,4812,1213269,1840065,0,0,1,5741.0,8090.5,12880.0,40061.0,600356.0,cycles,1933890,0,0,0,0,0,0,0,1991,1994,16751700,1966,72,74347,140366,4639,3,25,5
+control,direct-tuned,pulse,4,1,12,64,1,17,1798361284651775115,322701,62739,5941,13049,21121,294893,0,1,2764.5,5240.0,6622.5,21013.0,319936.5,paused,1552842,2,0,0,0,0,0,1,1992,1994,11762500,598,16,73218,103445,2395,6,27,4
+
+spikes
+phase,mode,level,threshold_us,n,bad_pmu,spikes,paused,cycles,gap,uncertain,switched,unchanged_instructions,zero_irq,zero_hard,zero_dispatch,zero_wait,zero_both
+profile,direct-tuned,watch,10,13886,0,54,0,0,53,1,0,53,34,36,0,0,0
+profile,direct-tuned,watch,20,13886,0,41,0,0,41,0,0,41,29,31,0,0,0
+profile,direct-tuned,watch,50,13886,0,4,0,0,4,0,0,4,2,2,0,0,0
+profile,direct,thin,10,13977,0,72,0,2,70,0,0,70,,,0,0,
+profile,direct,thin,20,13977,0,58,0,0,58,0,0,58,,,0,0,
+profile,direct,thin,50,13977,0,8,0,0,8,0,0,8,,,0,0,
+profile,direct,watch,10,13975,0,69,0,3,66,0,0,66,41,41,0,0,0
+profile,direct,watch,20,13975,0,56,0,0,56,0,0,56,36,36,0,0,0
+profile,direct,watch,50,13975,0,5,0,0,5,0,0,5,3,3,0,0,0
+profile,direct-tuned,thin,10,13881,0,61,0,4,56,1,0,56,,,0,0,
+profile,direct-tuned,thin,20,13881,0,49,0,0,49,0,0,49,,,0,0,
+profile,direct-tuned,thin,50,13881,0,12,0,0,12,0,0,12,,,0,0,
+replica,direct,thin,10,13921,0,99,1,2,96,0,1,96,,,0,0,
+replica,direct,thin,20,13921,0,75,1,0,74,0,1,74,,,0,0,
+replica,direct,thin,50,13921,0,10,1,0,9,0,1,9,,,0,0,
+replica,direct-tuned,thin,10,13866,0,46,0,5,41,0,0,41,,,0,0,
+replica,direct-tuned,thin,20,13866,0,36,0,0,36,0,0,36,,,0,0,
+replica,direct-tuned,thin,50,13866,0,5,0,0,5,0,0,5,,,0,0,
+replica,direct-tuned,watch,10,13900,0,56,0,2,54,0,0,54,29,30,0,0,0
+replica,direct-tuned,watch,20,13900,0,39,0,0,39,0,0,39,26,27,0,0,0
+replica,direct-tuned,watch,50,13900,0,3,0,0,3,0,0,3,1,1,0,0,0
+replica,direct,watch,10,13920,0,80,0,1,79,0,0,79,29,31,0,0,0
+replica,direct,watch,20,13920,0,59,0,1,58,0,0,58,29,30,0,0,0
+replica,direct,watch,50,13920,0,14,0,1,13,0,0,13,3,3,0,0,0
+
+quality
+cpu,readings,median_query_us,p90_query_us,median_interval_us,p90_interval_us,repeated_base,guest_over_base,wait_without_dispatch
+0,32935,1811.3,2822.36,5036.5,5253.8,345,2961,10
+2,32935,1811.3,2822.36,5036.5,5253.8,344,1290,21
+4,32935,1811.3,2822.36,5036.5,5253.8,354,2947,12
+6,32935,1811.3,2822.36,5036.5,5253.8,350,1198,10
+8,32935,1811.3,2822.36,5036.5,5253.8,348,2961,6
+10,32935,1811.3,2822.36,5036.5,5253.8,387,969,15
+12,32935,1811.3,2822.36,5036.5,5253.8,358,3003,3
+14,32935,1811.3,2822.36,5036.5,5253.8,412,899,10
+
+overhead
+phase,mode,level,solves,median_ms,p90_ms,median_pct,p90_pct,setup_us,finish_us
+profile,direct,off,192,1.6850800000000077,2.6086891999999806,0.0,0.0,3.3855000000221347,3.053000000002859
+profile,direct-tuned,off,192,1.1337339999999696,1.8465521000000262,0.0,0.0,3.2520000000091365,2.9555000000125453
+profile,direct-tuned,watch,192,1.3253264999999927,2.00916980000006,16.899246207666717,8.806558991757196,900.2079999999995,911.2104999999989
+profile,direct,thin,192,1.8423684999999899,2.8371858000000083,9.334185914020775,8.759057997404573,178.0295000000376,196.65750000001648
+profile,direct,watch,192,1.8406569999999955,2.905786000000005,9.232618035938177,11.38873883481506,900.9734999999574,892.9625000000038
+profile,direct-tuned,thin,192,1.3405425000000137,1.8976513000000192,18.24135996627514,2.7672763741674267,168.84599999999332,191.09049999999073
+replica,direct-tuned,off,192,1.175550999999997,1.5749168000000036,0.0,0.0,3.1560000000041555,3.0359999999771126
+replica,direct,thin,192,1.8050805000000003,2.5241747000000485,10.404975525439841,7.988213157913382,162.31750000000878,203.07500000002477
+replica,direct,off,192,1.634963000000003,2.3374539000000825,0.0,0.0,3.3059999999807133,3.105999999974962
+replica,direct-tuned,thin,192,1.2877854999999854,1.7921791000000085,9.54739522147392,13.795160480858693,159.54150000001277,193.01150000000655
+replica,direct-tuned,watch,192,1.3224855000000049,2.031002000000032,12.49920250163612,28.959320263776945,890.4344999999953,877.1645000000063
+replica,direct,watch,192,1.7996639999999509,2.610728600000003,10.073683624641516,11.69112682820872,873.9104999999774,895.31050000001
+
+performance
+phase,baseline,mode,jobs,solves,median_ms,p90_ms,wins,median_pct,median_lo,median_hi,p90_pct,p90_lo,p90_hi,max_error
+first,direct,direct,60,240,1.6950945,2.563972300000004,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+first,direct,direct-wide,60,240,1.222619,1.788085800000001,58,-27.873106779592526,-32.76275054045163,-23.37144221145798,-30.261110855214845,-35.17041820935144,-25.743062556309162,0.0
+first,direct,direct-tuned,60,240,1.1776039999999988,1.6216642000000014,60,-30.528710936175017,-35.0640017748648,-26.487844761870907,-36.75188300591239,-41.11305308902972,-31.583813047047034,0.0
+first,direct-wide,direct-tuned,60,240,1.1776039999999988,1.6216642000000014,43,-3.6818501920877322,-9.082051059271935,1.4790128554904125,-9.307249126412142,-14.810095381400586,-1.5741902126861216,0.0
+repeat,direct,direct,60,240,1.9987680000000014,2.9415605999999985,0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+repeat,direct,direct-wide,60,240,1.3947899999999929,2.0463991999999975,59,-30.217513988617394,-34.825459813328095,-21.985710067421856,-30.43151312266018,-37.60302057943627,-21.97015547730964,0.0
+repeat,direct,direct-tuned,60,240,1.2947304999999971,1.9649198000000048,59,-35.223572720796206,-40.39895498916514,-26.4223932979928,-33.20145095769893,-40.50865023888522,-23.991658915066807,0.0
+repeat,direct-wide,direct-tuned,60,240,1.2947304999999971,1.9649198000000048,42,-7.173803941811762,-11.62899194489906,-0.11813526728472161,-3.9815985072703786,-15.783225619279893,8.730708237902578,0.0
+
+host-cost
+enabled,pairs,solves,median_ms,p90_ms,wins,median_pct,median_lo,median_hi,p90_pct,p90_lo,p90_hi
+0,8,192,1.6457849999999872,2.8568882999999987,0,0,0,0,0,0,0
+1,8,192,1.719364000000001,2.7457910000000014,4,4.470754077842143,-6.122938595362397,13.823094308582574,-3.8887519683565297,-28.121726192209586,41.84874525026296
+
+Offline tests from repository root
+test_anchor_identity (__main__.IrqTests.test_anchor_identity) ... ok
+test_balance (__main__.IrqTests.test_balance) ... ok
+test_clock_bounds (__main__.IrqTests.test_clock_bounds) ... ok
+test_host_identity (__main__.IrqTests.test_host_identity) ... ok
+test_irq_bracket (__main__.IrqTests.test_irq_bracket) ... ok
+test_pdh_outer_and_stale (__main__.IrqTests.test_pdh_outer_and_stale) ... ok
+test_replay (__main__.IrqTests.test_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 11.457s
+
+OK
+Debug flags -O1 -g -ffp-contract=off -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie, linker -no-pie
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+
+Strict Release full suite
+1/160 Test #126: mixed_wave_records ...............   Passed    7.69 sec
+2/160 Test #127: mixed_pin_records ................   Passed    9.51 sec
+3/160 Test #125: mixed_barrier_records ............   Passed    9.53 sec
+4/160 Test #124: mixed_cpu_records ................   Passed   10.59 sec
+5/160 Test #130: mixed_progress_records ...........   Passed    3.41 sec
+6/160 Test #129: mixed_light_records ..............   Passed    2.22 sec
+7/160 Test #132: mixed_hybrid_records .............   Passed    1.24 sec
+8/160 Test #128: mixed_tail_records ...............   Passed    3.00 sec
+9/160 Test #131: mixed_overlap_records ............   Passed    1.96 sec
+10/160 Test  #38: mixed_mpi_1 ......................   Passed    0.69 sec
+27/160 Test   #7: mixed_convergence ................   Passed    0.20 sec
+28/160 Test #133: mixed_parallel_records ...........   Passed    0.13 sec
+36/160 Test  #33: mixed_omp_1 ......................   Passed    0.01 sec
+38/160 Test   #6: mixed_balance ....................   Passed    0.01 sec
+43/160 Test   #5: mixed_fields .....................   Passed    0.01 sec
+48/160 Test   #9: mixed_conflict ...................   Passed    0.01 sec
+49/160 Test  #10: mixed_reject .....................   Passed    0.01 sec
+50/160 Test   #8: mixed_corner .....................   Passed    0.01 sec
+62/160 Test  #40: mixed_mpi_3 ......................   Passed    0.78 sec
+64/160 Test  #39: mixed_mpi_2 ......................   Passed    0.67 sec
+66/160 Test  #45: mixed_hybrid_2x4 .................   Passed   21.75 sec
+72/160 Test #123: mixed_irq_records ................   Passed   12.31 sec
+75/160 Test  #47: mixed_hybrid_4x2 .................   Passed   19.61 sec
+78/160 Test  #34: mixed_omp_2 ......................   Passed    0.01 sec
+81/160 Test  #46: mixed_hybrid_3x2 .................   Passed   20.31 sec
+83/160 Test  #49: mixed_hybrid_verify ..............   Passed    3.34 sec
+85/160 Test  #48: mixed_hybrid_4x1 .................   Passed    1.75 sec
+86/160 Test  #42: mixed_mpi_verify .................   Passed    0.85 sec
+88/160 Test  #41: mixed_mpi_4 ......................   Passed    0.93 sec
+99/160 Test  #44: mixed_hybrid_1x8 .................   Passed   16.11 sec
+103/160 Test  #54: mixed_hybrid_verify_recv .........   Passed    3.77 sec
+106/160 Test  #37: mixed_omp_verify .................   Passed    0.12 sec
+107/160 Test  #36: mixed_omp_4 ......................   Passed    0.02 sec
+108/160 Test  #35: mixed_omp_3 ......................   Passed    0.02 sec
+110/160 Test  #56: mixed_hybrid_verify_some .........   Passed    4.33 sec
+111/160 Test  #52: mixed_hybrid_verify_limited ......   Passed    3.40 sec
+112/160 Test  #58: mixed_hybrid_verify_staged .......   Passed    3.05 sec
+113/160 Test  #50: mixed_hybrid_verify_poll .........   Passed    3.05 sec
+114/160 Test  #66: mixed_hybrid_verify_tuned ........   Passed    2.64 sec
+115/160 Test  #72: mixed_hybrid_verify_overlap ......   Passed    2.78 sec
+116/160 Test  #71: mixed_hybrid_verify_split ........   Passed    2.74 sec
+117/160 Test  #64: mixed_hybrid_verify_wide .........   Passed    1.82 sec
+119/160 Test  #62: mixed_hybrid_verify_shift ........   Passed    1.86 sec
+120/160 Test  #60: mixed_hybrid_verify_direct .......   Passed    1.82 sec
+121/160 Test  #70: mixed_hybrid_verify_compact ......   Passed    2.03 sec
+123/160 Test  #65: mixed_progress_heat_tuned ........   Passed    1.45 sec
+124/160 Test  #43: mixed_progress_heat ..............   Passed    1.70 sec
+125/160 Test  #53: mixed_progress_heat_recv .........   Passed    1.64 sec
+126/160 Test  #61: mixed_progress_heat_shift ........   Passed    1.60 sec
+127/160 Test  #63: mixed_progress_heat_wide .........   Passed    1.58 sec
+128/160 Test  #57: mixed_progress_heat_staged .......   Passed    1.61 sec
+129/160 Test  #59: mixed_progress_heat_direct .......   Passed    1.51 sec
+130/160 Test  #55: mixed_progress_heat_some .........   Passed    1.38 sec
+131/160 Test  #51: mixed_progress_heat_limited ......   Passed    1.61 sec
+132/160 Test  #67: mixed_progress_heat_pair .........   Passed    1.95 sec
+133/160 Test  #69: mixed_progress_heat_compact ......   Passed    1.76 sec
+134/160 Test  #68: mixed_hybrid_verify_pair .........   Passed    1.30 sec
+100% tests passed, 0 tests failed out of 160
+Total Test time (real) = 191.93 sec
+
+Release SIMD ON, selected
+1/7 Test #47: mixed_hybrid_4x2 .................   Passed   18.59 sec
+2/7 Test #59: mixed_progress_heat_direct .......   Passed    1.23 sec
+3/7 Test #60: mixed_hybrid_verify_direct .......   Passed    1.60 sec
+4/7 Test #63: mixed_progress_heat_wide .........   Passed    1.23 sec
+5/7 Test #64: mixed_hybrid_verify_wide .........   Passed    1.61 sec
+6/7 Test #65: mixed_progress_heat_tuned ........   Passed    1.24 sec
+7/7 Test #66: mixed_hybrid_verify_tuned ........   Passed    1.64 sec
+100% tests passed, 0 tests failed out of 7
+Total Test time (real) =  27.13 sec
+plain,DRNR:direct:16:plain,0.0016576680000000002,0.0021649780000000001,0,0
+plain,DRNR:direct-tuned:16:plain,0.0011458790000000024,0.001709556000000001,0,0
+case,direct:pulse,0.011549563000000001,0.0026737820000000013,0.0012247090000000009,0,0
+case,direct-tuned:watch,0.0009232280000000051,0.0011651459999999988,0.00093199399999999849,0,0
+case,direct:thin,0.00026226599999999711,0.001542440000000006,0.00016208599999999879,0,0
+
+ASan + UBSan, selected
+1/7 Test #47: mixed_hybrid_4x2 .................   Passed   20.88 sec
+2/7 Test #59: mixed_progress_heat_direct .......   Passed    1.64 sec
+3/7 Test #60: mixed_hybrid_verify_direct .......   Passed    1.92 sec
+4/7 Test #63: mixed_progress_heat_wide .........   Passed    1.63 sec
+5/7 Test #64: mixed_hybrid_verify_wide .........   Passed    1.93 sec
+6/7 Test #65: mixed_progress_heat_tuned ........   Passed    1.70 sec
+7/7 Test #66: mixed_hybrid_verify_tuned ........   Passed    1.98 sec
+100% tests passed, 0 tests failed out of 7
+Total Test time (real) =  31.71 sec
+plain,DRNR:direct:16:plain,0.016942056,0.017441381999999998,0,0
+plain,DRNR:direct-tuned:16:plain,0.016405761000000005,0.016889005999999998,0,0
+case,direct:pulse,0.028716624999999999,0.011641235000000003,0.0017963610000000033,0,0
+case,direct-tuned:watch,0.0016161990000000126,0.015030348999999998,0.001395383,0,0
+case,direct:thin,0.00075569999999999804,0.0094332960000000077,0.00018145299999999809,0,0
+
+Clean git archive da5318d, mixed boundaries and replay
+1/57 Test   #5: mixed_fields .....................   Passed    0.02 sec
+2/57 Test   #6: mixed_balance ....................   Passed    0.02 sec
+3/57 Test   #8: mixed_corner .....................   Passed    0.02 sec
+4/57 Test   #9: mixed_conflict ...................   Passed    0.02 sec
+5/57 Test  #10: mixed_reject .....................   Passed    0.02 sec
+6/57 Test  #33: mixed_omp_1 ......................   Passed    0.02 sec
+7/57 Test  #34: mixed_omp_2 ......................   Passed    0.02 sec
+8/57 Test  #35: mixed_omp_3 ......................   Passed    0.02 sec
+9/57 Test   #7: mixed_convergence ................   Passed    0.23 sec
+10/57 Test  #39: mixed_mpi_2 ......................   Passed    1.34 sec
+11/57 Test  #38: mixed_mpi_1 ......................   Passed    1.64 sec
+12/57 Test  #40: mixed_mpi_3 ......................   Passed    1.67 sec
+13/57 Test #133: mixed_parallel_records ...........   Passed    0.17 sec
+14/57 Test #132: mixed_hybrid_records .............   Passed    1.22 sec
+15/57 Test #128: mixed_tail_records ...............   Passed    2.78 sec
+16/57 Test  #36: mixed_omp_4 ......................   Passed    0.02 sec
+17/57 Test  #37: mixed_omp_verify .................   Passed    0.12 sec
+18/57 Test #129: mixed_light_records ..............   Passed    2.32 sec
+19/57 Test #131: mixed_overlap_records ............   Passed    2.03 sec
+20/57 Test  #41: mixed_mpi_4 ......................   Passed    1.11 sec
+21/57 Test #130: mixed_progress_records ...........   Passed    3.29 sec
+22/57 Test  #42: mixed_mpi_verify .................   Passed    1.09 sec
+23/57 Test #126: mixed_wave_records ...............   Passed    7.55 sec
+24/57 Test #127: mixed_pin_records ................   Passed    9.93 sec
+25/57 Test #125: mixed_barrier_records ............   Passed   10.27 sec
+26/57 Test #124: mixed_cpu_records ................   Passed   10.90 sec
+27/57 Test  #48: mixed_hybrid_4x1 .................   Passed    2.43 sec
+28/57 Test #123: mixed_irq_records ................   Passed   13.70 sec
+29/57 Test  #49: mixed_hybrid_verify ..............   Passed    3.06 sec
+30/57 Test  #46: mixed_hybrid_3x2 .................   Passed   19.29 sec
+31/57 Test  #43: mixed_progress_heat ..............   Passed    2.10 sec
+32/57 Test  #44: mixed_hybrid_1x8 .................   Passed   14.82 sec
+33/57 Test  #45: mixed_hybrid_2x4 .................   Passed   21.89 sec
+34/57 Test  #47: mixed_hybrid_4x2 .................   Passed   21.29 sec
+35/57 Test  #50: mixed_hybrid_verify_poll .........   Passed    3.71 sec
+36/57 Test  #51: mixed_progress_heat_limited ......   Passed    1.37 sec
+37/57 Test  #52: mixed_hybrid_verify_limited ......   Passed    2.79 sec
+38/57 Test  #53: mixed_progress_heat_recv .........   Passed    1.35 sec
+39/57 Test  #54: mixed_hybrid_verify_recv .........   Passed    2.47 sec
+40/57 Test  #55: mixed_progress_heat_some .........   Passed    1.22 sec
+41/57 Test  #56: mixed_hybrid_verify_some .........   Passed    2.52 sec
+42/57 Test  #57: mixed_progress_heat_staged .......   Passed    1.26 sec
+43/57 Test  #58: mixed_hybrid_verify_staged .......   Passed    2.50 sec
+44/57 Test  #59: mixed_progress_heat_direct .......   Passed    1.31 sec
+45/57 Test  #60: mixed_hybrid_verify_direct .......   Passed    1.62 sec
+46/57 Test  #61: mixed_progress_heat_shift ........   Passed    1.23 sec
+47/57 Test  #62: mixed_hybrid_verify_shift ........   Passed    1.64 sec
+48/57 Test  #63: mixed_progress_heat_wide .........   Passed    1.25 sec
+49/57 Test  #64: mixed_hybrid_verify_wide .........   Passed    1.67 sec
+50/57 Test  #65: mixed_progress_heat_tuned ........   Passed    1.29 sec
+51/57 Test  #66: mixed_hybrid_verify_tuned ........   Passed    1.73 sec
+52/57 Test  #67: mixed_progress_heat_pair .........   Passed    1.25 sec
+53/57 Test  #68: mixed_hybrid_verify_pair .........   Passed    0.83 sec
+54/57 Test  #69: mixed_progress_heat_compact ......   Passed    1.21 sec
+55/57 Test  #70: mixed_hybrid_verify_compact ......   Passed    1.64 sec
+56/57 Test  #71: mixed_hybrid_verify_split ........   Passed    2.45 sec
+57/57 Test  #72: mixed_hybrid_verify_overlap ......   Passed    2.52 sec
+100% tests passed, 0 tests failed out of 57
+Total Test time (real) = 125.62 sec
+Matched heat, rotation, eigen direct
+Matched heat, rotation, eigen direct-wide
+Matched heat, rotation, eigen direct-tuned
+plain,DRNR:direct:16:plain,0.0016769440000000001,0.0021774149999999998,0,0
+plain,DRNR:direct-tuned:16:plain,0.0010979709999999997,0.0015886619999999976,0,0
+case,direct:pulse,0.041699821999999998,0.0029696069999999991,0.00083987099999999898,0,0
+case,direct-tuned:watch,0.0008811209999999986,0.001162817999999996,0.00097491000000000938,0,0
+case,direct:thin,0.00026178899999999838,0.0017692960000000035,0.00020217299999999994,0,0
+Matched 13 CSVs and figure
+
+Additional smoke test after adding idle check before pin calibration
+cpu,dominant_vp,thread_ms,own_pct,next_pct
+0,0,399.950521,96.38884621760732,0.5842719326054039
+2,2,400.056597,97.86162226937907,0.5621849053910152
+4,4,399.653503,94.2318919414757,0.200041024456085
+6,6,399.945116,98.68827919127791,0.07179445070492535
+8,8,398.938911,94.7710314796039,0.13601928842667219
+10,10,399.966787,87.47372733064265,0.02836333048169309
+12,12,399.953011,88.0009395337159,0.10320445362539138
+14,14,399.613366,91.39661762871046,0.20741461305663642
+Sun Dec 27 16:56:14 CST 2026

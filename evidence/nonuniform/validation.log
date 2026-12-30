@@ -1,0 +1,37 @@
+Heat2D b990ee7  |  2026-12-27  |  Ubuntu 24.04 WSL2 x86_64
+G++ 13.3.0   cmake version 3.28.3   mpiexec (OpenRTE) 4.1.6
+Release  -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+Fresh git archive b990ee7, serial only. Both command blocks from docs/nonuniform.md plus complete serial CTest and invalid dt 0.04.
+100% tests passed, 0 tests failed out of 5
+0.037688442211055266
+1,0,0.375,0,92
+expected steps >= 0 and 0 < dt <= nonuniform limit
+match balance.csv
+match convergence.csv
+match study/profiles.csv
+match study/refinement.csv
+match study/refinement.png
+100% tests passed, 0 tests failed out of 25
+Fresh git archive b990ee7, Release HEAT2D_MPI=ON HEAT2D_OPENMP=ON HEAT2D_SIMD=OFF
+cmake --build build-par -j 7 && ctest --test-dir build-par -j 18 --no-tests=error --output-on-failure
+uniform: 81 boundary sets x 5 step counts, max both buffers=1.0658141036401503e-14, max relative limit difference=2.2204460492503131e-16
+geometry, monotonicity, invalid-input isolation and linear equilibrium passed
+match convergence.csv
+match balance.csv
+match profiles.csv
+match refinement.csv
+match refinement.png
+  4/211 Test   #5: nonuniform_fields .....................   Passed    0.04 sec
+  5/211 Test   #6: nonuniform_balance ....................   Passed    0.04 sec
+  6/211 Test   #8: nonuniform_cold_wall ..................   Passed    0.03 sec
+  7/211 Test   #9: nonuniform_reject .....................   Passed    0.03 sec
+ 30/211 Test   #7: nonuniform_convergence ................   Passed    0.92 sec
+100% tests passed, 0 tests failed out of 211
+Total Test time (real) = 303.73 sec
+Nonuniform solver serial only at this revision. MPI/OpenMP tests exercise the existing backends.
+Debug serial -O1 -g -ffp-contract=off -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie (link -no-pie)
+100% tests passed, 0 tests failed out of 25
+Total Test time (real) =   4.24 sec
+Release MPI+OpenMP HEAT2D_SIMD=ON. Serial nonuniform and mixed regression cases only. No SIMD claim for this kernel.
+100% tests passed, 0 tests failed out of 11
+Total Test time (real) =   0.72 sec

@@ -1,0 +1,108 @@
+Heat2D | H111-H112 | e8dae82 | WSL2 Ubuntu 24.04 | 2026-12-29
+Tue Dec 29 12:03:50 CST 2026
+6.18.33.2-microsoft-standard-WSL2
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.28.3
+mpirun (Open MPI) 4.1.6
+3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0] 2.5.5 3.11.2
+AMD Ryzen 9 8945HX. Serial, CPU 8, core 4 (logical siblings 8-9), no frequency lock.
+OMP_NUM_THREADS=1, OPENBLAS_NUM_THREADS=1, NumPy 2.5.5, Matplotlib 3.11.2.
+Release -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off.
+Timed and clean Release binaries have identical SHA-256:
+77c19294a88ff3766aded00787ccd146d8183eb4d25b4a6910ef4387f413c935  heat2d_direction
+Full advance with setup, factorization, time loop and teardown. Field copy, audits and I/O excluded.
+Audited original and transpose, 1 warmup, 16 measured rounds. Two balanced 8-way blocks.
+For each timed run both buffers, total iterations and worst residual matched its audit exactly.
+All 72 previous-method cases matched H110 in iterations, residual and error.
+[case start, intervals per axis, rx, ry]
+12:03:51 24 1 1
+12:03:55 24 4 1
+12:04:02 24 1 4
+12:04:09 24 4 4
+12:04:18 24 16 1
+12:04:25 24 1 16
+12:04:33 24 16 16
+12:04:46 24 64 1
+12:04:54 24 1 64
+12:05:01 24 64 64
+12:05:15 24 64 4
+12:05:29 24 4 64
+12:05:42 24 64 16
+12:05:58 24 16 64
+12:06:11 48 1 1
+12:06:32 48 1 64
+12:07:29 48 64 1
+12:08:21 48 64 64
+Tue Dec 29 12:09:51 CST 2026
+
+[main grid and energy audit]
+18 cases, 2304 timings, 4608 audited steps
+error 0.0029129342771765376
+node 3.96386191589429e-15
+region 2.5238494848861926e-14
+global 2.5702460372552038e-14
+cumulative 5.279355511783601e-13
+residual 9.991277730537522e-14
+field_delta 7.444489469321525e-12
+transpose_delta 1.1035616864774056e-12
+spectral_delta 6.405098673667453e-12
+max error spread 6.2378990861589045e-12
+
+[first PCG update]
+['N:-.5', 'R:3:21', 'N:.75', 'R:1:19'], 8 methods on both axes, max first-step error 1.06581e-14
+['D:20', 'N:-.5', 'D:20', 'R:1:21'], 8 methods on both axes, max first-step error 7.10543e-15
+
+[2600 dense comparisons + four two-layer transpose pairs]
+jacobi: 81 boundary patterns + zero RHS: max error 1.52665e-11, max reconstructed relative residual 7.50949e-13
+none: 81 boundary patterns + zero RHS: max error 3.55482e-12, max reconstructed relative residual 9.91078e-13
+line-x: 81 boundary patterns + zero RHS: max error 2.90822e-11, max reconstructed relative residual 9.43973e-13
+line-y: 81 boundary patterns + zero RHS: max error 1.49893e-11, max reconstructed relative residual 8.16101e-13
+line-add: 81 boundary patterns + zero RHS: max error 1.73419e-11, max reconstructed relative residual 9.77801e-13
+line-xyx: 81 boundary patterns + zero RHS: max error 1.83103e-11, max reconstructed relative residual 9.90643e-13
+line-yxy: 81 boundary patterns + zero RHS: max error 2.33871e-11, max reconstructed relative residual 9.89248e-13
+block-xy: 81 boundary patterns + zero RHS: max error 2.87996e-11, max reconstructed relative residual 9.89732e-13
+line-x vs transposed line-y, both layers: max difference 0, max reconstructed relative residual 1.59484e-15
+line-xyx vs transposed line-yxy, both layers: max difference 0, max reconstructed relative residual 6.542e-14
+line-add vs transposed line-add, both layers: max difference 0, max reconstructed relative residual 1.22824e-13
+block-xy vs transposed block-xy, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+
+[balance.csv, 40 cases]
+max_node 1.1083548934599872e-14
+max_region 2.7324300770732673e-14
+max_step 3.6512459722359836e-14
+max_cumulative 9.162939504370193e-13
+
+[alignment.csv, 32 cases]
+error 0.0028530161767437168
+residual 9.974050988120373e-14
+node 3.761625658929436e-15
+region 1.5730369202860368e-14
+global_peak 1.8207904404371316e-14
+cumulative 3.161381746663583e-13
+reflection_delta 3.679057059002844e-12
+
+[clean source replay]
+cmp OK: samples, summary and history from the original raw files.
+cmp OK: fresh spectrum, figure, 8 individual balance files and reflected-field study.
+8-round dual command produced 64 timings. Two-layer material example with line-xyx:
+unknowns=12 nnz=46 iterations=56 max_iterations=6 max_relative_residual=9.8456934727496325e-14
+
+[Release serial]
+100% tests passed, 0 tests failed out of 51
+
+Total Test time (real) =  14.11 sec
+
+[Release serial, Python discovery disabled]
+100% tests passed, 0 tests failed out of 43
+
+Total Test time (real) =   0.94 sec
+
+[Debug serial, packed OFF, ASan/UBSan, detect_leaks=1]
+100% tests passed, 0 tests failed out of 51
+
+Total Test time (real) =  70.96 sec
+
+[Release OpenMP + MPI, SIMD OFF]
+100% tests passed, 0 tests failed out of 259
+
+Total Test time (real) = 264.32 sec

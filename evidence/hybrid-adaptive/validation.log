@@ -1,0 +1,69 @@
+2026-12-26   Heat2D   Runtime adaptive scheduling, kernels 375cc9e
+Build flags for timing in environment.txt
+
+Release MPI + OpenMP
+31/54 Test #31: hybrid_adaptive_verify ...........   Passed    1.15 sec
+35/54 Test #35: hybrid_adaptive_policy ...........   Passed    0.01 sec
+36/54 Test #36: hybrid_adaptive_1x2 ..............   Passed    0.84 sec
+37/54 Test #37: hybrid_adaptive_2x1 ..............   Passed    0.81 sec
+38/54 Test #38: hybrid_adaptive_2x4 ..............   Passed    0.95 sec
+39/54 Test #39: hybrid_adaptive_3x2 ..............   Passed    1.87 sec
+40/54 Test #40: hybrid_adaptive_4x2 ..............   Passed    1.88 sec
+41/54 Test #41: hybrid_adaptive_probe ............   Passed    1.18 sec
+44/54 Test #44: hybrid_adaptive_records ..........   Passed    0.42 sec
+100% tests passed, 0 tests failed out of 54
+Total Test time (real) = 124.26 sec
+
+Release MPI + OpenMP + SIMD
+31/85 Test #31: hybrid_adaptive_verify ...........   Passed    0.98 sec
+35/85 Test #35: hybrid_adaptive_policy ...........   Passed    0.01 sec
+36/85 Test #36: hybrid_adaptive_1x2 ..............   Passed    0.75 sec
+37/85 Test #37: hybrid_adaptive_2x1 ..............   Passed    0.80 sec
+38/85 Test #38: hybrid_adaptive_2x4 ..............   Passed    1.57 sec
+39/85 Test #39: hybrid_adaptive_3x2 ..............   Passed    1.87 sec
+40/85 Test #40: hybrid_adaptive_4x2 ..............   Passed    1.62 sec
+41/85 Test #41: hybrid_adaptive_probe ............   Passed    1.07 sec
+44/85 Test #44: hybrid_adaptive_records ..........   Passed    0.38 sec
+100% tests passed, 0 tests failed out of 85
+Total Test time (real) = 167.77 sec
+
+Debug ASan + UBSan hybrid subset, leak check disabled
+13/28 Test #31: hybrid_adaptive_verify ...........   Passed    1.16 sec
+17/28 Test #35: hybrid_adaptive_policy ...........   Passed    0.01 sec
+18/28 Test #36: hybrid_adaptive_1x2 ..............   Passed    0.93 sec
+19/28 Test #37: hybrid_adaptive_2x1 ..............   Passed    0.89 sec
+20/28 Test #38: hybrid_adaptive_2x4 ..............   Passed    1.37 sec
+21/28 Test #39: hybrid_adaptive_3x2 ..............   Passed    4.01 sec
+22/28 Test #40: hybrid_adaptive_4x2 ..............   Passed    1.93 sec
+23/28 Test #41: hybrid_adaptive_probe ............   Passed    1.24 sec
+25/28 Test #44: hybrid_adaptive_records ..........   Passed    0.37 sec
+100% tests passed, 0 tests failed out of 28
+Total Test time (real) = 107.78 sec
+
+Independent Python reference: three ranks, two threads
+heat2d_hybrid --threads 2 --schedule adaptive pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive rejected unstable dt
+
+376 adaptive two-layer checks across 11 layouts, max absolute difference 0
+5/5 convergence tables identical to evidence/convergence.csv
+512 timed solves, current and previous layers, maximum absolute difference 0
+Adaptive vs baseline (active only)   wins 73/96, median time lower in 11/12 groups
+Adaptive vs overlap (active only)   wins 56/96, median time lower in 7/12 groups
+Adaptive vs combined (active only)   wins 34/96, median time lower in 2/12 groups
+
+Clean staged source rebuild, Release hybrid subset
+100% tests passed, 0 tests failed out of 28
+
+Total Test time (real) =  92.67 sec
+4x2 adaptive verify matched serial
+Verified 16 groups and 48 paired comparisons
+epochs=112 strategy_changes=14 rank_probes=400 at_cap=120 applied_nonzero=234 changed_without_mpi=342
+Both tables matched
+Plot matched

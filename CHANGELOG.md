@@ -1,0 +1,12 @@
+# Changelog
+
+## Unreleased
+
+This repository starts with a snapshot of earlier private development. The entries below summarize the work included in that snapshot. For historical measurements and revision identifiers, see [experiment provenance](docs/evidence.md#snapshot-scope).
+
+- [Uniform grids](docs/unified.md) support C++17 serial, OpenMP and MPI runs, with [hybrid execution](docs/hybrid.md) and two-layer comparisons.
+- [Mixed boundary conditions](docs/mixed.md) include Dirichlet, Neumann and Robin walls. [Stretched grids](docs/nonuniform.md) include partition tests and independent heat budgets.
+- [Static materials](docs/material.md) include volumetric sources, parallel explicit updates and [immutable MPI operators](docs/material-operator.md) for repeated solves.
+- [Implicit integration](docs/implicit.md) combines serial backward Euler and PCG with diagonal, line and block preconditioners.
+- [Worked examples](docs/examples.md), a [reproducible gallery](docs/gallery/README.md), [VTK export](docs/paraview.md) and bilingual instructions provide independent checks.
+- [Build profiles](docs/ci.md) check test registration and execution. Constant initialization fixes the Clang wall verification modes. Explicitly constructing both axes fixes invalid-input cleanup under AddressSanitizer.

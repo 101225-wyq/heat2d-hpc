@@ -1,0 +1,16 @@
+ 1/10 Test  #1: grid_index .......................   Passed    0.00 sec
+ 2/10 Test  #2: field_buffers ....................   Passed    0.00 sec
+ 3/10 Test  #3: serial_pulse_and_stability .......   Passed    0.00 sec
+ 4/10 Test  #4: serial_convergence ...............   Passed    0.05 sec
+5: threads=1 max_abs_diff=0
+ 5/10 Test  #5: omp_1 ............................   Passed    0.00 sec
+6: threads=2 max_abs_diff=0
+ 6/10 Test  #6: omp_2 ............................   Passed    0.01 sec
+7: threads=4 max_abs_diff=0
+ 7/10 Test  #7: omp_4 ............................   Passed    0.01 sec
+8: threads=8 max_abs_diff=0
+ 8/10 Test  #8: omp_8 ............................   Passed    0.01 sec
+9: threads=16 max_abs_diff=0
+ 9/10 Test  #9: omp_16 ...........................   Passed    0.01 sec
+10/10 Test #10: column_equivalence ...............   Passed    0.00 sec
+100% tests passed, 0 tests failed out of 10

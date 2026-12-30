@@ -1,0 +1,5 @@
+ranks=1 threads=8 serial CSV matched
+ranks=2 threads=4 serial CSV matched
+ranks=3 threads=2 serial CSV matched
+ranks=4 threads=2 serial CSV matched
+ranks=8 threads=1 serial CSV matched

@@ -1,0 +1,62 @@
+Heat2D | 2026-12-28 | Nonuniform MPI + OpenMP | H101 / H102
+Hybrid baseline c4862ed, opt-in switch, offline tests and records 6dd8205
+Ryzen 9 8945HX, WSL2 Ubuntu 24.04, GCC 13.3, Open MPI 4.1.6
+Release, -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+HEAT2D_OPENMP=ON HEAT2D_MPI=ON HEAT2D_SIMD=OFF PACKED=ON BATCH=OFF
+
+[Default SKIP_SOLO_BARRIERS=OFF, full Release suite, ctest -j18]
+100% tests passed, 0 tests failed out of 233
+
+Total Test time (real) = 348.03 sec
+Mon Dec 28 10:40:28 CST 2026
+[Elision build before exposing the option, full Release suite, ctest -j18]
+100% tests passed, 0 tests failed out of 233
+
+Total Test time (real) = 293.78 sec
+Mon Dec 28 10:36:52 CST 2026
+[Release option ON, ctest -R ^nonuniform_hybrid_]
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =  13.96 sec
+[Final working build, option OFF, ctest -R ^nonuniform_]
+
+100% tests passed, 0 tests failed out of 27
+
+Total Test time (real) =  15.51 sec
+[Clean git archive 6dd8205, Debug ASan + UBSan, ctest -R ^nonuniform_]
+PACKED=OFF BATCH=ON SKIP_SOLO_BARRIERS=ON, ASAN_OPTIONS=detect_leaks=0 for MPI
+-O1 -g -ffp-contract=off -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie, link -no-pie
+
+100% tests passed, 0 tests failed out of 27
+
+Total Test time (real) =  52.37 sec
+[scripts/nonuniform_hybrid_check.py, each of OFF and ON]
+1x4 passed 1810 comparisons, 1000 audited steps, 7 CLI matches and rejection checks
+2x2 passed 1810 comparisons, 1000 audited steps, 7 CLI matches and rejection checks
+4x1 passed 1810 comparisons, 1000 audited steps, 7 CLI matches and rejection checks
+4x2 passed 1810 comparisons, 1000 audited steps, 7 CLI matches and rejection checks
+cmp vs archived consistency, balance, convergence and heat CSVs passed for both builds.
+Nonuniform CLI example on 13x10 intervals matched serial output byte for byte.
+
+[Executable SHA256 values, timing binaries identical to the two rebuilt targets]
+70126431b8c0a3e583ea5e57beb7571d73514311aaf32c5e79fed4083df1c8af  before/nonuniform_team_bench
+70126431b8c0a3e583ea5e57beb7571d73514311aaf32c5e79fed4083df1c8af  OFF/nonuniform_team_bench
+1459c6fb67318769fc60cfa1f2d889eb3e65bd9b760d78e44c12b6ceb84071fb  after/nonuniform_team_bench
+1459c6fb67318769fc60cfa1f2d889eb3e65bd9b760d78e44c12b6ceb84071fb  ON/nonuniform_team_bench
+[python3 -B tests/nonuniform_hybrid_records.py -v]
+test_build_pair (__main__.HybridRecords.test_build_pair) ... ok
+test_consistency_and_heat (__main__.HybridRecords.test_consistency_and_heat) ... ok
+test_convergence (__main__.HybridRecords.test_convergence) ... ok
+test_idle_window (__main__.HybridRecords.test_idle_window) ... ok
+test_invalid_samples (__main__.HybridRecords.test_invalid_samples) ... ok
+test_load (__main__.HybridRecords.test_load) ... ok
+test_replay (__main__.HybridRecords.test_replay) ... ok
+test_schedule (__main__.HybridRecords.test_schedule) ... ok
+test_single_thread_ablation (__main__.HybridRecords.test_single_thread_ablation) ... ok
+test_statistics (__main__.HybridRecords.test_statistics) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.935s
+
+OK

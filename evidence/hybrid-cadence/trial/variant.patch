@@ -1,0 +1,89 @@
+diff --git a/src/mpi_hybrid.hpp b/src/mpi_hybrid.hpp
+index 4eb7c40..f1b9581 100644
+--- a/src/mpi_hybrid.hpp
++++ b/src/mpi_hybrid.hpp
+@@ -28,7 +28,7 @@ inline bool init_funneled(int* argc, char*** argv)
+ enum class Schedule { baseline, local, linear, split, overlap, alternating, weighted, combined,
+                       adaptive_v1, expanded, adaptive_v2, step_budget, adaptive_v3, adaptive_v31,
+                       damped, wave, blend, early, tile4, tile8, front4, front8,
+-                      nonnegative, feedback, periodic, adaptive = periodic };
++                      nonnegative, feedback, periodic, twice, direct4, direct8, adaptive = periodic };
+ // Keep the eight fixed modes in their original benchmark order.
+ inline constexpr std::array hybrid_modes{
+     Schedule::baseline, Schedule::local, Schedule::linear, Schedule::split,
+@@ -363,9 +363,13 @@ void adapt(Field& f, const Partition& part, Diffusion r, int steps, Hybrid plan,
+     const bool layout = adaptive::viable(static_cast<int>(part.counts.size()), team,
+                                          part.counts.back()/cols);
+     const bool reverse = adaptive::try_reverse(cols, part.counts.front()/cols, team);
+-    const bool feedback = plan.schedule == Schedule::feedback || plan.schedule == Schedule::periodic ||
++    const bool direct = (plan.schedule == Schedule::direct4 || plan.schedule == Schedule::direct8)
++                        && team == 2 && part.counts.back()/cols >= 128;
++    const bool feedback = plan.schedule == Schedule::twice ||
++                          plan.schedule == Schedule::feedback || plan.schedule == Schedule::periodic ||
+                           plan.schedule == Schedule::nonnegative;
+-    const bool front = feedback || plan.schedule == Schedule::front4 || plan.schedule == Schedule::front8;
++    const bool front = feedback || plan.schedule == Schedule::direct4 ||
++                       plan.schedule == Schedule::direct8 || plan.schedule == Schedule::front4 || plan.schedule == Schedule::front8;
+     const bool early = front || plan.schedule == Schedule::early || plan.schedule == Schedule::tile4 ||
+                        plan.schedule == Schedule::tile8;
+     const bool paired = early || plan.schedule == Schedule::wave || plan.schedule == Schedule::blend;
+@@ -439,7 +443,28 @@ void adapt(Field& f, const Partition& part, Diffusion r, int steps, Hybrid plan,
+                 d.worker = std::max(d.worker, sample[i].compute);
+             d.shift = adaptive::transfer(part.owned, team, d.mpi, d.primary, d.worker);
+         };
+-        if (lite) {
++        if (lite && direct) {
++            // Use the production stencil for both measurements. The field
++            // advances 8 + 16 steps. Only rank-local row ownership changes.
++            const bool eight = plan.schedule == Schedule::direct8;
++            for (int length : {8,16}) {
++                const int blocks = length/(eight ? 8 : 4);
++                if (eight)
++                    run_blocks<true,8,true,true>(f, part, r, blocks, team, sample.data(), d.shift);
++                else
++                    run_blocks<true,4,true,true>(f, part, r, blocks, team, sample.data(), d.shift);
++                collect();
++                d.prefix += length;
++                d.primary = sample[0].compute;
++                d.worker = sample[1].compute;
++                d.mpi = sample[0].exchange;
++                const int next = adaptive::feedback_shift(part.owned,d.shift,d.primary,d.worker,d.mpi,true);
++                if (plan.splits)
++                    plan.splits->push_back({blocks,d.shift,next,d.primary,d.worker,d.mpi});
++                d.shift = next;
++            }
++            d.choice = 2;
++        } else if (lite) {
+             // Only change the local split. No rank changes the exchange order.
+             probe();
+             const int share = (part.owned + team - 1) / team;
+@@ -508,7 +533,8 @@ void adapt(Field& f, const Partition& part, Diffusion r, int steps, Hybrid plan,
+         }
+         const int rest = d.steps - d.prefix;
+         if (lite && paired) {
+-            const int requested = (plan.schedule == Schedule::tile8 || plan.schedule == Schedule::front8) ? 8 :
++            const int requested = (plan.schedule == Schedule::tile8 || plan.schedule == Schedule::front8 ||
++                                   (direct && plan.schedule == Schedule::direct8)) ? 8 :
+                                   (plan.schedule == Schedule::tile4 || front) ? 4 : 2;
+             const int depth = adaptive::tile_depth(requested, part.counts.back()/cols, team);
+             if (depth == 8) {
+@@ -537,7 +563,8 @@ void adapt(Field& f, const Partition& part, Diffusion r, int steps, Hybrid plan,
+                             plan.splits->push_back({window,shift,next,sample[0].compute,
+                                                     sample[1].compute,sample[0].exchange});
+                         shift = next;
+-                        if (plan.schedule != Schedule::periodic) break;
++                        if (plan.schedule != Schedule::periodic &&
++                            !(plan.schedule == Schedule::twice && window == 2)) break;
+                         window = 4;
+                     }
+                 }
+@@ -585,6 +612,9 @@ inline void advance_partition(Field& f, const Partition& part, Diffusion r,
+     case Schedule::tile4:
+     case Schedule::nonnegative:
+     case Schedule::feedback:
++    case Schedule::twice:
++    case Schedule::direct4:
++    case Schedule::direct8:
+     case Schedule::periodic:
+     case Schedule::front4:
+     case Schedule::front8:

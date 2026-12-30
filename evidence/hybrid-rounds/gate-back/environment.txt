@@ -1,0 +1,13 @@
+A=36a160a75ccda1b83a6ab35a5c4e9a8d460d052d B=working tree
+-O3 -DNDEBUG -std=c++17 -fopenmp -ffp-contract=off
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+mpirun (Open MPI) 4.1.6
+power=Windows Balanced placement=back GOMP_SPINCOUNT=300000 OMP_PROC_BIND=close
+2048x2048 96 steps 4x2 adaptive trace=nullptr 1 warmup + 8 timed per job
+tail_snapshot.cpp d2c9bc1e2d8be996023a2124be4953a58b71cf22
+libdiffusion.a 82c8c0de03f56a2d32618e698cc3cdb4de254de2
+libgrid.a bc2ab972b023b858185c899e8b9c55000871f55b
+A mpi_hybrid.hpp 08112b94e2d1b4ba28218be1df145a7dbd3fb878
+A adaptive_policy.hpp 3321558f624a33d6256f5fc3135ce251264985dc
+B mpi_hybrid.hpp 59aff932624aad1bc424cb8770e708fe08ec1159
+B adaptive_policy.hpp 9aba9d867cca085666f14b1efd16007f8a6346d0

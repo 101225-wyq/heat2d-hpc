@@ -1,0 +1,30 @@
+ 1/26 Test  #1: grid_index .......................   Passed    0.00 sec
+ 2/26 Test  #2: field_buffers ....................   Passed    0.00 sec
+ 3/26 Test  #3: serial_pulse_and_stability .......   Passed    0.00 sec
+ 4/26 Test  #4: serial_convergence ...............   Passed    0.05 sec
+ 5/26 Test  #5: mpi_1 ............................   Passed    0.60 sec
+ 6/26 Test  #6: mpi_2 ............................   Passed    0.56 sec
+ 7/26 Test  #7: mpi_3 ............................   Passed    0.62 sec
+ 8/26 Test  #8: mpi_4 ............................   Passed    0.72 sec
+ 9/26 Test  #9: mpi_immediate_verify .............   Passed    0.65 sec
+10/26 Test #10: mpi_split_verify .................   Passed    0.64 sec
+11/26 Test #11: mpi_overlap_verify ...............   Passed    0.64 sec
+12/26 Test #12: mpi_reject_empty .................   Passed    2.56 sec
+13/26 Test #13: omp_1 ............................   Passed    0.01 sec
+14/26 Test #14: omp_2 ............................   Passed    0.00 sec
+15/26 Test #15: omp_4 ............................   Passed    0.01 sec
+16/26 Test #16: omp_8 ............................   Passed    0.01 sec
+17/26 Test #17: omp_16 ...........................   Passed    0.01 sec
+18/26 Test #18: column_equivalence ...............   Passed    0.00 sec
+19/26 Test #19: cli_reference ....................   Passed    6.52 sec
+20/26 Test #20: cache_records ....................   Passed    0.10 sec
+21/26 Test #21: temporal_blocks ..................   Passed    0.03 sec
+22/26 Test #22: blocked_convergence ..............   Passed    0.05 sec
+23/26 Test #23: local_convergence ................   Passed    0.02 sec
+24/26 Test #24: triad_reference ..................   Passed    0.00 sec
+25/26 Test #25: compare_serial ...................   Passed    0.00 sec
+26/26 Test #26: compare_omp ......................   Passed    0.00 sec
+100% tests passed, 0 tests failed out of 26
+Total Test time (real) =  13.84 sec
+三项验证均通过
+Verified 11 tables. New numerical field and figures in the temporary build directory

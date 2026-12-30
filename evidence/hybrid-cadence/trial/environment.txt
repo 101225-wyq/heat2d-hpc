@@ -1,0 +1,24 @@
+6.18.33.2-microsoft-standard-WSL2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+power=Windows Balanced
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+mpirun (Open MPI) 4.1.6
+-O3 -DNDEBUG -std=c++17 -fopenmp -ffp-contract=off
+base=23931e2587a4d6701d6e99906734ae7454a1a01c
+2048x2048 96 steps 4x2 1 warmup + 8 measured, trace=nullptr
+taskset, OMP_PLACES, OMP_PROC_BIND=close OMP_DYNAMIC=false GOMP_SPINCOUNT=300000
+tail_snapshot.cpp d2c9bc1e2d8be996023a2124be4953a58b71cf22
+libdiffusion.a 82c8c0de03f56a2d32618e698cc3cdb4de254de2
+libgrid.a bc2ab972b023b858185c899e8b9c55000871f55b
+periodic main.cpp 911b63f198e51305e30a7cd8e301a5c4122fc975
+periodic mpi_hybrid.hpp f1b95814dba4f7c17b7a3cc911a94f0d930a2505
+periodic adaptive_policy.hpp 9aba9d867cca085666f14b1efd16007f8a6346d0
+twice main.cpp 7feeed4bc9d9888649b2618a55fc3d65a6978cd2
+twice mpi_hybrid.hpp f1b95814dba4f7c17b7a3cc911a94f0d930a2505
+twice adaptive_policy.hpp 9aba9d867cca085666f14b1efd16007f8a6346d0
+direct4 main.cpp 2a9c1ce1119625199f76bb46e4e68a7249226881
+direct4 mpi_hybrid.hpp f1b95814dba4f7c17b7a3cc911a94f0d930a2505
+direct4 adaptive_policy.hpp 9aba9d867cca085666f14b1efd16007f8a6346d0
+direct8 main.cpp ce0866596ba4b5e60d231b00e5dfad5f23f0ada0
+direct8 mpi_hybrid.hpp f1b95814dba4f7c17b7a3cc911a94f0d930a2505
+direct8 adaptive_policy.hpp 9aba9d867cca085666f14b1efd16007f8a6346d0

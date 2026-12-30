@@ -1,0 +1,22 @@
+6be9c4d4417907990b718628ea3d7a26a195d245
+
+6.18.33.2-microsoft-standard-WSL2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+cpu=0 threads=1 ranks=1
+load before=(0.30419921875, 0.1796875, 0.072265625)
+1 Data 32K
+1 Instruction 32K
+2 Unified 1024K
+3 Unified 32768K
+c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/heat2d_worksets.dir/tools/worksets.cpp.o -MF CMakeFiles/heat2d_worksets.dir/tools/worksets.cpp.o.d -o CMakeFiles/heat2d_worksets.dir/tools/worksets.cpp.o -c ./tools/worksets.cpp
+/usr/bin/c++ -DHEAT2D_SCALAR_CONTROL -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -fno-tree-vectorize -MD -MT CMakeFiles/k_scalar.dir/src/simd/control.cpp.o -MF CMakeFiles/k_scalar.dir/src/simd/control.cpp.o.d -o CMakeFiles/k_scalar.dir/src/simd/control.cpp.o -c ./src/simd/control.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -mavx2 -mprefer-vector-width=256 -MD -MT CMakeFiles/k_auto256.dir/src/simd/control.cpp.o -MF CMakeFiles/k_auto256.dir/src/simd/control.cpp.o.d -o CMakeFiles/k_auto256.dir/src/simd/control.cpp.o -c ./src/simd/control.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -mavx2 -mprefer-vector-width=256 -fno-tree-vectorize -MD -MT CMakeFiles/k_avx2.dir/src/simd/avx2.cpp.o -MF CMakeFiles/k_avx2.dir/src/simd/avx2.cpp.o.d -o CMakeFiles/k_avx2.dir/src/simd/avx2.cpp.o -c ./src/simd/avx2.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/simd_kernels.dir/src/simd/dispatch.cpp.o -MF CMakeFiles/simd_kernels.dir/src/simd/dispatch.cpp.o.d -o CMakeFiles/simd_kernels.dir/src/simd/dispatch.cpp.o -c ./src/simd/dispatch.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -MD -MT CMakeFiles/diffusion.dir/src/solver.cpp.o -MF CMakeFiles/diffusion.dir/src/solver.cpp.o.d -o CMakeFiles/diffusion.dir/src/solver.cpp.o -c ./src/solver.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -fno-fast-math -ffp-contract=off -MD -MT CMakeFiles/diffusion.dir/src/blocked.cpp.o -MF CMakeFiles/diffusion.dir/src/blocked.cpp.o.d -o CMakeFiles/diffusion.dir/src/blocked.cpp.o -c ./src/blocked.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/grid.cpp.o -MF CMakeFiles/grid.dir/src/grid.cpp.o.d -o CMakeFiles/grid.dir/src/grid.cpp.o -c ./src/grid.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/field.cpp.o -MF CMakeFiles/grid.dir/src/field.cpp.o.d -o CMakeFiles/grid.dir/src/field.cpp.o -c ./src/field.cpp
+heat2d_worksets sha256=05eef0930f52a823a2a5954ae0982ba435657274a1b5b647d3d576db6a3c2025
+load after= (0.61328125, 0.27197265625, 0.1083984375)

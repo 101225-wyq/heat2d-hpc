@@ -1,0 +1,107 @@
+Heat2D H115-H116  |  block-var  |  ef0df670b903fb5484bd7e3b440f26e9f34433a8
+Tue Dec 29 13:07:11 CST 2026
+6.18.33.2-microsoft-standard-WSL2
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.28.3
+mpirun (Open MPI) 4.1.6
+3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0] 1.18.1 2.5.5 3.11.2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+Versions above in order: Python, SciPy, NumPy, Matplotlib
+Ubuntu 24.04 WSL2, CPU 8 (core 4, siblings 8-9), serial, one thread, no frequency lock
+Ninja Release -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+heat2d_direction SHA256 417d4175259b540d57bc6b7bf83d614546cd70b4c745dc88fa2a1da21ac552a4  (measurement and clean Release identical)
+
+pair_run.py --var --cpu 8, one warmup + 20 Williams rounds per layout
+13:07:11 24 uniform
+13:07:17 24 inner-odd
+13:07:35 24 adjacent
+13:07:55 24 shifted
+13:08:15 24 left-two
+13:08:39 24 right-two
+13:09:04 24 x-two
+13:09:23 24 y-two
+13:09:44 24 triple
+13:10:09 48 adjacent
+
+pair_verify.py --var, pair_report.py --var, independent two-layer fields
+10 cases, 2000 timings, 3200 audited steps
+error 0.002997755224310561
+node 3.26839466466539e-15
+region 2.3563257577359537e-14
+global 4.700121865341717e-14
+cumulative 8.836234153229705e-13
+residual 9.99227664480259e-14
+field_delta 6.59738930153253e-12
+transpose_delta 4.561906408184768e-13
+spectral_delta 3.8252956358064694e-11
+rotation_delta 4.3087755585702325e-12
+max error spread 1.0123901716951877e-11
+Audit counts above refer to original orientation only. Another 3200 steps checked after transposition.
+pairs 20 axes vs assignment, max relative weight difference 2.54167389e-16
+segments 20 axes vs linprog-highs relaxation, max relative weight difference 4.83458821e-16
+
+material_balance implicit, 5 layouts x 200 steps per method, rtol=1e-15
+metric / max over all 10 methods / max block-var
+max_node 1.2149873629700627e-14 9.709970661179144e-15
+max_region 2.7324300770732673e-14 1.7451537650878482e-14
+max_step 3.6512459722359836e-14 2.3051005548779813e-14
+max_cumulative 9.162939504370193e-13 5.210823092460792e-13
+
+dual_action.py, rtol=.99 (first-step diagnostic only)
+['N:-.5', 'R:3:21', 'N:.75', 'R:1:19'], 10 methods on both axes, max first-step error 1.06581e-14
+['D:20', 'N:-.5', 'D:20', 'R:1:21'], 10 methods on both axes, max first-step error 7.10543e-15
+['N:0', 'D:20', 'N:0', 'D:20'], 10 methods on both axes, max first-step error 7.10543e-15
+
+implicit_reference.py, rtol=1e-12, dense 10 x (81 x 4 + 1), 6 transpose pairs
+jacobi: 81 boundary patterns + zero RHS: max error 1.52665e-11, max reconstructed relative residual 7.50949e-13
+none: 81 boundary patterns + zero RHS: max error 3.55482e-12, max reconstructed relative residual 9.91078e-13
+line-x: 81 boundary patterns + zero RHS: max error 2.90822e-11, max reconstructed relative residual 9.43973e-13
+line-y: 81 boundary patterns + zero RHS: max error 1.49893e-11, max reconstructed relative residual 8.16101e-13
+line-add: 81 boundary patterns + zero RHS: max error 1.73419e-11, max reconstructed relative residual 9.77801e-13
+line-xyx: 81 boundary patterns + zero RHS: max error 1.83103e-11, max reconstructed relative residual 9.90643e-13
+line-yxy: 81 boundary patterns + zero RHS: max error 2.33871e-11, max reconstructed relative residual 9.89248e-13
+block-xy: 81 boundary patterns + zero RHS: max error 2.87996e-11, max reconstructed relative residual 9.89732e-13
+block-auto: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.93653e-13
+block-var: 81 boundary patterns + zero RHS: max error 7.33102e-12, max reconstructed relative residual 9.5563e-13
+line-x vs transposed line-y, both layers: max difference 0, max reconstructed relative residual 1.59484e-15
+line-xyx vs transposed line-yxy, both layers: max difference 0, max reconstructed relative residual 6.542e-14
+line-add vs transposed line-add, both layers: max difference 0, max reconstructed relative residual 1.22824e-13
+block-xy vs transposed block-xy, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+block-auto vs transposed block-auto, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+block-var vs transposed block-var, both layers: max difference 0, max reconstructed relative residual 4.45927e-14
+
+two_layer.csv 10 0.04 D:100 D:20 N:0 N:0 1e-13 2000 block-var
+unknowns=12 nnz=46 iterations=30 max_iterations=3 max_relative_residual=1.9102229426746337e-16
+
+Clean archive. CMake flags and commands in docs/variable.md.
+Release serial -j5
+14/61 Test #18: implicit_variable_inverse ........   Passed    0.01 sec
+19/61 Test #17: implicit_balance_block-var .......   Passed    0.16 sec
+20/61 Test #22: var_reject .......................   Passed    0.01 sec
+29/61 Test #21: var_fields .......................   Passed    0.64 sec
+31/61 Test #32: var_records ......................   Passed    0.46 sec
+100% tests passed, 0 tests failed out of 61
+Total Test time (real) =  19.78 sec
+Release serial -DCMAKE_DISABLE_FIND_PACKAGE_Python3=TRUE -j4
+100% tests passed, 0 tests failed out of 51
+Total Test time (real) =   1.77 sec
+Debug -Og ASan + UBSan detect_leaks=1 HEAT2D_NONUNIFORM_PACKED=OFF -j4
+100% tests passed, 0 tests failed out of 61
+Total Test time (real) = 101.31 sec
+Release HEAT2D_OPENMP=ON HEAT2D_MPI=ON -j22
+100% tests passed, 0 tests failed out of 269
+Total Test time (real) = 289.74 sec
+
+Clean build replay using the same timed samples, byte comparison
+PASS history.csv pairs.csv segments.csv samples.csv summary.csv comparison.png balance.csv
+PASS dual_action.py first-correction results
+PASS legacy H113-H114 history.csv pairs.csv samples.csv summary.csv
+
+SHA256
+f7d958af9cf454c859802548c88d42fd9214d339bc611e53255c22fa790afd44  balance.csv
+36cf0701ea430826f1c1d517e2773a95ad7a7dbcc848e8fdf5a635b99a2b7b22  comparison.png
+a88145dc2ef463f07a1865f7b5833113897fdb36104781eff115adfc07a98e99  history.csv
+ac357ee3c1f5722f29569a49c20e00d7fef45119cdcbcbfead7def5c8b8e4fbe  pairs.csv
+bad7f0ec90b4ffe7edd3c438b2e40012606547cffb17d1947290b50bcb91cf8b  samples.csv
+1b7bd2b4659dca67aa4c3485f6d450d393f7b2882399bf9a7fad82e63dfac9c3  segments.csv
+2b6f33f409f370db29e08c0ad139824e6a589008f0bc7a0d53a9300f79142a79  summary.csv

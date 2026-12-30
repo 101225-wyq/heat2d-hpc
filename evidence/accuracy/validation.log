@@ -1,0 +1,98 @@
+Heat2D | H107-H108 | 444094d | 2026-12-29 | WSL2 Ubuntu 24.04
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.28.3
+mpirun (Open MPI) 4.1.6
+Python 3.12.3
+NumPy 2.5.5, Matplotlib 3.11.2. OpenBLAS and OMP thread counts set to 1.
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+Linux CPU 8, core 4 (logical siblings 8-9). Serial solver. No CPU frequency lock.
+Release: -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+Timing uses steady_clock around the complete advance call, one warmup then 12 trials per method.
+One independent energy run per method before timing. All timed buffer pairs matched audited buffers exactly.
+[accuracy_run.py case start time, name, implicit steps, budget]
+10:36:37 loose-24-16-1 8 0.01
+10:36:37 tight-24-16-1 33 0.003
+10:36:37 tight-24-16-4 35 0.003
+10:36:39 loose-24-16-4 8 0.01
+10:36:39 loose-24-16-8 8 0.01
+10:36:40 tight-24-16-8 34 0.003
+10:36:41 tight-24-16-12 34 0.003
+10:36:43 loose-24-16-12 8 0.01
+10:36:44 loose-24-16-16 8 0.01
+10:36:44 tight-24-16-16 34 0.003
+10:36:46 tight-24-16-24 34 0.003
+10:36:49 loose-24-16-24 8 0.01
+10:36:50 loose-24-16-32 8 0.01
+10:36:51 tight-24-16-32 34 0.003
+10:36:54 tight-24-16-64 34 0.003
+10:37:01 loose-24-16-64 8 0.01
+10:37:08 matched-24-16-32 1416 0.0010693757893247336
+10:37:35 matched-24-16-64 1340 0.001068304926567415
+10:38:03 matched-24-16-128 1324 0.0010670300132466005
+10:38:51 tight-48-32-1 25 0.003
+10:38:54 tight-48-32-8 25 0.003
+10:39:01 tight-48-32-16 25 0.003
+10:39:14 tight-48-32-32 25 0.003
+10:40:03 matched-24-16-48 1359 0.0010688810844384112
+10:40:31 matched-24-16-56 1347 0.0010685786794111085
+10:40:57 matched-24-16-60 1343 0.0010684376868698997
+[accuracy_report.py: peak absolute heat defects, two-layer PC differences, relative residual, error prediction]
+verified 1248 timings in 26 scenarios
+node 3.309730573091568e-15
+region 2.148219944237655e-14
+global 2.5556722434672472e-14
+cumulative 8.393454945477625e-12
+pc_delta 2.316780101097038e-10
+residual 9.998774634035829e-14
+spectral mismatch 6.92040869054722e-11
+[implicit_reference.py: independent dense solves, 325 checks per method]
+jacobi: 81 boundary patterns + zero RHS: max error 1.52665e-11, max reconstructed relative residual 7.50949e-13
+none: 81 boundary patterns + zero RHS: max error 3.55482e-12, max reconstructed relative residual 9.91078e-13
+line-x: 81 boundary patterns + zero RHS: max error 2.90822e-11, max reconstructed relative residual 9.43973e-13
+[L-shaped materials, 5 cases x 200 steps at 8 times the explicit limit. rtol=1e-15]
+none max_node=9.390627381603012e-15 max_region=1.6610953064433165e-14 max_step=2.726857232853916e-14 max_cumulative=9.162939504370193e-13
+jacobi max_node=8.955781418789862e-15 max_region=2.0245962854932484e-14 max_step=2.548655730905125e-14 max_cumulative=3.7579661604780767e-13
+line-x max_node=8.749045650117667e-15 max_region=2.593424142105506e-14 max_step=2.8657631823136853e-14 max_cumulative=5.046371306938191e-13
+[60x matched, 1343 BE steps, diagnostic only. Method, iterations, residual, cumulative heat, temperature error]
+Exit 1 at 1e-12 is the expected budget rejection. No timing accepted for that attempt.
+rtol 1e-12 exit 1
+none steps=1343 error=0.00106844 node=3.07373e-14 region=5.57869e-14 global=5.19963e-14 cumulative=4.79675e-11 pc_delta=0
+accuracy or energy gate failed before timing
+rtol 1e-13 exit 0
+explicit 0 0 7.5022682226202723e-16 0.0010175597156620864
+none 21876 9.9978678086094542e-14 8.3934549454776246e-12 0.0010684362362689548
+jacobi 10744 2.9706835674433755e-14 4.0866614503567143e-13 0.0010684362070416675
+line-x 4029 4.1051364889906012e-16 3.2634012323912642e-14 0.0010684361988935187
+rtol 1e-14 exit 0
+explicit 0 0 7.5022682226202723e-16 0.0010175597156620864
+none 24174 1.4125930947959658e-15 1.0303242235963302e-13 0.0010684361993309466
+jacobi 12087 3.2414835111041399e-15 7.3252858170759819e-13 0.0010684362045036977
+line-x 4029 4.1051364889906012e-16 3.2634012323912642e-14 0.0010684361988935187
+[specialized checks extracted from docs/accuracy.md]
+100% tests passed, 0 tests failed out of 13
+unknowns=12 nnz=46 iterations=90 max_iterations=9 max_relative_residual=2.8190453941163433e-16
+Ran 4 tests in 0.087s
+OK
+[git archive 444094d, serial Release]
+
+100% tests passed, 0 tests failed out of 38
+
+Total Test time (real) =   4.65 sec
+[serial Release with CMAKE_DISABLE_FIND_PACKAGE_Python3=TRUE]
+
+100% tests passed, 0 tests failed out of 33
+
+Total Test time (real) =   0.48 sec
+[git archive 444094d, serial Debug, HEAT2D_NONUNIFORM_PACKED=OFF]
+ASAN_OPTIONS=detect_leaks=1, -O1 -g -ffp-contract=off -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie, link -no-pie
+
+100% tests passed, 0 tests failed out of 38
+
+Total Test time (real) =  26.65 sec
+cmp matched samples.csv, summary.csv and speedup.png from the same raw measurements.
+cmp matched balance-none.csv, balance-line-x.csv and the original Jacobi implicit/balance.csv.
+[git archive 444094d, Release HEAT2D_OPENMP=ON HEAT2D_MPI=ON HEAT2D_SIMD=OFF, ctest -j18]
+
+100% tests passed, 0 tests failed out of 246
+
+Total Test time (real) = 324.59 sec

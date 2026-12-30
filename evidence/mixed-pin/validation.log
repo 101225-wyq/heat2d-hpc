@@ -1,0 +1,198 @@
+Heat2D H73/H74 | 2026-12-27 | bf903ad | WSL2 Ubuntu 24.04 | MPI 4.1.6 | GCC 13.3
+Release C++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off, SIMD OFF
+4 ranks x 2 threads, direct, N=256 K=16; N=1024 K=1 heat only. See docs/mixed-pin.md.
+Before timing: eigen CSV matched serial, mixed_hybrid_tests (4x2) and exact 96-step heat audits.
+Matched eigen direct 16
+workers=4 threads=2 mode=blocking profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+workers=4 threads=2 mode=split profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+workers=4 threads=2 mode=overlap profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+workers=4 threads=2 mode=poll profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+poll_range_pairs=16 rows=529 cols=65 mode=poll max_range_diff=0
+workers=4 threads=2 mode=limited profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+poll_range_pairs=16 rows=529 cols=65 mode=limited max_range_diff=0
+workers=4 threads=2 mode=recv profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+poll_range_pairs=16 rows=529 cols=65 mode=recv max_range_diff=0
+workers=4 threads=2 mode=some profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+poll_range_pairs=16 rows=529 cols=65 mode=some max_range_diff=0
+workers=4 threads=2 mode=staged profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+poll_range_pairs=16 rows=529 cols=65 mode=staged max_range_diff=0
+workers=4 threads=2 mode=direct profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+poll_range_pairs=16 rows=529 cols=65 mode=direct max_range_diff=0
+workers=4 threads=2 mode=shift profile_pairs=9 active_blocks=60 max_block_error=3.0947466811426239e-15 wall_sets=81 field_pairs=1908 heat_steps=600 max_abs_diff=0 max_step_error=3.4801737771976426e-15 max_cumulative_error=2.3930510351100054e-14
+poll_range_pairs=16 rows=529 cols=65 mode=shift max_range_diff=0
+Matched heat direct 0 0 2 4 6 8 10 12 14
+Matched heat direct 1 2 0 6 4 10 8 14 12
+Matched heat direct 2 4 6 0 2 12 14 8 10
+Matched heat direct 3 6 4 2 0 14 12 10 8
+Matched heat direct 4 8 10 12 14 0 2 4 6
+Matched heat direct 5 10 8 14 12 2 0 6 4
+Matched heat direct 6 12 14 8 10 4 6 0 2
+Matched heat direct 7 14 12 10 8 6 4 2 0
+Matched heat direct 8 12 14 4 6 8 10 0 2
+Matched heat direct 9 0 14 4 6 8 10 12 2
+rank 3: duplicate CPU
+Rejected 0 2 4 6 8 10 12 12
+rank 3: invalid CPU
+Rejected 0 2 4 6 8 10 12 -1
+rank 1: tests/mixed_progress_heat.cpp:105: argc==2 || argc==3 || pinned
+Rejected 0 2 4 6 8 10 12
+Matched rotation direct
+
+Rotation check, direct K=16
+ranks,threads,N,steps,original_error,rotated_error,rotation_error
+1,8,33,96,0.0,3.552713678800501e-15,3.552713678800501e-15
+2,4,33,96,0.0,3.552713678800501e-15,3.552713678800501e-15
+4,2,33,96,0.0,3.552713678800501e-15,3.552713678800501e-15
+8,1,33,96,0.0,3.552713678800501e-15,3.552713678800501e-15
+
+Actual runs, all 10 placements matched this same table (3840 step-wise comparisons)
+N,layout,interval,steps,max_abs_diff,max_step_error,max_cumulative_error
+256,DRNR,16,96,0,7.2869355067692841e-16,9.709479382069737e-16
+256,RNDR,16,96,0,7.8290950912249561e-16,1.0526849235511192e-15
+1024,DRNR,1,96,0,3.3150213842545877e-15,3.5452749295785953e-15
+1024,RNDR,1,96,0,3.8319782941493736e-15,3.5520450521677621e-15
+first: jobs=128 max_gate_attempts=15 ordinary=1024 diagnostic=1024 max_diff_both_layers=0
+repeat: jobs=128 max_gate_attempts=1 ordinary=1024 diagnostic=1024 max_diff_both_layers=0
+focus: jobs=96 max_gate_attempts=1 ordinary=768 diagnostic=768 max_diff_both_layers=0
+
+Tests from repository root
+test_design (__main__.PinTests.test_design) ... ok
+test_focus_design (__main__.PinTests.test_focus_design) ... ok
+test_reject (__main__.PinTests.test_reject) ... ok
+test_replay (__main__.PinTests.test_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 8.776s
+
+OK
+DRNR candidate 6 worst change (%) 0.3886972350763074
+Debug flags -O1 -g -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+
+Strict Release full suite
+1/148 Test #116: mixed_tail_records ...............   Passed    2.54 sec
+2/148 Test #118: mixed_progress_records ...........   Passed    3.03 sec
+3/148 Test #117: mixed_light_records ..............   Passed    2.01 sec
+4/148 Test #119: mixed_overlap_records ............   Passed    1.78 sec
+5/148 Test #120: mixed_hybrid_records .............   Passed    1.31 sec
+9/148 Test  #38: mixed_mpi_1 ......................   Passed    1.01 sec
+22/148 Test   #7: mixed_convergence ................   Passed    0.19 sec
+23/148 Test #121: mixed_parallel_records ...........   Passed    0.13 sec
+34/148 Test  #33: mixed_omp_1 ......................   Passed    0.01 sec
+37/148 Test   #6: mixed_balance ....................   Passed    0.01 sec
+40/148 Test   #5: mixed_fields .....................   Passed    0.01 sec
+42/148 Test   #9: mixed_conflict ...................   Passed    0.00 sec
+43/148 Test   #8: mixed_corner .....................   Passed    0.00 sec
+46/148 Test  #10: mixed_reject .....................   Passed    0.00 sec
+57/148 Test  #47: mixed_hybrid_4x2 .................   Passed   15.66 sec
+58/148 Test #115: mixed_pin_records ................   Passed    8.67 sec
+60/148 Test  #39: mixed_mpi_2 ......................   Passed    0.78 sec
+65/148 Test  #45: mixed_hybrid_2x4 .................   Passed   16.21 sec
+66/148 Test  #34: mixed_omp_2 ......................   Passed    0.01 sec
+71/148 Test  #46: mixed_hybrid_3x2 .................   Passed   19.15 sec
+74/148 Test  #48: mixed_hybrid_4x1 .................   Passed    2.46 sec
+75/148 Test  #42: mixed_mpi_verify .................   Passed    1.45 sec
+77/148 Test  #41: mixed_mpi_4 ......................   Passed    1.29 sec
+79/148 Test  #40: mixed_mpi_3 ......................   Passed    0.99 sec
+82/148 Test  #49: mixed_hybrid_verify ..............   Passed    3.11 sec
+114/148 Test  #37: mixed_omp_verify .................   Passed    0.08 sec
+115/148 Test  #35: mixed_omp_3 ......................   Passed    0.02 sec
+116/148 Test  #36: mixed_omp_4 ......................   Passed    0.02 sec
+119/148 Test  #44: mixed_hybrid_1x8 .................   Passed    8.53 sec
+120/148 Test  #54: mixed_hybrid_verify_recv .........   Passed    2.85 sec
+121/148 Test  #56: mixed_hybrid_verify_some .........   Passed    2.71 sec
+122/148 Test  #58: mixed_hybrid_verify_staged .......   Passed    2.93 sec
+123/148 Test  #52: mixed_hybrid_verify_limited ......   Passed    2.77 sec
+124/148 Test  #50: mixed_hybrid_verify_poll .........   Passed    2.99 sec
+125/148 Test  #64: mixed_hybrid_verify_overlap ......   Passed    3.46 sec
+126/148 Test  #63: mixed_hybrid_verify_split ........   Passed    3.09 sec
+127/148 Test  #62: mixed_hybrid_verify_shift ........   Passed    2.42 sec
+128/148 Test  #60: mixed_hybrid_verify_direct .......   Passed    2.07 sec
+129/148 Test  #53: mixed_progress_heat_recv .........   Passed    1.49 sec
+130/148 Test  #61: mixed_progress_heat_shift ........   Passed    1.84 sec
+131/148 Test  #43: mixed_progress_heat ..............   Passed    2.31 sec
+132/148 Test  #51: mixed_progress_heat_limited ......   Passed    1.44 sec
+133/148 Test  #55: mixed_progress_heat_some .........   Passed    1.64 sec
+134/148 Test  #57: mixed_progress_heat_staged .......   Passed    1.98 sec
+135/148 Test  #59: mixed_progress_heat_direct .......   Passed    1.54 sec
+100% tests passed, 0 tests failed out of 148
+Total Test time (real) = 214.49 sec
+
+Release SIMD ON, selected
+1/4 Test #115: mixed_pin_records ................   Passed   13.56 sec
+2/4 Test  #47: mixed_hybrid_4x2 .................   Passed   19.37 sec
+3/4 Test  #60: mixed_hybrid_verify_direct .......   Passed    2.92 sec
+4/4 Test  #59: mixed_progress_heat_direct .......   Passed    2.21 sec
+100% tests passed, 0 tests failed out of 4
+Total Test time (real) =  24.51 sec
+256,DRNR,16,4,0,4.9292701200637744e-16,3.8923535618587413e-16
+256,RNDR,16,4,0,5.067752595401564e-16,3.9617425008978135e-16
+1024,DRNR,1,4,0,1.8812309366715085e-15,2.2277161164929845e-15
+1024,RNDR,1,4,0,1.8777657298473749e-15,2.2277203549664432e-15
+case,4,2,256,96,DRNR:direct:16:trace,1,0.032433456999999999,0.033709085,0.023552442999999999,0,0,0,0
+
+ASan + UBSan, selected
+1/4 Test #115: mixed_pin_records ................   Passed   10.41 sec
+2/4 Test  #47: mixed_hybrid_4x2 .................   Passed   19.74 sec
+3/4 Test  #60: mixed_hybrid_verify_direct .......   Passed    2.56 sec
+4/4 Test  #59: mixed_progress_heat_direct .......   Passed    3.53 sec
+100% tests passed, 0 tests failed out of 4
+Total Test time (real) =  25.83 sec
+256,DRNR,16,4,0,4.9292701200637744e-16,3.8923535618587413e-16
+256,RNDR,16,4,0,5.067752595401564e-16,3.9617425008978135e-16
+1024,DRNR,1,4,0,1.8812309366715085e-15,2.2277161164929845e-15
+1024,RNDR,1,4,0,1.8777657298473749e-15,2.2277203549664432e-15
+case,4,2,256,96,DRNR:direct:16:trace,1,0.03132567,0.032250441999999997,0.035727967999999999,0,0,0,0
+
+Clean git archive bf903ad, mixed boundaries and replay
+1/45 Test   #5: mixed_fields .....................   Passed    0.02 sec
+2/45 Test   #6: mixed_balance ....................   Passed    0.02 sec
+3/45 Test   #8: mixed_corner .....................   Passed    0.02 sec
+4/45 Test   #9: mixed_conflict ...................   Passed    0.02 sec
+5/45 Test  #10: mixed_reject .....................   Passed    0.02 sec
+6/45 Test  #34: mixed_omp_2 ......................   Passed    0.02 sec
+7/45 Test  #33: mixed_omp_1 ......................   Passed    0.02 sec
+8/45 Test  #35: mixed_omp_3 ......................   Passed    0.02 sec
+9/45 Test   #7: mixed_convergence ................   Passed    0.25 sec
+10/45 Test  #38: mixed_mpi_1 ......................   Passed    1.04 sec
+11/45 Test #121: mixed_parallel_records ...........   Passed    0.13 sec
+12/45 Test  #39: mixed_mpi_2 ......................   Passed    1.34 sec
+13/45 Test #120: mixed_hybrid_records .............   Passed    1.35 sec
+14/45 Test  #36: mixed_omp_4 ......................   Passed    0.02 sec
+15/45 Test  #40: mixed_mpi_3 ......................   Passed    1.63 sec
+16/45 Test  #37: mixed_omp_verify .................   Passed    0.09 sec
+17/45 Test #119: mixed_overlap_records ............   Passed    2.08 sec
+18/45 Test #117: mixed_light_records ..............   Passed    2.29 sec
+19/45 Test #116: mixed_tail_records ...............   Passed    2.76 sec
+20/45 Test #118: mixed_progress_records ...........   Passed    3.14 sec
+21/45 Test  #41: mixed_mpi_4 ......................   Passed    2.79 sec
+22/45 Test  #42: mixed_mpi_verify .................   Passed    3.80 sec
+23/45 Test  #48: mixed_hybrid_4x1 .................   Passed    3.51 sec
+24/45 Test #115: mixed_pin_records ................   Passed   10.80 sec
+25/45 Test  #49: mixed_hybrid_verify ..............   Passed    4.78 sec
+26/45 Test  #46: mixed_hybrid_3x2 .................   Passed   18.54 sec
+27/45 Test  #43: mixed_progress_heat ..............   Passed    2.05 sec
+28/45 Test  #44: mixed_hybrid_1x8 .................   Passed   12.59 sec
+29/45 Test  #45: mixed_hybrid_2x4 .................   Passed   16.94 sec
+30/45 Test  #47: mixed_hybrid_4x2 .................   Passed   17.79 sec
+31/45 Test  #50: mixed_hybrid_verify_poll .........   Passed    2.94 sec
+32/45 Test  #51: mixed_progress_heat_limited ......   Passed    2.21 sec
+33/45 Test  #52: mixed_hybrid_verify_limited ......   Passed    3.01 sec
+34/45 Test  #53: mixed_progress_heat_recv .........   Passed    2.00 sec
+35/45 Test  #54: mixed_hybrid_verify_recv .........   Passed    2.97 sec
+36/45 Test  #55: mixed_progress_heat_some .........   Passed    1.58 sec
+37/45 Test  #56: mixed_hybrid_verify_some .........   Passed    3.24 sec
+38/45 Test  #57: mixed_progress_heat_staged .......   Passed    1.90 sec
+39/45 Test  #58: mixed_hybrid_verify_staged .......   Passed    3.10 sec
+40/45 Test  #59: mixed_progress_heat_direct .......   Passed    1.59 sec
+41/45 Test  #60: mixed_hybrid_verify_direct .......   Passed    2.08 sec
+42/45 Test  #61: mixed_progress_heat_shift ........   Passed    1.29 sec
+43/45 Test  #62: mixed_hybrid_verify_shift ........   Passed    2.13 sec
+44/45 Test  #63: mixed_hybrid_verify_split ........   Passed    2.93 sec
+45/45 Test  #64: mixed_hybrid_verify_overlap ......   Passed    2.54 sec
+100% tests passed, 0 tests failed out of 45
+Total Test time (real) = 107.97 sec
+Matched direct eigen
+case,4,2,256,96,DRNR:direct:16:trace,0,0.0015471490000000001,0.0020133629999999998,0.0019313970000000001,0,0,0,0
+Matched full heat table and ran mixed_hybrid_bench, binding 9
+Matched 15 CSVs and figure

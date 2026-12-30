@@ -1,0 +1,120 @@
+Internal ctest changing into directory: ./build-overlap
+Test project ./build-overlap
+      Start  1: grid_index
+ 1/57 Test  #1: grid_index .......................   Passed    0.00 sec
+      Start  2: field_buffers
+ 2/57 Test  #2: field_buffers ....................   Passed    0.00 sec
+      Start  3: serial_pulse_and_stability
+ 3/57 Test  #3: serial_pulse_and_stability .......   Passed    0.00 sec
+      Start  4: serial_convergence
+ 4/57 Test  #4: serial_convergence ...............   Passed    0.05 sec
+      Start  5: mpi_1
+ 5/57 Test  #5: mpi_1 ............................   Passed    0.54 sec
+      Start  6: mpi_2
+ 6/57 Test  #6: mpi_2 ............................   Passed    0.57 sec
+      Start  7: mpi_3
+ 7/57 Test  #7: mpi_3 ............................   Passed    0.64 sec
+      Start  8: mpi_4
+ 8/57 Test  #8: mpi_4 ............................   Passed    0.74 sec
+      Start  9: mpi_immediate_verify
+ 9/57 Test  #9: mpi_immediate_verify .............   Passed    0.65 sec
+      Start 10: mpi_split_verify
+10/57 Test #10: mpi_split_verify .................   Passed    0.66 sec
+      Start 11: mpi_overlap_verify
+11/57 Test #11: mpi_overlap_verify ...............   Passed    0.67 sec
+      Start 12: mpi_reject_empty
+12/57 Test #12: mpi_reject_empty .................   Passed    2.61 sec
+      Start 13: omp_1
+13/57 Test #13: omp_1 ............................   Passed    0.00 sec
+      Start 14: omp_2
+14/57 Test #14: omp_2 ............................   Passed    0.00 sec
+      Start 15: omp_4
+15/57 Test #15: omp_4 ............................   Passed    0.00 sec
+      Start 16: omp_8
+16/57 Test #16: omp_8 ............................   Passed    0.01 sec
+      Start 17: omp_16
+17/57 Test #17: omp_16 ...........................   Passed    0.01 sec
+      Start 18: column_equivalence
+18/57 Test #18: column_equivalence ...............   Passed    0.00 sec
+      Start 19: cli_reference
+19/57 Test #19: cli_reference ....................   Passed    5.85 sec
+      Start 20: cache_records
+20/57 Test #20: cache_records ....................   Passed    0.11 sec
+      Start 21: temporal_blocks
+21/57 Test #21: temporal_blocks ..................   Passed    0.04 sec
+      Start 22: blocked_convergence
+22/57 Test #22: blocked_convergence ..............   Passed    0.05 sec
+      Start 23: local_convergence
+23/57 Test #23: local_convergence ................   Passed    0.03 sec
+      Start 24: triad_reference
+24/57 Test #24: triad_reference ..................   Passed    0.01 sec
+      Start 25: compare_serial
+25/57 Test #25: compare_serial ...................   Passed    0.00 sec
+      Start 26: compare_omp
+26/57 Test #26: compare_omp ......................   Passed    0.00 sec
+      Start 27: simd_field
+27/57 Test #27: simd_field .......................   Passed    0.02 sec
+      Start 28: convergence_scalar
+28/57 Test #28: convergence_scalar ...............   Passed    0.09 sec
+      Start 29: convergence_auto256
+29/57 Test #29: convergence_auto256 ..............   Passed    0.03 sec
+      Start 30: convergence_avx2
+30/57 Test #30: convergence_avx2 .................   Passed    0.04 sec
+      Start 31: convergence_avx2_blocked8
+31/57 Test #31: convergence_avx2_blocked8 ........   Passed    0.04 sec
+      Start 32: convergence_blocked8
+32/57 Test #32: convergence_blocked8 .............   Passed    0.05 sec
+      Start 33: convergence_auto256_blocked8
+33/57 Test #33: convergence_auto256_blocked8 .....   Passed    0.03 sec
+      Start 34: simd_reference
+34/57 Test #34: simd_reference ...................   Passed    0.23 sec
+      Start 35: workset_tail
+35/57 Test #35: workset_tail .....................   Passed    0.00 sec
+      Start 36: roof_compute
+36/57 Test #36: roof_compute .....................   Passed    0.00 sec
+      Start 37: roof_stream_odd
+37/57 Test #37: roof_stream_odd ..................   Passed    0.00 sec
+      Start 38: roof_stream_even
+38/57 Test #38: roof_stream_even .................   Passed    0.00 sec
+      Start 39: roof_records
+39/57 Test #39: roof_records .....................   Passed    0.21 sec
+      Start 40: omp_simd_1
+40/57 Test #40: omp_simd_1 .......................   Passed    0.02 sec
+      Start 41: omp_simd_2
+41/57 Test #41: omp_simd_2 .......................   Passed    0.15 sec
+      Start 42: omp_simd_4
+42/57 Test #42: omp_simd_4 .......................   Passed    0.31 sec
+      Start 43: omp_simd_8
+43/57 Test #43: omp_simd_8 .......................   Passed    0.59 sec
+      Start 44: omp_simd_16
+44/57 Test #44: omp_simd_16 ......................   Passed    1.19 sec
+      Start 45: omp_simd_32
+45/57 Test #45: omp_simd_32 ......................   Passed    2.41 sec
+      Start 46: omp_simd_reference
+46/57 Test #46: omp_simd_reference ...............   Passed    0.13 sec
+      Start 47: omp_simd_convergence
+47/57 Test #47: omp_simd_convergence .............   Passed    0.02 sec
+      Start 48: omp_simd_local_convergence
+48/57 Test #48: omp_simd_local_convergence .......   Passed    0.02 sec
+      Start 49: omp_scale_records
+49/57 Test #49: omp_scale_records ................   Passed    0.28 sec
+      Start 50: mpi_fields_1
+50/57 Test #50: mpi_fields_1 .....................   Passed    0.60 sec
+      Start 51: mpi_fields_2
+51/57 Test #51: mpi_fields_2 .....................   Passed    0.76 sec
+      Start 52: mpi_fields_3
+52/57 Test #52: mpi_fields_3 .....................   Passed    0.92 sec
+      Start 53: mpi_fields_4
+53/57 Test #53: mpi_fields_4 .....................   Passed    0.97 sec
+      Start 54: mpi_simd_convergence
+54/57 Test #54: mpi_simd_convergence .............   Passed    0.66 sec
+      Start 55: mpi_simd_reference
+55/57 Test #55: mpi_simd_reference ...............   Passed   26.33 sec
+      Start 56: unified_records
+56/57 Test #56: unified_records ..................   Passed    1.32 sec
+      Start 57: overlap_records
+57/57 Test #57: overlap_records ..................   Passed    3.60 sec
+
+100% tests passed, 0 tests failed out of 57
+
+Total Test time (real) =  54.32 sec

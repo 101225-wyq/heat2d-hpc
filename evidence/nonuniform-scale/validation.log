@@ -1,0 +1,75 @@
+Heat2D b3a4872 | 2026-12-27 | WSL2 Ubuntu 24.04 single host
+GCC 13.3.0 / Open MPI 4.1.6 / Release -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+OpenMP + MPI full build, PACKED=ON BATCH=OFF, ctest --no-tests=error --output-on-failure -j 18
+ 78/224 Test #180: nonuniform_scale_records ..............   Passed    2.84 sec
+222/224 Test #118: nonuniform_scale_check ................   Passed    0.86 sec
+100% tests passed, 0 tests failed out of 224
+Total Test time (real) = 243.52 sec
+bash scripts/nonuniform_matrix.sh BUILD_ROOT (base, packed, batch, both; solver and instrumented physics tests only)
+100% tests passed, 0 tests failed out of 17
+Total Test time (real) =   6.31 sec
+100% tests passed, 0 tests failed out of 17
+Total Test time (real) =   5.57 sec
+100% tests passed, 0 tests failed out of 17
+Total Test time (real) =   7.31 sec
+100% tests passed, 0 tests failed out of 17
+Total Test time (real) =   9.49 sec
+base heat2d_nonuniform verify: matches H95 convergence.csv
+base heat2d_nonuniform_omp verify: matches H95 convergence.csv
+base heat2d_nonuniform_mpi verify: matches H95 convergence.csv
+packed heat2d_nonuniform verify: matches H95 convergence.csv
+packed heat2d_nonuniform_omp verify: matches H95 convergence.csv
+packed heat2d_nonuniform_mpi verify: matches H95 convergence.csv
+batch heat2d_nonuniform verify: matches H95 convergence.csv
+batch heat2d_nonuniform_omp verify: matches H95 convergence.csv
+batch heat2d_nonuniform_mpi verify: matches H95 convergence.csv
+both heat2d_nonuniform verify: matches H95 convergence.csv
+both heat2d_nonuniform_omp verify: matches H95 convergence.csv
+both heat2d_nonuniform_mpi verify: matches H95 convergence.csv
+Per-step physical balance and 96-step PMPI calls recorded in heat.csv. Four ranks per mesh.
+Debug PACKED=ON BATCH=ON, -O1 -g -ffp-contract=off -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie (link -no-pie)
+Serial and OpenMP, then MPI including scale check (ASAN_OPTIONS=detect_leaks=0 only for MPI)
+100% tests passed, 0 tests failed out of 10
+Total Test time (real) =   3.16 sec
+100% tests passed, 0 tests failed out of 7
+Total Test time (real) =   9.61 sec
+Fresh source archive b3a4872 with default flags
+HEAT2D_NONUNIFORM_BATCH:BOOL=OFF
+HEAT2D_NONUNIFORM_PACKED:BOOL=ON
+100% tests passed, 0 tests failed out of 18
+Total Test time (real) =  10.02 sec
+7 CLI cases match serial on 4 threads and 4 ranks. Unsafe steps and excess ranks rejected.
+16290 double-buffer comparisons, 9000 audited steps.
+prior match balance.csv
+prior match consistency.csv
+prior match convergence.csv
+Python offline audit and replay
+test_balanced_campaign (__main__.NonuniformRecords.test_balanced_campaign) ... ok
+test_heat_and_calls (__main__.NonuniformRecords.test_heat_and_calls) ... ok
+test_invalid_samples (__main__.NonuniformRecords.test_invalid_samples) ... ok
+test_load (__main__.NonuniformRecords.test_load) ... ok
+test_replay (__main__.NonuniformRecords.test_replay) ... ok
+test_statistics (__main__.NonuniformRecords.test_statistics) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 2.817s
+
+OK
+reproduced summary.csv
+reproduced effects.csv
+reproduced phases.csv
+reproduced performance.png
+reproduced phases.png
+GCC vector report for src/nonuniform.cpp with HEAT2D_NONUNIFORM_PACKED
+src/nonuniform.cpp:90:20: optimized: loop vectorized using 16 byte vectors
+src/nonuniform.cpp:90:20: optimized:  loop versioned for vectorization because of possible aliasing
+     7eb:	66 41 0f 5c c5       	subpd  %xmm13,%xmm0
+     802:	66 45 0f 5c dd       	subpd  %xmm13,%xmm11
+     807:	66 45 0f 5c f5       	subpd  %xmm13,%xmm14
+     80c:	66 41 0f 59 c7       	mulpd  %xmm15,%xmm0
+     817:	66 41 0f 5c cc       	subpd  %xmm12,%xmm1
+     81c:	66 45 0f 59 df       	mulpd  %xmm15,%xmm11
+     828:	66 45 0f 59 f1       	mulpd  %xmm9,%xmm14
+     82d:	66 41 0f 59 cf       	mulpd  %xmm15,%xmm1
+     839:	66 0f 58 c2          	addpd  %xmm2,%xmm0
+     83d:	66 41 0f 58 c3       	addpd  %xmm11,%xmm0

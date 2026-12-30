@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="660"
+ viewBox="0 0 1080 660" role="img" aria-labelledby="title desc">
+<title id="title">Heat2D halo exchange and computation on rank 1</title>
+<desc id="desc">Rank 1 owns rows 5 to 8. It receives ghost rows 4 and 9 while
+updating rows 6 and 7. It updates rows 5 and 8 after MPI_Waitall.
+Upward messages use tag 0 and downward messages use tag 1.</desc>
+<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5"
+ markerWidth="5" markerHeight="5" orient="auto">
+<path d="M0 0 L10 5 L0 10 Z" fill="#486174"/></marker></defs>
+<rect width="1080" height="660" fill="#ffffff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="540" y="47" text-anchor="middle" font-size="29" fill="#18334a" font-weight="700">Which rows can rank 1 update during halo exchange?</text>
+<text x="540" y="81" text-anchor="middle" font-size="17" fill="#486174" font-weight="400">Heat2D   /   12 interior rows, 3 MPI ranks, 4 rows each. Global row numbers increase downwards.</text>
+<text x="136" y="134" text-anchor="middle" font-size="19" fill="#18334a" font-weight="700">Global ownership</text>
+<text x="593" y="134" text-anchor="middle" font-size="19" fill="#18334a" font-weight="700">Rank 1 current buffer</text>
+<text x="898" y="134" text-anchor="middle" font-size="19" fill="#18334a" font-weight="700">Rank 1 next buffer</text>
+<rect x="32" y="142" width="208" height="116" rx="7" fill="#edf2f6"/>
+<text x="136" y="194" text-anchor="middle" font-size="21" fill="#18334a" font-weight="700">Rank 0</text>
+<text x="136" y="224" text-anchor="middle" font-size="17" fill="#486174" font-weight="400">Owns rows 1–4</text>
+<rect x="32" y="298" width="208" height="116" rx="7" fill="#dcecff"/>
+<text x="136" y="350" text-anchor="middle" font-size="21" fill="#18334a" font-weight="700">Rank 1</text>
+<text x="136" y="380" text-anchor="middle" font-size="17" fill="#486174" font-weight="400">Owns rows 5–8</text>
+<rect x="32" y="454" width="208" height="116" rx="7" fill="#edf2f6"/>
+<text x="136" y="506" text-anchor="middle" font-size="21" fill="#18334a" font-weight="700">Rank 2</text>
+<text x="136" y="536" text-anchor="middle" font-size="17" fill="#486174" font-weight="400">Owns rows 9–12</text>
+<path d="M246 172 L464 216" stroke="#486174" stroke-width="2.5" marker-end="url(#head)"/>
+<text x="355" y="170" text-anchor="middle" font-size="16" fill="#486174" font-weight="700">Row 4  ·  tag 1 down</text>
+<path d="M464 272 L246 228" stroke="#486174" stroke-width="2.5" marker-end="url(#head)"/>
+<text x="355" y="285" text-anchor="middle" font-size="16" fill="#486174" font-weight="700">Row 5  ·  tag 0 up</text>
+<path d="M464 440 L246 484" stroke="#486174" stroke-width="2.5" marker-end="url(#head)"/>
+<text x="355" y="435" text-anchor="middle" font-size="16" fill="#486174" font-weight="700">Row 8  ·  tag 1 down</text>
+<path d="M246 540 L464 496" stroke="#486174" stroke-width="2.5" marker-end="url(#head)"/>
+<text x="355" y="552" text-anchor="middle" font-size="16" fill="#486174" font-weight="700">Row 9  ·  tag 0 up</text>
+<rect x="470" y="191" width="246" height="50" rx="7" fill="#dcecff"/>
+<text x="496" y="222" text-anchor="middle" font-size="18" fill="#18334a" font-weight="700">4</text>
+<text x="610" y="222" text-anchor="middle" font-size="17" fill="#175a9a" font-weight="400">Ghost from rank 0</text>
+<rect x="470" y="247" width="246" height="50" rx="7" fill="#edf2f6"/>
+<text x="496" y="278" text-anchor="middle" font-size="18" fill="#18334a" font-weight="700">5</text>
+<text x="610" y="278" text-anchor="middle" font-size="17" fill="#18334a" font-weight="400">Owned edge</text>
+<path d="M722 272 L742 272" stroke="#486174" stroke-width="2.5" marker-end="url(#head)"/>
+<rect x="748" y="247" width="300" height="50" rx="7" fill="#ffefd4"/>
+<text x="898" y="278" text-anchor="middle" font-size="16" fill="#894509" font-weight="700">After wait · needs ghost 4</text>
+<rect x="470" y="303" width="246" height="50" rx="7" fill="#edf2f6"/>
+<text x="496" y="334" text-anchor="middle" font-size="18" fill="#18334a" font-weight="700">6</text>
+<text x="610" y="334" text-anchor="middle" font-size="17" fill="#18334a" font-weight="400">Owned interior</text>
+<path d="M722 328 L742 328" stroke="#486174" stroke-width="2.5" marker-end="url(#head)"/>
+<rect x="748" y="303" width="300" height="50" rx="7" fill="#d9f4eb"/>
+<text x="898" y="334" text-anchor="middle" font-size="16" fill="#006053" font-weight="700">Before wait · reads 5–7</text>
+<rect x="470" y="359" width="246" height="50" rx="7" fill="#edf2f6"/>
+<text x="496" y="390" text-anchor="middle" font-size="18" fill="#18334a" font-weight="700">7</text>
+<text x="610" y="390" text-anchor="middle" font-size="17" fill="#18334a" font-weight="400">Owned interior</text>
+<path d="M722 384 L742 384" stroke="#486174" stroke-width="2.5" marker-end="url(#head)"/>
+<rect x="748" y="359" width="300" height="50" rx="7" fill="#d9f4eb"/>
+<text x="898" y="390" text-anchor="middle" font-size="16" fill="#006053" font-weight="700">Before wait · reads 6–8</text>
+<rect x="470" y="415" width="246" height="50" rx="7" fill="#edf2f6"/>
+<text x="496" y="446" text-anchor="middle" font-size="18" fill="#18334a" font-weight="700">8</text>
+<text x="610" y="446" text-anchor="middle" font-size="17" fill="#18334a" font-weight="400">Owned edge</text>
+<path d="M722 440 L742 440" stroke="#486174" stroke-width="2.5" marker-end="url(#head)"/>
+<rect x="748" y="415" width="300" height="50" rx="7" fill="#ffefd4"/>
+<text x="898" y="446" text-anchor="middle" font-size="16" fill="#894509" font-weight="700">After wait · needs ghost 9</text>
+<rect x="470" y="471" width="246" height="50" rx="7" fill="#dcecff"/>
+<text x="496" y="502" text-anchor="middle" font-size="18" fill="#18334a" font-weight="700">9</text>
+<text x="610" y="502" text-anchor="middle" font-size="17" fill="#175a9a" font-weight="400">Ghost from rank 2</text>
+<rect x="32" y="590" width="1016" height="48" rx="7" fill="#18334a"/>
+<text x="540" y="620" text-anchor="middle" font-size="16" fill="#ffffff" font-weight="700">Irecv + Isend   →   Update 6 and 7   →   MPI_Waitall   →   Update 5 and 8   →   Swap buffers</text>
+</g></svg>

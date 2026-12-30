@@ -1,0 +1,24 @@
+a59933ca641585c560d78e278c7d42721b9f1465
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+6.18.33.2-microsoft-standard-WSL2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+one vCPU per core: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]
+load before:
+(0.2529296875, 0.30859375, 0.1650390625)
+/usr/bin/c++  -I./include -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/diffusion.dir/src/solver.cpp.o -MF CMakeFiles/diffusion.dir/src/solver.cpp.o.d -o CMakeFiles/diffusion.dir/src/solver.cpp.o -c ./src/solver.cpp
+/usr/bin/c++  -I./include -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/diffusion.dir/src/blocked.cpp.o -MF CMakeFiles/diffusion.dir/src/blocked.cpp.o.d -o CMakeFiles/diffusion.dir/src/blocked.cpp.o -c ./src/blocked.cpp
+/usr/bin/c++  -I./include -O3 -DNDEBUG -std=c++17 -fopenmp -MD -MT CMakeFiles/diffusion_omp.dir/src/openmp.cpp.o -MF CMakeFiles/diffusion_omp.dir/src/openmp.cpp.o.d -o CMakeFiles/diffusion_omp.dir/src/openmp.cpp.o -c ./src/openmp.cpp
+/usr/bin/c++  -I./include -O3 -DNDEBUG -std=c++17 -fopenmp -MD -MT CMakeFiles/heat2d_compare.dir/src/compare.cpp.o -MF CMakeFiles/heat2d_compare.dir/src/compare.cpp.o.d -o CMakeFiles/heat2d_compare.dir/src/compare.cpp.o -c ./src/compare.cpp
+/usr/bin/c++   -O3 -DNDEBUG -std=c++17 -fopenmp -MD -MT CMakeFiles/heat2d_triad.dir/src/triad.cpp.o -MF CMakeFiles/heat2d_triad.dir/src/triad.cpp.o.d -o CMakeFiles/heat2d_triad.dir/src/triad.cpp.o -c ./src/triad.cpp
+/usr/bin/c++  -I./include -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/cache_probe.dir/tools/cache_probe.cpp.o -MF CMakeFiles/cache_probe.dir/tools/cache_probe.cpp.o.d -o CMakeFiles/cache_probe.dir/tools/cache_probe.cpp.o -c ./tools/cache_probe.cpp
+load after timing: (1.89306640625, 0.72119140625, 0.31298828125)
+Windows power plan before/after primary timing: Balanced. WSL2 guest.
+Background load was not isolated. CPU IDs denote WSL virtual CPUs.
+Confirmation: same build, serial CPU 0, OpenMP CPUs 0,2,...,30; see confirmation/affinity.log.
+Generic events from /sys/bus/event_source/devices/cpu/events:
+cache-references: event=0x60,umask=0xff
+cache-misses: event=0x64,umask=0x09

@@ -1,0 +1,52 @@
+Heat2D 23a3038  |  2026-12-27  |  Ubuntu 24.04 WSL2 x86_64, single host
+G++ 13.3.0   cmake version 3.28.3   mpiexec (OpenRTE) 4.1.6
+Release -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off, HEAT2D_SIMD=OFF
+Fresh build, serial only
+100% tests passed, 0 tests failed out of 25
+Total Test time (real) =   0.81 sec
+Fresh build, OpenMP only
+100% tests passed, 0 tests failed out of 45
+Total Test time (real) =   1.45 sec
+Fresh build, MPI only
+100% tests passed, 0 tests failed out of 44
+Total Test time (real) =  20.26 sec
+Full project, HEAT2D_OPENMP=ON HEAT2D_MPI=ON, ctest --no-tests=error --output-on-failure -j 18
+100% tests passed, 0 tests failed out of 222
+Total Test time (real) = 271.73 sec
+Debug -O1 -g -ffp-contract=off -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie (link -no-pie)
+Serial and OpenMP, then MPI (ASAN_OPTIONS=detect_leaks=0 for MPI processes only)
+100% tests passed, 0 tests failed out of 10
+Total Test time (real) =   7.54 sec
+100% tests passed, 0 tests failed out of 6
+Total Test time (real) =  10.85 sec
+Fresh git archive 23a3038, targeted Release nonuniform suite, both command blocks in docs/nonuniform-parallel.md
+ 1/16 Test   #5: nonuniform_fields ................   Passed    0.01 sec
+ 2/16 Test   #6: nonuniform_balance ...............   Passed    0.01 sec
+ 3/16 Test   #7: nonuniform_convergence ...........   Passed    0.74 sec
+ 4/16 Test   #8: nonuniform_cold_wall .............   Passed    0.00 sec
+ 5/16 Test   #9: nonuniform_reject ................   Passed    0.00 sec
+ 6/16 Test #118: nonuniform_omp_1 .................   Passed    0.02 sec
+ 7/16 Test #119: nonuniform_omp_2 .................   Passed    0.03 sec
+ 8/16 Test #120: nonuniform_omp_4 .................   Passed    0.03 sec
+ 9/16 Test #121: nonuniform_omp_8 .................   Passed    0.03 sec
+10/16 Test #122: nonuniform_omp_verify ............   Passed    0.25 sec
+11/16 Test #123: nonuniform_mpi_1 .................   Passed    0.56 sec
+12/16 Test #124: nonuniform_mpi_2 .................   Passed    1.23 sec
+13/16 Test #125: nonuniform_mpi_3 .................   Passed    1.27 sec
+14/16 Test #126: nonuniform_mpi_4 .................   Passed    0.97 sec
+15/16 Test #127: nonuniform_mpi_5 .................   Passed    1.07 sec
+16/16 Test #128: nonuniform_mpi_verify ............   Passed    1.84 sec
+100% tests passed, 0 tests failed out of 16
+Total Test time (real) =   8.07 sec
+7 CLI cases match serial on 4 threads and 4 ranks. Unsafe steps and excess ranks rejected.
+16290 double-buffer comparisons, 9000 audited steps.
+uniform CLI example matches
+match consistency.csv
+match balance.csv
+H95 match convergence.csv
+H95 match balance.csv
+H95 match profiles.csv
+H95 match refinement.csv
+H95 match refinement.png
+The nonuniform MPI implementation uses blocking halo exchange and a collective failure check per step.
+No nonuniform hybrid, multi-node or performance claim. Times are CTest durations.

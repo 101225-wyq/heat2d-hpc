@@ -1,0 +1,84 @@
+Internal ctest changing into directory: ./build-scale-san
+Test project ./build-scale-san
+      Start  1: grid_index
+ 1/39 Test  #1: grid_index .......................   Passed    0.02 sec
+      Start  2: field_buffers
+ 2/39 Test  #2: field_buffers ....................   Passed    0.02 sec
+      Start  3: serial_pulse_and_stability
+ 3/39 Test  #3: serial_pulse_and_stability .......   Passed    0.02 sec
+      Start  4: serial_convergence
+ 4/39 Test  #4: serial_convergence ...............   Passed    0.43 sec
+      Start  5: omp_1
+ 5/39 Test  #5: omp_1 ............................   Passed    0.02 sec
+      Start  6: omp_2
+ 6/39 Test  #6: omp_2 ............................   Passed    0.02 sec
+      Start  7: omp_4
+ 7/39 Test  #7: omp_4 ............................   Passed    0.03 sec
+      Start  8: omp_8
+ 8/39 Test  #8: omp_8 ............................   Passed    0.03 sec
+      Start  9: omp_16
+ 9/39 Test  #9: omp_16 ...........................   Passed    0.03 sec
+      Start 10: column_equivalence
+10/39 Test #10: column_equivalence ...............   Passed    0.02 sec
+      Start 11: temporal_blocks
+11/39 Test #11: temporal_blocks ..................   Passed    0.17 sec
+      Start 12: blocked_convergence
+12/39 Test #12: blocked_convergence ..............   Passed    0.44 sec
+      Start 13: local_convergence
+13/39 Test #13: local_convergence ................   Passed    0.12 sec
+      Start 14: triad_reference
+14/39 Test #14: triad_reference ..................   Passed    0.02 sec
+      Start 15: compare_serial
+15/39 Test #15: compare_serial ...................   Passed    0.02 sec
+      Start 16: compare_omp
+16/39 Test #16: compare_omp ......................   Passed    0.02 sec
+      Start 17: simd_field
+17/39 Test #17: simd_field .......................   Passed    0.18 sec
+      Start 18: convergence_scalar
+18/39 Test #18: convergence_scalar ...............   Passed    0.45 sec
+      Start 19: convergence_auto256
+19/39 Test #19: convergence_auto256 ..............   Passed    0.41 sec
+      Start 20: convergence_avx2
+20/39 Test #20: convergence_avx2 .................   Passed    0.23 sec
+      Start 21: convergence_avx2_blocked8
+21/39 Test #21: convergence_avx2_blocked8 ........   Passed    0.19 sec
+      Start 22: convergence_blocked8
+22/39 Test #22: convergence_blocked8 .............   Passed    0.42 sec
+      Start 23: convergence_auto256_blocked8
+23/39 Test #23: convergence_auto256_blocked8 .....   Passed    0.42 sec
+      Start 24: simd_reference
+24/39 Test #24: simd_reference ...................   Passed    0.95 sec
+      Start 25: workset_tail
+25/39 Test #25: workset_tail .....................   Passed    0.02 sec
+      Start 26: roof_compute
+26/39 Test #26: roof_compute .....................   Passed    0.02 sec
+      Start 27: roof_stream_odd
+27/39 Test #27: roof_stream_odd ..................   Passed    0.02 sec
+      Start 28: roof_stream_even
+28/39 Test #28: roof_stream_even .................   Passed    0.02 sec
+      Start 29: roof_records
+29/39 Test #29: roof_records .....................   Passed    0.17 sec
+      Start 30: omp_simd_1
+30/39 Test #30: omp_simd_1 .......................   Passed    0.08 sec
+      Start 31: omp_simd_2
+31/39 Test #31: omp_simd_2 .......................   Passed    0.21 sec
+      Start 32: omp_simd_4
+32/39 Test #32: omp_simd_4 .......................   Passed    0.37 sec
+      Start 33: omp_simd_8
+33/39 Test #33: omp_simd_8 .......................   Passed    0.69 sec
+      Start 34: omp_simd_16
+34/39 Test #34: omp_simd_16 ......................   Passed    1.27 sec
+      Start 35: omp_simd_32
+35/39 Test #35: omp_simd_32 ......................   Passed    2.45 sec
+      Start 36: omp_simd_reference
+36/39 Test #36: omp_simd_reference ...............   Passed    0.38 sec
+      Start 37: omp_simd_convergence
+37/39 Test #37: omp_simd_convergence .............   Passed    0.14 sec
+      Start 38: omp_simd_local_convergence
+38/39 Test #38: omp_simd_local_convergence .......   Passed    0.15 sec
+      Start 39: omp_scale_records
+39/39 Test #39: omp_scale_records ................   Passed    0.28 sec
+
+100% tests passed, 0 tests failed out of 39
+
+Total Test time (real) =  10.99 sec

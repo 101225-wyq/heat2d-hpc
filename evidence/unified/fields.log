@@ -1,0 +1,27 @@
+ranks=1 cases=360 max_abs_diff=0
+1 ranks default 4 grids matched scalar last order 2.00015708011441
+1 ranks simd 4 grids matched scalar last order 2.00015708011441
+ranks=2 cases=360 max_abs_diff=0
+2 ranks default 4 grids matched scalar last order 2.00015708011441
+2 ranks simd 4 grids matched scalar last order 2.00015708011441
+ranks=3 cases=360 max_abs_diff=0
+3 ranks default 4 grids matched scalar last order 2.00015708011441
+3 ranks simd 4 grids matched scalar last order 2.00015708011441
+ranks=4 cases=360 max_abs_diff=0
+4 ranks default 4 grids matched scalar last order 2.00015708011441
+4 ranks simd 4 grids matched scalar last order 2.00015708011441
+ranks=8 cases=360 max_abs_diff=0
+8 ranks default 4 grids matched scalar last order 2.00015708011441
+8 ranks simd 4 grids matched scalar last order 2.00015708011441
+ranks=16 cases=360 max_abs_diff=0
+16 ranks default 3 grids matched scalar last order 2.00015708011441
+16 ranks simd 3 grids matched scalar last order 2.00015708011441
+52: heat2d_mpi --simd pulse 4 1 max_abs_diff 0
+52: heat2d_mpi --simd pulse 9 0 max_abs_diff 0
+52: heat2d_mpi --simd sine 9 15 max_abs_diff 5.551115123125783e-16
+52: heat2d_mpi --simd pulse 13 8 max_abs_diff 1.3877787807814457e-17
+52: heat2d_mpi --simd sine 12 11 max_abs_diff 1.1102230246251565e-16
+52: heat2d_mpi --simd pulse 14 17 max_abs_diff 3.469446951953614e-18
+52: heat2d_mpi --simd rejected unstable dt
+The following tests passed:
+100% tests passed, 0 tests failed out of 12

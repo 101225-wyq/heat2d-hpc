@@ -1,0 +1,54 @@
+Heat2D | H103-H104 | 299fbe8 | 2026-12-28 | WSL2 Ubuntu 24.04
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.28.3
+Python 3.12.3
+Release: -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+[serial CTest]
+
+100% tests passed, 0 tests failed out of 29
+
+Total Test time (real) =   0.77 sec
+[OpenMP + MPI, SIMD off, default nonuniform options, ctest -j18]
+
+100% tests passed, 0 tests failed out of 237
+
+Total Test time (real) = 243.15 sec
+Mon Dec 28 11:40:26 CST 2026
+[working build, material_ and nonuniform_]
+
+100% tests passed, 0 tests failed out of 31
+
+Total Test time (real) =  20.45 sec
+[git archive 299fbe8, clean serial Debug with HEAT2D_NONUNIFORM_PACKED=OFF]
+ASAN_OPTIONS=detect_leaks=1, -O1 -g -ffp-contract=off -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie, link -no-pie
+
+100% tests passed, 0 tests failed out of 29
+
+Total Test time (real) =   4.00 sec
+[git archive 299fbe8, clean serial Release, material_ tests]
+100% tests passed, 0 tests failed out of 4
+Total Test time (real) =   0.89 sec
+cmp matched balance.csv, convergence.csv, contact.csv, profiles.csv and verification.png.
+[unit and CSV checks]
+constant material: 324 buffer pairs, max error 0
+projection, 17+23 step restart and 18 rejection cases passed
+two_layer.csv restart matched, 100+100 steps vs 200 at dt=0.002
+[transient errors and steady flux: case, nx, maximum error, max order, L2 order]
+layers 9 0.11022880434677518
+layers 27 0.013774595951829838 1.8930538497112785 1.9432967485323982
+layers 81 0.001570523856898376 1.9765087415239346 1.9986600560465893
+layers 243 0.00017602881295886164 1.9920738557574051 1.9998885310275873
+smooth 8 0.012360422419632755
+smooth 16 0.0031373694384093653 1.9781007207553567 2.029371435915683
+smooth 32 0.0007866444609270218 1.9957717881542627 2.011658474939497
+smooth 64 0.000196790622837284 1.9990502520694502 2.003199967432201
+worst relative heat flux error 8.168443983436191e-13
+[negative controls, separate objects in scratch build only]
+arithmetic
+tests/material_tests.cpp:23: f.at(1,1)==1 && f.next()[4]==0
+tests/material_balance.cpp:114: node<1e-12L && part<1e-12L && global<1e-12L && cumulative<1e-11L
+ValueError: layers at 81: unexpected orders 0.9852820987042639, 1.011675415469888
+doubleQ
+tests/material_tests.cpp:23: f.at(1,1)==1 && f.next()[4]==0
+tests/material_balance.cpp:114: node<1e-12L && part<1e-12L && global<1e-12L && cumulative<1e-11L
+ValueError: layers at 81: unexpected orders 0.04802079105508291, -0.009990351164808306

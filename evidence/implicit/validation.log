@@ -1,0 +1,60 @@
+Heat2D | H105-H106 | 3e0020c (baseline d1a6793) | 2026-12-29 | WSL2 Ubuntu 24.04
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.28.3
+Python 3.12.3
+mpirun (Open MPI) 4.1.6
+Release: -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+[git archive 3e0020c, serial Release, ctest -j4]
+
+100% tests passed, 0 tests failed out of 33
+
+Total Test time (real) =   1.28 sec
+[git archive 3e0020c, Release, HEAT2D_OPENMP=ON HEAT2D_MPI=ON HEAT2D_SIMD=OFF, ctest -j18]
+Implicit material integration remains serial in this build.
+
+100% tests passed, 0 tests failed out of 241
+
+Total Test time (real) = 320.50 sec
+[git archive 3e0020c, serial Release reconfigured with CMAKE_DISABLE_FIND_PACKAGE_Python3=TRUE]
+
+100% tests passed, 0 tests failed out of 29
+
+Total Test time (real) =   0.40 sec
+[git archive 3e0020c, serial Debug, HEAT2D_NONUNIFORM_PACKED=OFF, ctest -j4]
+ASAN_OPTIONS=detect_leaks=1, -O1 -g -ffp-contract=off -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie, link -no-pie
+
+100% tests passed, 0 tests failed out of 33
+
+Total Test time (real) =   7.61 sec
+[working OpenMP + MPI build, implicit_ and material_ tests]
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   1.51 sec
+[commands extracted from docs/implicit.md]
+100% tests passed, 0 tests failed out of 8
+unknowns=12 nnz=46 iterations=120 max_iterations=12 max_relative_residual=3.8142352067537577e-16
+81 boundary patterns + zero RHS: max error 1.52665e-11, max reconstructed relative residual 7.50949e-13
+final temporal order 0.9975183964762697 max discrete mode error 3.6637359812630166e-14
+cmp matched balance.csv, sensitivity.csv, convergence.csv, comparison.csv, verification.png, original explicit material/balance.csv and d1a6793 sensitivity_before.csv.
+Debug: GDB stopped in assemble_implicit (dt=0.05), continued to normal exit. Debug energy CSV matched Release.
+[insulated 3x3, k=C=1, T0=1, Q=2^-42, dt=1, 16 steps, all nodes]
+d1a6793 u = 1.0 max_error = 3.637978807091713e-12 unknowns=9 nnz=33 iterations=0 max_iterations=0 max_relative_residual=2.2737367544318036e-13
+3e0020c u = 1.000000000003638 max_error = 0.0 unknowns=9 nnz=33 iterations=16 max_iterations=1 max_relative_residual=0
+[DNDR, 200 steps, dt=8*explicit limit, case-specific heat budget]
+rtol,iterations,first_zero_step,zero_steps,cumulative_at_first_zero,max_cumulative,within_budget
+9.9999999999999998e-13,1067,0,0,0,1.6511743621688835e-10,0
+5e-15,1400,0,0,0,5.5146078675738508e-13,1
+1.0000000000000001e-15,1517,0,0,0,2.0672092509999018e-13,1
+within_budget=0 for the default 1e-12 linear tolerance. The strict five-case audit uses 1e-15.
+[case, method, step count, maximum error at t=1/64]
+layers explicit 126 0.013774595951829838
+layers implicit 1 0.04446529260850696
+layers implicit 4 0.018277484388029563
+layers implicit 16 0.013067220703803173
+layers implicit 126 0.013362113445126056
+smooth explicit 156 0.0031373694384093653
+smooth implicit 1 0.0025931481435250703
+smooth implicit 4 0.0029742976394260268
+smooth implicit 16 0.003091438462679008
+smooth implicit 156 0.0031286941109129884

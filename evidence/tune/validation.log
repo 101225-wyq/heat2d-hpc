@@ -1,0 +1,178 @@
+Heat2D H119-H120  |  adaptive-v1 vs adaptive  |  450a26bdd03bb2aa30937f9db7c7d0839a161a71
+Tue Dec 29 13:55:29 CST 2026
+6.18.33.2-microsoft-standard-WSL2
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.28.3
+mpirun (Open MPI) 4.1.6
+3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0] 1.18.1 2.5.5 3.11.2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+Versions above in order: Python, SciPy, NumPy, Matplotlib
+Ubuntu 24.04 WSL2, CPU 8 (core 4, siblings 8-9), serial, one thread, no frequency lock
+Ninja Release -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+heat2d_direction SHA256 16b32b7c7ee50dc5a4d24212b6b80c96ff0815e7a9df8f1eb054472286d1c374  (measurement and clean Release identical)
+
+tune_run.py --cpu 8, one warmup + 28 rounds (prior) or 14 rounds (holdout)
+13:55:30 28 weak-pair 4 4 28
+13:55:46 28 x-extra 64 64 28
+13:56:26 28 shifted 4 4 14
+13:56:34 28 x-two 4 4 14
+13:56:42 28 y-two 4 4 14
+13:56:50 28 two-pairs 4 4 14
+13:56:58 28 scattered 4 4 14
+13:57:05 32 off-pair 2 2 14
+13:57:14 32 off-pair 3 3 14
+13:57:27 32 off-pair 4 4 14
+13:57:39 32 off-pair 6 6 14
+13:57:53 32 off-pair 8 8 14
+13:58:06 28 y-extra 32 32 14
+13:58:27 32 x-extra 16 16 14
+13:58:51 28 triple 32 16 14
+13:59:08 28 triple 16 32 14
+13:59:24 32 x-chain 64 64 14
+13:59:49 32 y-chain 64 64 14
+
+tune_verify.py, tune_report.py, independent two-layer fields
+18 cases, 1960 timings, 4032 audited steps
+error 0.002762672263987076
+node 1.5743492539986517e-15
+region 1.468981044152157e-14
+global 2.292951646680552e-14
+cumulative 4.563515906309823e-13
+residual 9.999709995102313e-14
+field_delta 4.257261210227625e-12
+transpose_delta 2.6965096822095802e-12
+spectral_delta 1.3295198275642406e-11
+max error spread 1.9804158313263542e-12
+prior adaptive-v1 0 of 2 best picks, sum iterations 1360 sum medians (ms) 204.2157745
+prior adaptive 2 of 2 best picks, sum iterations 1035 sum medians (ms) 184.48972799999999
+holdout adaptive-v1 6 of 16 best picks, sum iterations 10662 sum medians (ms) 1568.5591505
+holdout adaptive 12 of 16 best picks, sum iterations 8072 sum medians (ms) 1385.2799035
+4x adaptive-v1 0 of 7 best picks, sum iterations 5559 sum medians (ms) 503.8350565
+4x adaptive 6 of 7 best picks, sum iterations 3568 sum medians (ms) 370.9155275
+all adaptive-v1 6 of 18 best picks, sum iterations 12022 sum medians (ms) 1772.774925
+all adaptive 14 of 18 best picks, sum iterations 9107 sum medians (ms) 1569.7696315
+Audit counts above refer to original orientation only. Another 4032 steps checked after transposition.
+
+profile and history/field checks: tune_verify.py, tune_report.py and tune_records.py
+Fixed candidates: block-auto, block-var, line-xyx, line-yxy. Diagnostic only: none.
+Selection includes cuts and decision. Decision is a subset. Units from program: ns.
+28 weak-pair 4 4 V1->new block-auto block-var best block-var 848 512 17.719 17.8445 73.5208 52.1458 83.4116 61.1491 28 / 28 paired delta ms -21.3193
+28 x-extra 64 64 V1->new line-xyx line-yxy best line-yxy 512 523 17.99 17.844 130.6949 132.3439 155.6776 156.9951 18 / 28 paired delta ms -3.6515
+28 shifted 4 4 V1->new block-auto block-var best block-var 835 480 16.641 16.878 70.6098 48.7831 80.7487 56.8109 14 / 14 paired delta ms -20.226
+28 x-two 4 4 V1->new block-auto block-var best block-var 762 480 16.7025 16.8785 63.3542 48.5063 77.7368 60.1256 14 / 14 paired delta ms -15.5228
+28 y-two 4 4 V1->new block-auto block-var best block-var 781 480 16.376 16.601 62.8497 46.8658 74.4754 50.2264 14 / 14 paired delta ms -15.55
+28 two-pairs 4 4 V1->new block-auto block-var best block-var 833 480 16.4965 16.736 73.3369 50.9222 86.5337 54.0868 14 / 14 paired delta ms -22.4104
+28 scattered 4 4 V1->new block-auto block-auto best block-var 572 572 16.486 16.937 48.5093 47.2777 54.7645 53.4115 7 / 14 paired delta ms -0.2801
+32 off-pair 2 2 V1->new block-auto block-var best block-var 711 544 19.747 19.913 74.5475 67.8906 86.8651 76.2286 13 / 14 paired delta ms -7.1378
+32 off-pair 3 3 V1->new block-auto block-var best block-var 832 552 22.115 22.0115 97.3216 77.8796 108.231 102.0512 11 / 14 paired delta ms -19.8103
+32 off-pair 4 4 V1->new block-auto block-var best block-var 928 564 20.5705 21.171 111.6544 76.4146 144.1394 99.7151 13 / 14 paired delta ms -28.1711
+32 off-pair 6 6 V1->new block-auto block-var best block-var 1090 576 20.8335 21.157 120.8669 76.5111 144.7051 94.9846 14 / 14 paired delta ms -43.5601
+32 off-pair 8 8 V1->new block-var block-var best block-var 576 576 20.8695 20.9165 73.7438 73.6142 77.281 76.3879 8 / 14 paired delta ms -0.2797
+28 y-extra 32 32 V1->new line-yxy line-yxy best line-yxy 480 480 17.363 17.9025 140.6011 139.071 155.9045 159.8712 6 / 14 paired delta ms 1.5585
+32 x-extra 16 16 V1->new line-xyx line-yxy best line-xyx 480 512 22.478 24.5695 145.9134 151.4454 214.9847 200.2555 4 / 14 paired delta ms 2.6576
+28 triple 32 16 V1->new line-yxy line-xyx best line-yxy 416 410 17.463 17.525 92.9701 92.0952 109.9376 105.4504 3 / 14 paired delta ms 4.1241
+28 triple 16 32 V1->new line-yxy line-yxy best line-yxy 406 406 16.967 17.163 87.0323 86.1689 106.1832 97.5475 6 / 14 paired delta ms 0.0857
+32 x-chain 64 64 V1->new line-xyx line-xyx best line-yxy 480 480 21.5995 21.9035 154.0371 153.4279 166.3244 174.1044 8 / 14 paired delta ms -0.9462
+32 y-chain 64 64 V1->new line-yxy line-yxy best line-yxy 480 480 20.36 20.6065 151.2111 148.4063 165.722 166.2788 7 / 14 paired delta ms -0.0877
+all 18 1772.77492 1569.76963 saved % 11.4513 iterations 12022 9107 hits 6 14 wins 202 / 280
+4x 7 503.83506 370.91553 saved % 26.3816 iterations 5559 3568 hits 0 6 wins 104 / 112
+4x consecutive 6 455.32577 323.63781 saved % 28.9217 iterations 4987 2996 hits 0 6 wins 97 / 98
+holdout 16 1568.55915 1385.2799 saved % 11.6846 iterations 10662 8072 hits 6 12 wins 156 / 224
+holdout sweep 6 771.76514 770.61464 saved % 0.1491 iterations 2742 2768 hits 5 3 wins 34 / 84
+sweeps 7 902.46008 902.95856 saved % -0.0552 iterations 3254 3291 hits 5 4 wins 52 / 112
+sweeps changed 3 369.57843 375.88453 saved % -1.7063 iterations 1408 1445 hits 2 1 wins 25 / 56
+adaptive-v1 selection_us 16.376 17.8545 22.478
+adaptive-v1 decision_us 2.355 2.91025 3.746
+adaptive-v1 selection_pct 0.01234911878425895 0.02099459961338982 0.033985242826683304
+adaptive-v1 error 0.002762672263986632
+adaptive-v1 node 1.3328346694856642e-15
+adaptive-v1 region 1.3841671981027071e-14
+adaptive-v1 global 1.5343592481061388e-14
+adaptive-v1 cumulative 3.631064090896252e-13
+adaptive-v1 residual 9.976759386705039e-14
+adaptive-v1 spectral_delta 1.2429612894493403e-11
+adaptive-v1 transpose_delta 2.0832224834066437e-12
+adaptive selection_us 16.601 17.8735 24.5695
+adaptive decision_us 2.5795 3.1235 3.885
+adaptive selection_pct 0.01287292440452532 0.027984461326358748 0.035824489402671
+adaptive error 0.00276267226331961
+adaptive node 1.3970009198234871e-15
+adaptive region 1.3310462256902135e-14
+adaptive global 1.7805583281248598e-14
+adaptive cumulative 4.107416446894052e-13
+adaptive residual 9.930654722808247e-14
+adaptive spectral_delta 1.2892409362308399e-11
+adaptive transpose_delta 2.6965096822095802e-12
+
+material_balance implicit, 5 layouts x 200 steps per method, rtol=1e-15
+metric / max over all 12 methods / max adaptive
+max_node 1.2149873629700627e-14 9.709970661179144e-15
+max_region 2.7324300770732673e-14 1.7451537650878482e-14
+max_step 3.6512459722359836e-14 2.3051005548779813e-14
+max_cumulative 9.162939504370193e-13 5.210823092460792e-13
+
+implicit_reference.py, rtol=1e-12, dense 12 x (81 x 4 + 1), 8 transpose pairs
+jacobi: 81 boundary patterns + zero RHS: max error 1.52665e-11, max reconstructed relative residual 7.50949e-13
+none: 81 boundary patterns + zero RHS: max error 3.55482e-12, max reconstructed relative residual 9.91078e-13
+line-x: 81 boundary patterns + zero RHS: max error 2.90822e-11, max reconstructed relative residual 9.43973e-13
+line-y: 81 boundary patterns + zero RHS: max error 1.49893e-11, max reconstructed relative residual 8.16101e-13
+line-add: 81 boundary patterns + zero RHS: max error 1.73419e-11, max reconstructed relative residual 9.77801e-13
+line-xyx: 81 boundary patterns + zero RHS: max error 1.83103e-11, max reconstructed relative residual 9.90643e-13
+line-yxy: 81 boundary patterns + zero RHS: max error 2.33871e-11, max reconstructed relative residual 9.89248e-13
+block-xy: 81 boundary patterns + zero RHS: max error 2.87996e-11, max reconstructed relative residual 9.89732e-13
+block-auto: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.93653e-13
+block-var: 81 boundary patterns + zero RHS: max error 7.33102e-12, max reconstructed relative residual 9.5563e-13
+adaptive-v1: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.93653e-13
+adaptive-v1 vs transposed adaptive-v1, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+adaptive: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.89732e-13
+adaptive vs transposed adaptive, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+line-x vs transposed line-y, both layers: max difference 0, max reconstructed relative residual 1.59484e-15
+line-xyx vs transposed line-yxy, both layers: max difference 0, max reconstructed relative residual 6.542e-14
+line-add vs transposed line-add, both layers: max difference 0, max reconstructed relative residual 1.22824e-13
+block-xy vs transposed block-xy, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+block-auto vs transposed block-auto, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+block-var vs transposed block-var, both layers: max difference 0, max reconstructed relative residual 4.45927e-14
+
+two_layer.csv 10 0.04 D:100 D:20 N:0 N:0 1e-13 2000 adaptive
+unknowns=12 nnz=46 iterations=110 max_iterations=11 max_relative_residual=3.0265583755632687e-16
+
+Clean archive. CMake flags and commands in docs/tune.md.
+Release serial -j5
+21/70 Test #25: tune_reject ......................   Passed    0.00 sec
+22/70 Test #20: implicit_selector ................   Passed    0.06 sec
+24/70 Test #18: implicit_balance_adaptive ........   Passed    0.16 sec
+26/70 Test #19: implicit_balance_adaptive-v1 .....   Passed    0.18 sec
+30/70 Test #24: tune_fields ......................   Passed    0.46 sec
+41/70 Test #39: tune_records .....................   Passed    0.77 sec
+100% tests passed, 0 tests failed out of 70
+Total Test time (real) =  22.93 sec
+Release serial -DCMAKE_DISABLE_FIND_PACKAGE_Python3=TRUE -j4
+100% tests passed, 0 tests failed out of 58
+Total Test time (real) =   1.77 sec
+Debug -Og ASan + UBSan detect_leaks=1 HEAT2D_NONUNIFORM_PACKED=OFF -j4
+100% tests passed, 0 tests failed out of 70
+Total Test time (real) = 114.72 sec
+Release HEAT2D_OPENMP=ON HEAT2D_MPI=ON -j22
+100% tests passed, 0 tests failed out of 278
+Total Test time (real) = 279.93 sec
+
+Clean build replay using the same timed samples, byte comparison
+PASS history.csv samples.csv summary.csv balance.csv
+Additional reversed-order repeat. Original CPU, both field layers and all accepted history entries matched.
+28 triple 32 16
+32 x-extra 16 16
+28 x-extra 64 64
+28 triple 32 16 V1 / adaptive median ms 102.57773499999999 111.9698285 wins 1 of 14 paired delta ms 4.952803499999995
+32 x-extra 16 16 V1 / adaptive median ms 155.748095 156.9300965 wins 8 of 14 paired delta ms -0.5594414999999913
+28 x-extra 64 64 V1 / adaptive median ms 135.6626255 128.4279835 wins 10 of 14 paired delta ms -2.9264009999999985
+PASS comparison.png
+PASS legacy pair_report.py (pair and var modes), selector_report.py V1 and two-layer rebuild
+
+SHA256
+c5a674fa89168a398ccf2c07f9f5c4768771b280e2880b2e00886f3f9936ee56  balance.csv
+da9ce101acea1485e7adc2f509c2913461f0fac7637d5f891fb36ea0bb68e574  comparison.png
+ed3351f422d40cd86a5b4e3244dc8bf1ec4483df7c5426f966db5c8b7e27ea33  history.csv
+310355afd95d71aa49b747a91a358cf8ff75c32bcae2d7d38318974586dba82c  pilot.csv
+a74aca82dd88569e11f9760531da91acd9ba859e846009d275703d3c85e2d2af  repeat.csv
+ea9bc2a21cd44466d270906349e45da90801db608ab1239f2e7fd4324419ea7f  samples.csv
+ec3f913d4362d5067876f21b8c5b1dab639fae61f2f84c952131fb4ab21ad592  summary.csv

@@ -1,0 +1,38 @@
+2026-12-26 | Heat2D | solver 0356930 | WSL2 Ubuntu 24.04
+Release -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off
+serial
+100% tests passed, 0 tests failed out of 6
+mpi
+100% tests passed, 0 tests failed out of 14
+openmp
+100% tests passed, 0 tests failed out of 16
+OpenMP + MPI including hybrid
+ranks=1 threads=2 cases=60 max_abs_diff=0
+ranks=2 threads=1 cases=60 max_abs_diff=0
+ranks=2 threads=4 cases=60 max_abs_diff=0
+ranks=3 threads=2 cases=60 max_abs_diff=0
+heat2d_hybrid --threads 2 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 rejected unstable dt
+100% tests passed, 0 tests failed out of 33
+OpenMP + MPI + SIMD (hybrid uses the baseline row)
+100% tests passed, 0 tests failed out of 64
+After correcting the benchmark environment and repeating both batches
+1/1 Test #26: hybrid_records ...................   Passed    0.17 sec
+1/1 Test #26: hybrid_records ...................   Passed    0.17 sec
+Debug hybrid only, ASan + UBSan (detect_leaks=0)
+1/7 Test #19: hybrid_fields_1x2 ................   Passed    0.63 sec
+2/7 Test #20: hybrid_fields_2x1 ................   Passed    0.63 sec
+3/7 Test #21: hybrid_fields_2x4 ................   Passed    0.68 sec
+4/7 Test #22: hybrid_fields_3x2 ................   Passed    0.77 sec
+5/7 Test #23: hybrid_convergence ...............   Passed    1.13 sec
+6/7 Test #25: hybrid_reference .................   Passed   17.22 sec
+7/7 Test #26: hybrid_records ...................   Passed    0.16 sec
+100% tests passed, 0 tests failed out of 7
+3x2 pulse matches serial CSV
+3x2 convergence matches serial CSV
+offline replay matches summary.csv

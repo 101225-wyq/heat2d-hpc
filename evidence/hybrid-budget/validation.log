@@ -1,0 +1,154 @@
+2026-12-26 Heat2D V3 and V3.1, branch codex/hybrid
+V3 kernels 4b841ec, repeated controls ef95ab3, local probe and final CLI 9c2c062
+Timed build flags in environment.txt. The sanitizers exclude leak detection.
+
+Release MPI + OpenMP
+31/63 Test #31: hybrid_adaptive-v1_verify ........   Passed    1.58 sec
+32/63 Test #32: hybrid_adaptive-v2_verify ........   Passed    1.60 sec
+33/63 Test #33: hybrid_adaptive-v3_verify ........   Passed    1.82 sec
+34/63 Test #34: hybrid_adaptive_verify ...........   Passed    1.30 sec
+38/63 Test #38: hybrid_adaptive_policy ...........   Passed    0.01 sec
+39/63 Test #39: hybrid_adaptive_1x2 ..............   Passed    2.06 sec
+40/63 Test #40: hybrid_adaptive_2x1 ..............   Passed    1.46 sec
+41/63 Test #41: hybrid_adaptive_2x4 ..............   Passed    7.16 sec
+42/63 Test #42: hybrid_adaptive_3x2 ..............   Passed   15.36 sec
+43/63 Test #43: hybrid_adaptive_4x2 ..............   Passed    7.04 sec
+44/63 Test #44: hybrid_budget_time ...............   Passed    1.16 sec
+45/63 Test #45: hybrid_budget_diagnose ...........   Passed    1.04 sec
+46/63 Test #46: hybrid_selection_time ............   Passed    1.02 sec
+47/63 Test #47: hybrid_selection_diagnose ........   Passed    0.93 sec
+48/63 Test #48: hybrid_adaptive_probe ............   Passed    1.02 sec
+50/63 Test #50: hybrid_reference .................   Passed  149.52 sec
+51/63 Test #51: hybrid_budget_records ............   Passed    0.57 sec
+52/63 Test #52: hybrid_selection_records .........   Passed    0.99 sec
+53/63 Test #53: hybrid_adaptive_records ..........   Passed    0.39 sec
+100% tests passed, 0 tests failed out of 63
+Total Test time (real) = 235.34 sec
+
+Release MPI + OpenMP + SIMD
+31/94 Test #31: hybrid_adaptive-v1_verify ........   Passed    1.82 sec
+32/94 Test #32: hybrid_adaptive-v2_verify ........   Passed    1.58 sec
+33/94 Test #33: hybrid_adaptive-v3_verify ........   Passed    1.34 sec
+34/94 Test #34: hybrid_adaptive_verify ...........   Passed    1.43 sec
+38/94 Test #38: hybrid_adaptive_policy ...........   Passed    0.01 sec
+39/94 Test #39: hybrid_adaptive_1x2 ..............   Passed    2.76 sec
+40/94 Test #40: hybrid_adaptive_2x1 ..............   Passed    0.87 sec
+41/94 Test #41: hybrid_adaptive_2x4 ..............   Passed    5.90 sec
+42/94 Test #42: hybrid_adaptive_3x2 ..............   Passed   15.41 sec
+43/94 Test #43: hybrid_adaptive_4x2 ..............   Passed    6.57 sec
+44/94 Test #44: hybrid_budget_time ...............   Passed    1.10 sec
+45/94 Test #45: hybrid_budget_diagnose ...........   Passed    1.10 sec
+46/94 Test #46: hybrid_selection_time ............   Passed    1.04 sec
+47/94 Test #47: hybrid_selection_diagnose ........   Passed    0.99 sec
+48/94 Test #48: hybrid_adaptive_probe ............   Passed    1.15 sec
+50/94 Test #50: hybrid_reference .................   Passed  146.86 sec
+51/94 Test #51: hybrid_budget_records ............   Passed    0.55 sec
+52/94 Test #52: hybrid_selection_records .........   Passed    1.05 sec
+53/94 Test #53: hybrid_adaptive_records ..........   Passed    0.41 sec
+100% tests passed, 0 tests failed out of 94
+Total Test time (real) = 274.83 sec
+
+Debug ASan + UBSan, hybrid only
+13/37 Test #31: hybrid_adaptive-v1_verify ........   Passed    1.64 sec
+14/37 Test #32: hybrid_adaptive-v2_verify ........   Passed    1.53 sec
+15/37 Test #33: hybrid_adaptive-v3_verify ........   Passed    1.42 sec
+16/37 Test #34: hybrid_adaptive_verify ...........   Passed    1.48 sec
+20/37 Test #38: hybrid_adaptive_policy ...........   Passed    0.01 sec
+21/37 Test #39: hybrid_adaptive_1x2 ..............   Passed    2.64 sec
+22/37 Test #40: hybrid_adaptive_2x1 ..............   Passed    1.76 sec
+23/37 Test #41: hybrid_adaptive_2x4 ..............   Passed   10.37 sec
+24/37 Test #42: hybrid_adaptive_3x2 ..............   Passed   42.15 sec
+25/37 Test #43: hybrid_adaptive_4x2 ..............   Passed    7.27 sec
+26/37 Test #44: hybrid_budget_time ...............   Passed    1.84 sec
+27/37 Test #45: hybrid_budget_diagnose ...........   Passed    2.42 sec
+28/37 Test #46: hybrid_selection_time ............   Passed    1.14 sec
+29/37 Test #47: hybrid_selection_diagnose ........   Passed    1.11 sec
+30/37 Test #48: hybrid_adaptive_probe ............   Passed    1.37 sec
+31/37 Test #50: hybrid_reference .................   Passed  138.25 sec
+32/37 Test #51: hybrid_budget_records ............   Passed    0.56 sec
+33/37 Test #52: hybrid_selection_records .........   Passed    1.08 sec
+34/37 Test #53: hybrid_adaptive_records ..........   Passed    0.40 sec
+100% tests passed, 0 tests failed out of 37
+Total Test time (real) = 244.35 sec
+
+Clean source rebuild from git archive 9c2c062, hybrid only
+13/37 Test #31: hybrid_adaptive-v1_verify ........   Passed    1.70 sec
+14/37 Test #32: hybrid_adaptive-v2_verify ........   Passed    1.50 sec
+15/37 Test #33: hybrid_adaptive-v3_verify ........   Passed    1.34 sec
+16/37 Test #34: hybrid_adaptive_verify ...........   Passed    1.24 sec
+20/37 Test #38: hybrid_adaptive_policy ...........   Passed    0.01 sec
+21/37 Test #39: hybrid_adaptive_1x2 ..............   Passed    3.73 sec
+22/37 Test #40: hybrid_adaptive_2x1 ..............   Passed    1.29 sec
+23/37 Test #41: hybrid_adaptive_2x4 ..............   Passed    6.64 sec
+24/37 Test #42: hybrid_adaptive_3x2 ..............   Passed   12.59 sec
+25/37 Test #43: hybrid_adaptive_4x2 ..............   Passed    6.23 sec
+26/37 Test #44: hybrid_budget_time ...............   Passed    1.58 sec
+27/37 Test #45: hybrid_budget_diagnose ...........   Passed    1.66 sec
+28/37 Test #46: hybrid_selection_time ............   Passed    1.27 sec
+29/37 Test #47: hybrid_selection_diagnose ........   Passed    0.94 sec
+30/37 Test #48: hybrid_adaptive_probe ............   Passed    1.41 sec
+31/37 Test #50: hybrid_reference .................   Passed  100.36 sec
+32/37 Test #51: hybrid_budget_records ............   Passed    0.53 sec
+33/37 Test #52: hybrid_selection_records .........   Passed    1.07 sec
+34/37 Test #53: hybrid_adaptive_records ..........   Passed    0.38 sec
+100% tests passed, 0 tests failed out of 37
+Total Test time (real) = 171.22 sec
+Matched summary.csv
+Matched effects.csv
+Matched costs.csv
+Matched confirmation.csv
+Matched local.csv
+Matched summary.log
+Matched budget.png
+
+Independent Python reference, P=3 T=2
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v2 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v3 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v2 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v3 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v1 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v2 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v2 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v3 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v1 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v2 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive-v2 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive-v3 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive-v1 sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v2 sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v3 sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v2 pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v3 pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v1 sine 27 704 max_abs_diff 9.71445146547012e-15
+heat2d_hybrid --threads 2 --schedule adaptive-v2 sine 27 704 max_abs_diff 9.71445146547012e-15
+heat2d_hybrid --threads 2 --schedule adaptive-v3 sine 27 704 max_abs_diff 9.71445146547012e-15
+heat2d_hybrid --threads 2 --schedule adaptive sine 27 704 max_abs_diff 9.71445146547012e-15
+heat2d_hybrid --threads 2 --schedule adaptive-v1 rejected unstable dt
+heat2d_hybrid --threads 2 --schedule adaptive-v2 rejected unstable dt
+heat2d_hybrid --threads 2 --schedule adaptive-v3 rejected unstable dt
+heat2d_hybrid --threads 2 --schedule adaptive rejected unstable dt
+
+P=2 T=2 adaptive pulse N=1023 steps=65 dt=1e-7 serial CSV matched, 1048577 lines
+P=2 T=2 adaptive pulse N=1024 steps=65 dt=1e-7 serial CSV matched, 1050626 lines
+2514 current and previous field checks, maximum difference 0. See fields.log.
+15 convergence tables matched evidence/convergence.csv byte for byte. See convergence.log.
+
+main time   1024 complete solves, current and previous max_abs_diff=0
+main diagnose   512 complete solves, current and previous max_abs_diff=0
+confirmation time   2304 complete solves, current and previous max_abs_diff=0
+local time   768 complete solves, current and previous max_abs_diff=0

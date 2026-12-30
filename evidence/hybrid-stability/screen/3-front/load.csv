@@ -1,0 +1,2 @@
+layout,cpus,batch,nx,ny,steps,ranks,threads,attempts,pre_busy,pre_max,other_busy,cpu_stall,swap_pages,started,duration
+front,0|2|4|6|8|10|12|14,A,2048,2048,96,4,2,1,0.0,0.0,0.002598822439296916,0.005287071432311518,0,1798274475.8325593,7.413366832999998

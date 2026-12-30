@@ -1,0 +1,245 @@
+Heat2D H125-H126 | PCG transient sweep choice | 2030ead220868d0ac03d5a7cdfcf10251412cdf5
+Tue Dec 29 16:19:04 CST 2026
+6.18.33.2-microsoft-standard-WSL2
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+cmake version 3.28.3
+mpirun (Open MPI) 4.1.6
+3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0] 2.5.5 3.11.2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+8-9
+e02dd75fa1df558f68bfd6ce119497a80010d7b0402d50da1a1d12cca653d658  build-transient/heat2d_direction
+Python, NumPy, Matplotlib listed together. WSL2 Ubuntu 24.04, CPU 8 (SMT pair 8-9), serial, no frequency lock.
+CMake Ninja Release -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Werror -ffp-contract=off.
+The elapsed time of advance_implicit includes selection. Traces and field checks are outside the timed region.
+Control set: 168 x 4 audited solutions (plus transposes). Batch chronology below.
+controls 168 cases, 0 timings
+2026-12-29T16:20:03 forward 8 30 32 mix
+2026-12-29T16:20:09 forward 8 32 32 mix
+2026-12-29T16:20:16 forward 8 30 40 mix
+2026-12-29T16:20:21 forward 8 32 40 mix
+2026-12-29T16:20:29 forward 8 30 48 mix
+2026-12-29T16:20:36 forward 8 32 48 mix
+2026-12-29T16:20:47 forward 8 30 64 mix
+2026-12-29T16:20:55 forward 8 32 64 mix
+2026-12-29T16:21:06 forward 8 30 40 tilt-x
+2026-12-29T16:21:12 forward 8 32 40 tilt-x
+2026-12-29T16:21:20 forward 8 30 48 tilt-y
+2026-12-29T16:21:26 forward 8 32 48 tilt-y
+2026-12-29T16:21:35 forward 8 30 34 mix
+2026-12-29T16:21:41 forward 8 32 34 mix
+2026-12-29T16:21:49 forward 8 30 42 tilt-x
+2026-12-29T16:21:56 forward 8 32 42 tilt-x
+2026-12-29T16:22:03 forward 8 30 50 x
+2026-12-29T16:22:10 forward 8 32 50 x
+2026-12-29T16:22:20 forward 8 30 58 y
+2026-12-29T16:22:29 forward 8 32 58 y
+forward 20 cases, 640 timings
+2026-12-29T16:22:38 reverse 8 32 58 y
+2026-12-29T16:22:50 reverse 8 30 58 y
+2026-12-29T16:22:58 reverse 8 32 50 x
+2026-12-29T16:23:06 reverse 8 30 50 x
+2026-12-29T16:23:12 reverse 8 32 42 tilt-x
+2026-12-29T16:23:20 reverse 8 30 42 tilt-x
+2026-12-29T16:23:27 reverse 8 32 34 mix
+2026-12-29T16:23:34 reverse 8 30 34 mix
+2026-12-29T16:23:38 reverse 8 32 48 tilt-y
+2026-12-29T16:23:47 reverse 8 30 48 tilt-y
+2026-12-29T16:23:54 reverse 8 32 40 tilt-x
+2026-12-29T16:24:02 reverse 8 30 40 tilt-x
+2026-12-29T16:24:09 reverse 8 32 64 mix
+2026-12-29T16:24:18 reverse 8 30 64 mix
+2026-12-29T16:24:26 reverse 8 32 48 mix
+2026-12-29T16:24:35 reverse 8 30 48 mix
+2026-12-29T16:24:43 reverse 8 32 40 mix
+2026-12-29T16:24:51 reverse 8 30 40 mix
+2026-12-29T16:24:57 reverse 8 32 32 mix
+2026-12-29T16:25:04 reverse 8 30 32 mix
+reverse 20 cases, 640 timings
+2026-12-29T16:25:10 prior 8 30 32 mix
+2026-12-29T16:25:21 prior 8 32 32 mix
+prior 2 cases, 192 timings
+
+transient_fit.py
+168 controls, 60 anchors, upper quartile 1.07306
+30 smooth 0.0 0.06963 0.08004 0.0 0.08701 0.08701 0.0 0.07236 0.09531 0.09531
+30 x 0.07411 0.0518 0.0628 0.06676 0.08701 0.00189 0.08765 0.09531 0.01325 0.0366
+30 y 0.07411 0.04172 0.08004 0.04256 0.08701 0.02247 0.04652 0.09531 0.09531 0.02317
+32 smooth 0.06454 0.06899 0.04841 0.00358 0.07411 0.0 0.0 0.08004 0.08004 0.0
+32 x 0.06899 0.0 0.00213 0.0 0.04082 0.0 0.0 0.05979 0.03572 0.0
+32 y 0.05884 0.04154 0.07411 0.03031 0.04104 0.07844 0.0 0.0 0.08701 0.02939
+fit 60 iteration ratio MAE 0.030552599822988975 1.5411478025454764e-06
+new-mode 60 iteration ratio MAE 0.029586023183268383 0.004657875493309394
+interpolated 48 iteration ratio MAE 0.030465904084251778 0.022517607515141886
+
+transient_report.py
+672 two-layer checks, 30912 audited steps per orientation
+error 0.0029174359481975998
+residual 9.997689542978372e-14
+node 1.8441675715973114e-15
+region 1.3179117095107496e-14
+global 1.6888871506200834e-14
+cumulative 6.136243314684708e-13
+field_delta 7.51931850118126e-12
+transpose_delta 6.52411458190727e-12
+spectral_delta 7.672307233974607e-12
+extra iterations (fixed actions only) 2
+1472 timings, CPU 8
+forward 20 cases 15 changes
+fixed X / Y sums ms 3593.4809965 3436.271651
+old iters 10955 median selection us 23.84075 total ms 3552.0365315 hits 4 advance ratio MAE 0.06389187798037062
+new iters 11190 median selection us 34.47225 total ms 3481.520992 hits 19 advance ratio MAE 0.035192737890833756
+saved % 1.985214365749255 paired wins 101 / 160
+reverse 20 cases 15 changes
+fixed X / Y sums ms 3531.609116 3388.8419785
+old iters 10955 median selection us 23.50675 total ms 3560.444345 hits 3 advance ratio MAE 0.05494196042152164
+new iters 11190 median selection us 34.36025 total ms 3422.508216 hits 16 advance ratio MAE 0.027926791237724506
+saved % 3.8741268121128214 paired wins 120 / 160
+combined 20 cases 15 changes
+fixed X / Y sums ms 3542.5501705 3408.7393425
+old iters 10955 median selection us 23.7855 total ms 3542.448413 hits 6 advance ratio MAE 0.05506514506880753
+new iters 11190 median selection us 34.5235 total ms 3433.448317 hits 15 advance ratio MAE 0.030282078256670526
+saved % 3.0769705946879555 paired wins 221 / 320
+excluding prior 18 cases 13 changes
+fixed X / Y sums ms 3265.3533235 3128.372569
+old iters 10089 median selection us 23.7855 total ms 3264.649654 hits 4 advance ratio MAE 0.06046481893691813
+new iters 10262 median selection us 34.5235 total ms 3142.2663215000002 hits 15 advance ratio MAE 0.032134965728096015
+saved % 3.7487432181290803 paired wins 203 / 288
+changed 15 cases 15 changes
+fixed X / Y sums ms 2712.6390995 2572.2674015
+old iters 8254 median selection us 24.3765 total ms 2704.5906704999998 hits 3 advance ratio MAE 0.06535598780757619
+new iters 8489 median selection us 35.6175 total ms 2597.1898745 hits 12 advance ratio MAE 0.033890553528871305
+saved % 3.9710554787998564 paired wins 184 / 240
+unseen dt 8 cases 6 changes
+fixed X / Y sums ms 1411.163576 1370.878053
+old iters 4334 median selection us 24.326500000000003 total ms 1420.5800865 hits 2 advance ratio MAE 0.04809211482327626
+new iters 4453 median selection us 35.15975 total ms 1384.3220375 hits 6 advance ratio MAE 0.038116570694677956
+saved % 2.5523410714092143 paired wins 86 / 128
+prior pooled (30, 32, 'mix') X Y Y 416 448 22.8055 33.3965 127.9806995 124.895987 142.145312 138.531165 2.4102950773448484 23 -1.0564855 16
+prior pooled (32, 32, 'mix') X Y X 450 480 25.3715 36.9845 152.371045 153.8533225 178.985868 179.74044 -0.9728078586059397 26 -1.605341 19
+
+transient_sensitivity.py | offline fixed cost proxy and paired block resampling
+old 1.0586080586080586 X choices 20 hits 6 fixed sum 3542.5501705
+old 1.07306 X choices 0 hits 14 fixed sum 3408.7393425
+new 1.0586080586080586 X choices 7 hits 17 fixed sum 3399.008546
+new 1.07306 X choices 5 hits 15 fixed sum 3402.1784724999998
+per-case fixed minimum sum 3387.8957605
+20 sweep-geometry sweep-transient saved % 2.5/97.5 percentiles 2.249293110758044 4.646327379145976
+20 line-yxy sweep-transient saved % 2.5/97.5 percentiles -1.4756137153837168 0.5505546925429594
+prior (30, 32, 'mix')
+1 sweep-geometry sweep-transient saved % 2.5/97.5 percentiles -2.96956417469747 3.9693571718911858
+1 line-xyx line-yxy saved % 2.5/97.5 percentiles -2.007453586220742 5.643720764680104
+prior (32, 32, 'mix')
+1 sweep-geometry sweep-transient saved % 2.5/97.5 percentiles -6.511518310732867 3.2300130717325626
+1 line-xyx line-yxy saved % 2.5/97.5 percentiles -3.6770906091217803 3.401509809412362
+
+implicit_reference.py | 15 x 325 + 44 + 60 = 4979 dense comparisons, plus CLI tests
+jacobi: 81 boundary patterns + zero RHS: max error 1.52665e-11, max reconstructed relative residual 7.50949e-13
+none: 81 boundary patterns + zero RHS: max error 3.55482e-12, max reconstructed relative residual 9.91078e-13
+line-x: 81 boundary patterns + zero RHS: max error 2.90822e-11, max reconstructed relative residual 9.43973e-13
+line-y: 81 boundary patterns + zero RHS: max error 1.49893e-11, max reconstructed relative residual 8.16101e-13
+line-add: 81 boundary patterns + zero RHS: max error 1.73419e-11, max reconstructed relative residual 9.77801e-13
+line-xyx: 81 boundary patterns + zero RHS: max error 1.83103e-11, max reconstructed relative residual 9.90643e-13
+line-yxy: 81 boundary patterns + zero RHS: max error 2.33871e-11, max reconstructed relative residual 9.89248e-13
+block-xy: 81 boundary patterns + zero RHS: max error 2.87996e-11, max reconstructed relative residual 9.89732e-13
+block-auto: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.93653e-13
+block-var: 81 boundary patterns + zero RHS: max error 7.33102e-12, max reconstructed relative residual 9.5563e-13
+adaptive-v1: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.93653e-13
+adaptive-v1 vs transposed adaptive-v1, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+adaptive: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.89732e-13
+adaptive vs transposed adaptive, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+sweep-cost: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.89732e-13
+sweep-cost vs transposed sweep-cost, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+sweep-geometry: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.89732e-13
+sweep-geometry vs transposed sweep-geometry, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+sweep-transient: 81 boundary patterns + zero RHS: max error 2.17777e-11, max reconstructed relative residual 9.89732e-13
+sweep-transient vs transposed sweep-transient, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+line-x vs transposed line-y, both layers: max difference 0, max reconstructed relative residual 1.59484e-15
+line-xyx vs transposed line-yxy, both layers: max difference 0, max reconstructed relative residual 6.542e-14
+line-add vs transposed line-add, both layers: max difference 0, max reconstructed relative residual 1.22824e-13
+block-xy vs transposed block-xy, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+block-auto vs transposed block-auto, both layers: max difference 4.44089e-16, max reconstructed relative residual 2.213e-13
+block-var vs transposed block-var, both layers: max difference 0, max reconstructed relative residual 4.45927e-14
+sweep-cost strong chain and transpose: max error 1.03384e-12, max reconstructed relative residual 1.70405e-14, max difference 0
+sweep-geometry strong chain and transpose: max error 1.03384e-12, max reconstructed relative residual 1.70405e-14, max difference 0
+sweep-transient strong chain and transpose: max error 1.03384e-12, max reconstructed relative residual 1.70405e-14, max difference 0
+sweep-cost offset triples and transpose: max error 8.31335e-12, max reconstructed relative residual 4.47499e-14, max difference 1.14868e-11
+sweep-geometry offset triples and transpose: max error 8.31335e-12, max reconstructed relative residual 4.47499e-14, max difference 1.14868e-11
+sweep-transient offset triples and transpose: max error 8.31335e-12, max reconstructed relative residual 4.47499e-14, max difference 1.14868e-11
+sweep-cost four-cut chains and transpose: max error 1.45253e-11, max reconstructed relative residual 7.76568e-14, max difference 1.46514e-11
+sweep-geometry four-cut chains and transpose: max error 1.45253e-11, max reconstructed relative residual 7.76568e-14, max difference 1.46514e-11
+sweep-transient four-cut chains and transpose: max error 1.45253e-11, max reconstructed relative residual 7.76568e-14, max difference 1.46514e-11
+Transient CLI: geometry=XYX, transient=YXY, limit failure produced no partial field
+
+Release serial -j5
+25/85 Test #22: implicit_balance_sweep-transient ...   Passed    0.19 sec
+26/85 Test #28: transient_mode .....................   Passed    0.01 sec
+29/85 Test #29: transient_accuracy .................   Passed    0.20 sec
+49/85 Test #27: transient_fields ...................   Passed    2.20 sec
+50/85 Test #51: transient_records ..................   Passed    0.47 sec
+84/85 Test #23: implicit_selector ..................   Passed    5.24 sec
+100% tests passed, 0 tests failed out of 85
+
+Total Test time (real) =  39.73 sec
+Release without Python -j4
+100% tests passed, 0 tests failed out of 70
+
+Total Test time (real) =   5.55 sec
+ASan + UBSan Debug -Og, detect_leaks=1, HEAT2D_NONUNIFORM_PACKED=OFF -j4
+100% tests passed, 0 tests failed out of 85
+
+Total Test time (real) = 170.59 sec
+Release OpenMP + MPI -j22
+100% tests passed, 0 tests failed out of 293
+
+Total Test time (real) = 300.85 sec
+
+Clean Release replay with archived samples. Identical benchmark binary e02dd75fa1df558f68bfd6ce119497a80010d7b0402d50da1a1d12cca653d658
+PASS legacy geometry reports and previous offset-chain example (fields and history)
+PASS four-chain 32 mix recomputed fields and history, independent NumPy and archive tests
+Maxima below in order: all 15 methods / sweep-transient. Material balance, 15,000 steps.
+test_bad_audit (__main__.Evidence.test_bad_audit) ... ok
+test_bad_model (__main__.Evidence.test_bad_model) ... ok
+test_bad_order (__main__.Evidence.test_bad_order) ... ok
+test_bad_trace (__main__.Evidence.test_bad_trace) ... ok
+test_replay (__main__.Evidence.test_replay) ... ok
+test_split (__main__.Evidence.test_split) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.224s
+
+OK
+test_export (__main__.Transient.test_export) ... ok
+test_generalized_eigenpairs (__main__.Transient.test_generalized_eigenpairs) ... ok
+test_two_layers_against_dense_backward_euler (__main__.Transient.test_two_layers_against_dense_backward_euler) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.101s
+
+OK
+max_node 1.2149873629700627e-14 9.709970661179144e-15
+max_region 2.7324300770732673e-14 1.7451537650878482e-14
+max_step 3.6512459722359836e-14 2.3051005548779813e-14
+max_cumulative 9.162939504370193e-13 5.210823092460792e-13
+PASS evidence/transient/audit.csv
+PASS evidence/transient/balance.csv
+PASS evidence/transient/batches.csv
+PASS evidence/transient/comparison.png
+PASS evidence/transient/controls.csv
+PASS evidence/transient/controls.png
+PASS evidence/transient/history.csv
+PASS evidence/transient/prior.csv
+PASS evidence/transient/samples.csv
+PASS evidence/transient/summary.csv
+replay-ok
+
+SHA256
+75c8e13e703ebaea466883c311d7eb8a12ec1d53de331f5a7691b9c979425905  audit.csv
+9bf4b4bd5bba2a96e08e8f1c7d492faa59ec22cc3a6587bd469736f64588bca7  balance.csv
+ee474f48e352f3fe7f2d4e9da0b51d8896cbbc2ae3466f22657ff6623a547d54  batches.csv
+b0d7533761c24077821119db7c94f3c3483fabc749c53d8eb55b0c9844f5c4c5  comparison.png
+9f803cc7ced7ebc26e893b7223a942e055c1ca7be089c89f467c902c9959e19f  controls.csv
+cae574d5ae319c143a33bebe070a52796e282d4adafec12b8b9ff85aa9ed1440  controls.png
+6974c6619f308fc077bd580e39e7c855362e7f363daeeb3ab5da235128251733  history.csv
+f34fe432e5e0ccc53fc6ed0b2ceb9b2ce81aaa636fb02f0a95722f206ef0d23b  prior.csv
+2600c1808201ba9a474bfa38a5622c949ae78cc79badcf5990e2c7d0653d1704  samples.csv
+a8340d2116e97d0f7c6386b0c4775732776a310717509dc5f9c9f3c33e6d9f5f  summary.csv

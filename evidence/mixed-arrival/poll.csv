@@ -1,0 +1,17 @@
+mode,rank,steps,calls,done,extra_sweeps,current,previous
+direct-i8-o0,0,96,96,15,0,0,0
+direct-i8-o0,1,96,192,112,0,0,0
+direct-i8-o0,2,96,192,187,0,0,0
+direct-i8-o0,3,96,96,4,0,0,0
+direct-i8-o4,0,96,96,7,0,0,0
+direct-i8-o4,1,96,192,112,0,0,0
+direct-i8-o4,2,96,192,190,0,0,0
+direct-i8-o4,3,96,96,5,0,0,0
+direct-i8-o8,0,96,96,6,0,0,0
+direct-i8-o8,1,96,192,126,0,0,0
+direct-i8-o8,2,96,192,191,0,0,0
+direct-i8-o8,3,96,96,1,0,0,0
+direct-i8-o8-4,0,96,96,10,0,0,0
+direct-i8-o8-4,1,96,192,123,0,0,0
+direct-i8-o8-4,2,96,192,188,0,0,0
+direct-i8-o8-4,3,96,96,6,0,0,0

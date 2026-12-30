@@ -1,0 +1,9 @@
+scope,subset,last_state,n,slow_first,median_first_ms,median_total_ms,blocks
+fresh,all,fast,86,10,73.6000295,431.7831795,16
+fresh,all,slow,26,4,75.3476005,433.257994,11
+fresh,boundary,fast,35,2,73.543088,423.710617,16
+fresh,boundary,slow,13,2,74.380224,432.200693,9
+shared,all,fast,91,5,71.084449,424.024072,16
+shared,all,slow,21,6,80.025444,510.349065,10
+shared,boundary,fast,38,4,72.172655,424.5758655,16
+shared,boundary,slow,10,2,73.8118975,505.915868,6

@@ -1,0 +1,15 @@
+('serial', 1, 0) ms 845.673 [781.363, 885.550] time reduction 0.00% faster pairs 0/5
+('blocked', 1, 1) ms 862.141 [774.363, 952.650] time reduction -1.95% faster pairs 1/5
+('blocked', 1, 2) ms 763.738 [742.907, 877.022] time reduction 9.69% faster pairs 5/5
+('blocked', 1, 4) ms 712.742 [689.579, 776.697] time reduction 15.72% faster pairs 5/5
+('blocked', 1, 8) ms 685.525 [634.334, 707.434] time reduction 18.94% faster pairs 5/5
+('omp', 16, 0) ms 430.877 [364.798, 473.577] time reduction 0.00% faster pairs 0/10
+('local', 16, 0) ms 442.675 [328.321, 542.374] time reduction -2.74% faster pairs 4/10
+N depth cycles instructions cache_references cache_misses (median per update)
+1024 0 2.723105 9.533270 1.085793 0.020768
+1024 4 2.466033 9.563029 0.622333 0.006079
+2048 0 2.844811 9.516619 1.138144 0.011898
+2048 4 2.360517 9.531505 0.708383 0.004256
+N depth cycles instructions cache_references cache_misses (median per update)
+2048 0 2.796290 9.516619 1.133068 0.015883
+2048 8 2.269582 9.529341 0.645486 0.002772

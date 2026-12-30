@@ -1,0 +1,7 @@
+g++ -std=c++17 -O3 -DNDEBUG -ffp-contract=off -Wall -Wextra -Wpedantic -Werror -fopenmp -Iinclude tools/pair_reuse.cpp src/field.cpp src/grid.cpp src/blocked.cpp src/solver.cpp -o build-hybrid/reuse/probe
+6.18.33.2-microsoft-standard-WSL2
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+valgrind-3.22.0
+{0}
+cache-references event=0x60,umask=0xff
+cache-misses event=0x64,umask=0x09

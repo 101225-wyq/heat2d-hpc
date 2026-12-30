@@ -1,0 +1,95 @@
+Heat2D H127-H128 | Explicit material parallelism | 5ab8a49bfc958f4fa06c47aa3f99376c6cd2eb00
+2026-12-29 | Linux WSL2 Ubuntu 24.04 | Python 3.12.3 | plot NumPy 2.5.5 Matplotlib 3.11.2
+Release Ninja -O3 -DNDEBUG -ffp-contract=off -Wall -Wextra -Wpedantic -Werror
+See environment.txt for hardware, affinity, toolchain and feature flags.
+OpenMP and MPI are separate explicit solvers. PCG remains serial.
+Clean git archive tree 6e0c5ff067634ee4e647654c60b1786c88f1f501
+material_bench original and clean SHA256 147e6c75afd87e6b7f83ac3313e87ad364df070835ae5b4151bcc6e8d13c76cb
+
+CTest (failures abort each command)
+clean Release OpenMP + MPI, all tests | 100% tests passed, 0 tests failed out of 305 | Total Test time (real) = 314.66 sec
+Release serial, all tests | 100% tests passed, 0 tests failed out of 85 | Total Test time (real) =  33.62 sec
+Release OpenMP only, material_omp_* | 100% tests passed, 0 tests failed out of 5 | Total Test time (real) =   6.96 sec
+Release MPI only, material_mpi_* | 100% tests passed, 0 tests failed out of 6 | Total Test time (real) =  45.11 sec
+Debug ASan + UBSan, material_* | 100% tests passed, 0 tests failed out of 16 | Total Test time (real) =  49.35 sec
+documented CLI and Release material_* | 100% tests passed, 0 tests failed out of 16 | Total Test time (real) =  31.78 sec
+Sanitizers: -Og -g -ffp-contract=off -fno-omit-frame-pointer -fsanitize=address,undefined -fno-sanitize-recover=all -fno-pie -no-pie
+ASAN_OPTIONS=detect_leaks=0. No MPI runtime leak check or sanitizer run of the optional --scale campaign.
+
+Replayed outside the timed runs in the clean checkout
+steady_max_temp=0 steady_relative_flux=1.62836e-15
+omp workers=1 pairs=1426 max_current=0 max_previous=0
+steady_max_temp=0 steady_relative_flux=5.92191e-16
+omp workers=2 pairs=1426 max_current=0 max_previous=0
+steady_max_temp=0 steady_relative_flux=3.76327e-16
+omp workers=4 pairs=1426 max_current=0 max_previous=0
+steady_max_temp=0 steady_relative_flux=5.26814e-16
+omp workers=8 pairs=1426 max_current=0 max_previous=0
+steady_max_temp=0 steady_relative_flux=1.62836e-15
+mpi workers=1 pairs=1426 max_current=0 max_previous=0
+steady_max_temp=0 steady_relative_flux=5.92191e-16
+mpi workers=2 pairs=1426 max_current=0 max_previous=0
+steady_max_temp=2.71051e-20 steady_relative_flux=7.02997e-16
+mpi workers=3 pairs=1426 max_current=0 max_previous=0
+steady_max_temp=0 steady_relative_flux=3.76327e-16
+mpi workers=4 pairs=1426 max_current=0 max_previous=0
+steady_max_temp=0 steady_relative_flux=3.76327e-16
+mpi workers=5 pairs=1426 max_current=0 max_previous=0
+18 cases, both parallel CSVs identical to serial
+PASS balance.csv
+PASS interface.csv
+PASS scale.csv
+54 balances, 12 scale audits, 18 wall cases, 216 timed + 216 diagnostic samples, 18 groups verified
+PASS summary.csv
+PASS performance.png
+PASS two_layer.csv
+PASS corruptions (13 invalid data sets rejected)
+PASS prior serial evidence/material/balance.csv unchanged
+PASS temperature CSV for examples/two_layer.csv after 100 steps, 4 threads, 3 MPI ranks
+PASS same performance executable, stored raw timing replayed. No claim of identical elapsed time on repeat runs.
+
+balance.csv | rows=54
+max_current=0.0
+max_previous=0.0
+max_node=3.278322437735154e-16
+max_region=1.3814802437856627e-15
+max_slab=1.9275132569695694e-15
+max_step=1.925349934822282e-15
+max_cumulative=7.96070108839914e-15
+steps audited=5400
+
+scale.csv | rows=12
+max_current=0.0
+max_previous=0.0
+max_node=5.822841969115982e-18
+max_region=1.9575180782220123e-15
+max_slab=7.555982659806087e-16
+max_step=5.9824130406599906e-15
+max_cumulative=1.0210974192432263e-13
+steps audited=576
+
+interface.csv | rows=18
+finest max_error min=0.0006327838382276241 max=0.0006418830569288048
+finest relative_flux_error min=3.2554304144172264e-05 max=3.317034531802321e-05
+finest order_max min=1.9705198803602233 max=1.9879368883001016
+finest order_l2 min=1.989671171862289 max=1.999745233245722
+finest order_flux min=1.9778060415885985 max=2.0011294427242294
+steady max relative cut flux error=8.280043317654417e-13
+
+samples.csv | rows=432
+max_current=0.0
+max_previous=0.0
+
+Raw times and diagnostics are separate, paired at each input. 36 independent launches, 12 per backend.
+Serial CPU 8, OMP 4 threads, MPI 4 ranks, CPUs 8/10/12/14. 48 steps after warmup.
+Reference and trial results checked at both time layers, tolerance 1e-12. See docs/material-parallel.md.
+
+SHA256 (paths relative to evidence/material-parallel/)
+97159dbc3ac793b99e00bb6774ca89a84f2e8a575891686b6be0042c0859fa73  balance.csv
+4aab1e095a8ca616627d07bc926d060cb8ad1ebd38c52fc354a83f3b9107631c  environment.txt
+15aa444111428ac0e1a7694f21ca67d2dd894cb7a30ecab65b93765916763496  interface.csv
+ef0a4eb13bff60102774129c20b94a9a8cf143d1f866b0aa4ac8b21323a8b6fe  load.csv
+99c699045fe5a614a7a57cdf9b7d6fcd290538eb7aa3137e433858d7ce5b8b9a  performance.png
+1adac02aaed3254b997225ac5acc4bdf69ecfdc4fb20584a3b01200479e458ab  samples.csv
+b7a078e9b650f946b1e6c6e309dc0e45d543b1d0ca342ae54362448286a1caa6  scale.csv
+31f6bfbb96f21ff433cdfa44339a00292f5960cb471e6bffffc54896e028dfc4  summary.csv

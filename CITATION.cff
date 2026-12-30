@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use Heat2D, please cite the software and record the exact Git revision used."
+type: software
+title: "Heat2D: A Verified Parallel Heat Conduction Solver in Modern C++"
+authors:
+  - name: "101225-wyq"
+license: MIT
+abstract: "A two-dimensional transient heat conduction solver with analytical verification, independent heat budgets and reproducible single-host parallel experiments."
+keywords:
+  - heat conduction
+  - numerical verification
+  - scientific computing
+  - OpenMP
+  - MPI

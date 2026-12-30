@@ -1,0 +1,152 @@
+ 1/36 Test  #1: grid_index .......................   Passed    0.00 sec
+ 2/36 Test  #2: field_buffers ....................   Passed    0.00 sec
+ 3/36 Test  #3: serial_pulse_and_stability .......   Passed    0.00 sec
+ 4/36 Test  #4: serial_convergence ...............   Passed    0.05 sec
+5: ranks=1 nx=10 ny=7 steps=5 max_abs_diff=0
+5: ranks=1 nx=8 ny=1 steps=4 max_abs_diff=0
+ 5/36 Test  #5: mpi_1 ............................   Passed    0.60 sec
+6: ranks=2 nx=10 ny=7 steps=5 max_abs_diff=0
+6: ranks=2 nx=8 ny=2 steps=4 max_abs_diff=0
+ 6/36 Test  #6: mpi_2 ............................   Passed    0.54 sec
+7: ranks=3 nx=10 ny=7 steps=5 max_abs_diff=0
+7: ranks=3 nx=8 ny=3 steps=4 max_abs_diff=0
+ 7/36 Test  #7: mpi_3 ............................   Passed    0.61 sec
+8: ranks=4 nx=10 ny=7 steps=5 max_abs_diff=0
+8: ranks=4 nx=8 ny=4 steps=4 max_abs_diff=0
+ 8/36 Test  #8: mpi_4 ............................   Passed    0.70 sec
+ 9/36 Test  #9: mpi_reject_empty .................   Passed    2.55 sec
+10: threads=1 max_abs_diff=0
+10/36 Test #10: omp_1 ............................   Passed    0.01 sec
+11: threads=2 max_abs_diff=0
+11/36 Test #11: omp_2 ............................   Passed    0.00 sec
+12: threads=4 max_abs_diff=0
+12/36 Test #12: omp_4 ............................   Passed    0.00 sec
+13: threads=8 max_abs_diff=0
+13/36 Test #13: omp_8 ............................   Passed    0.00 sec
+14: threads=16 max_abs_diff=0
+14/36 Test #14: omp_16 ...........................   Passed    0.01 sec
+15: repeat,seconds,max_abs_diff
+15/36 Test #15: column_equivalence ...............   Passed    0.00 sec
+16: heat2d_solve pulse 4 1 max_abs_diff 0
+16: heat2d_omp pulse 4 1 max_abs_diff 0
+16: heat2d_solve --depth 4 pulse 4 1 max_abs_diff 0
+16: heat2d_omp --local pulse 4 1 max_abs_diff 0
+16: heat2d_mpi pulse 4 1 max_abs_diff 0
+16: heat2d_solve pulse 9 0 max_abs_diff 0
+16: heat2d_omp pulse 9 0 max_abs_diff 0
+16: heat2d_solve --depth 4 pulse 9 0 max_abs_diff 0
+16: heat2d_omp --local pulse 9 0 max_abs_diff 0
+16: heat2d_mpi pulse 9 0 max_abs_diff 0
+16: heat2d_solve sine 9 15 max_abs_diff 5.551115123125783e-16
+16: heat2d_omp sine 9 15 max_abs_diff 5.551115123125783e-16
+16: heat2d_solve --depth 4 sine 9 15 max_abs_diff 5.551115123125783e-16
+16: heat2d_omp --local sine 9 15 max_abs_diff 5.551115123125783e-16
+16: heat2d_mpi sine 9 15 max_abs_diff 5.551115123125783e-16
+16: heat2d_solve pulse 13 8 max_abs_diff 1.3877787807814457e-17
+16: heat2d_omp pulse 13 8 max_abs_diff 1.3877787807814457e-17
+16: heat2d_solve --depth 4 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+16: heat2d_omp --local pulse 13 8 max_abs_diff 1.3877787807814457e-17
+16: heat2d_mpi pulse 13 8 max_abs_diff 1.3877787807814457e-17
+16: heat2d_solve sine 12 11 max_abs_diff 1.1102230246251565e-16
+16: heat2d_omp sine 12 11 max_abs_diff 1.1102230246251565e-16
+16: heat2d_solve --depth 4 sine 12 11 max_abs_diff 1.1102230246251565e-16
+16: heat2d_omp --local sine 12 11 max_abs_diff 1.1102230246251565e-16
+16: heat2d_mpi sine 12 11 max_abs_diff 1.1102230246251565e-16
+16: heat2d_solve pulse 14 17 max_abs_diff 3.469446951953614e-18
+16: heat2d_omp pulse 14 17 max_abs_diff 3.469446951953614e-18
+16: heat2d_solve --depth 4 pulse 14 17 max_abs_diff 3.469446951953614e-18
+16: heat2d_omp --local pulse 14 17 max_abs_diff 3.469446951953614e-18
+16: heat2d_mpi pulse 14 17 max_abs_diff 3.469446951953614e-18
+16: heat2d_solve rejected unstable dt
+16: heat2d_omp rejected unstable dt
+16: heat2d_solve --depth 4 rejected unstable dt
+16: heat2d_omp --local rejected unstable dt
+16: heat2d_mpi rejected unstable dt
+16/36 Test #16: cli_reference ....................   Passed    6.41 sec
+17/36 Test #17: cache_records ....................   Passed    0.09 sec
+18/36 Test #18: temporal_blocks ..................   Passed    0.03 sec
+19/36 Test #19: blocked_convergence ..............   Passed    0.05 sec
+20/36 Test #20: local_convergence ................   Passed    0.02 sec
+21: n,passes,threads,repeat,seconds,logical_gbps,max_abs_diff
+21/36 Test #21: triad_reference ..................   Passed    0.01 sec
+22: n,steps,variant,threads,depth,repeat,position,seconds,max_abs_diff
+22/36 Test #22: compare_serial ...................   Passed    0.00 sec
+23: n,steps,variant,threads,depth,repeat,position,seconds,max_abs_diff
+23/36 Test #23: compare_omp ......................   Passed    0.00 sec
+24: cases=2548 max_abs_diff=0
+24/36 Test #24: simd_field .......................   Passed    0.02 sec
+25/36 Test #25: convergence_scalar ...............   Passed    0.07 sec
+26/36 Test #26: convergence_auto256 ..............   Passed    0.03 sec
+27/36 Test #27: convergence_avx2 .................   Passed    0.03 sec
+28/36 Test #28: convergence_avx2_blocked8 ........   Passed    0.03 sec
+29/36 Test #29: convergence_blocked8 .............   Passed    0.04 sec
+30/36 Test #30: convergence_auto256_blocked8 .....   Passed    0.03 sec
+31: heat2d_solve --kernel scalar pulse 4 1 max_abs_diff 0
+31: heat2d_solve --kernel baseline pulse 4 1 max_abs_diff 0
+31: heat2d_solve --kernel auto256 pulse 4 1 max_abs_diff 0
+31: heat2d_solve --kernel avx2 pulse 4 1 max_abs_diff 0
+31: heat2d_solve --kernel blocked8 pulse 4 1 max_abs_diff 0
+31: heat2d_solve --kernel avx2_blocked8 pulse 4 1 max_abs_diff 0
+31: heat2d_solve --kernel auto256_blocked8 pulse 4 1 max_abs_diff 0
+31: heat2d_solve --kernel scalar pulse 9 0 max_abs_diff 0
+31: heat2d_solve --kernel baseline pulse 9 0 max_abs_diff 0
+31: heat2d_solve --kernel auto256 pulse 9 0 max_abs_diff 0
+31: heat2d_solve --kernel avx2 pulse 9 0 max_abs_diff 0
+31: heat2d_solve --kernel blocked8 pulse 9 0 max_abs_diff 0
+31: heat2d_solve --kernel avx2_blocked8 pulse 9 0 max_abs_diff 0
+31: heat2d_solve --kernel auto256_blocked8 pulse 9 0 max_abs_diff 0
+31: heat2d_solve --kernel scalar sine 9 15 max_abs_diff 5.551115123125783e-16
+31: heat2d_solve --kernel baseline sine 9 15 max_abs_diff 5.551115123125783e-16
+31: heat2d_solve --kernel auto256 sine 9 15 max_abs_diff 5.551115123125783e-16
+31: heat2d_solve --kernel avx2 sine 9 15 max_abs_diff 5.551115123125783e-16
+31: heat2d_solve --kernel blocked8 sine 9 15 max_abs_diff 5.551115123125783e-16
+31: heat2d_solve --kernel avx2_blocked8 sine 9 15 max_abs_diff 5.551115123125783e-16
+31: heat2d_solve --kernel auto256_blocked8 sine 9 15 max_abs_diff 5.551115123125783e-16
+31: heat2d_solve --kernel scalar pulse 13 8 max_abs_diff 1.3877787807814457e-17
+31: heat2d_solve --kernel baseline pulse 13 8 max_abs_diff 1.3877787807814457e-17
+31: heat2d_solve --kernel auto256 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+31: heat2d_solve --kernel avx2 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+31: heat2d_solve --kernel blocked8 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+31: heat2d_solve --kernel avx2_blocked8 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+31: heat2d_solve --kernel auto256_blocked8 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+31: heat2d_solve --kernel scalar sine 12 11 max_abs_diff 1.1102230246251565e-16
+31: heat2d_solve --kernel baseline sine 12 11 max_abs_diff 1.1102230246251565e-16
+31: heat2d_solve --kernel auto256 sine 12 11 max_abs_diff 1.1102230246251565e-16
+31: heat2d_solve --kernel avx2 sine 12 11 max_abs_diff 1.1102230246251565e-16
+31: heat2d_solve --kernel blocked8 sine 12 11 max_abs_diff 1.1102230246251565e-16
+31: heat2d_solve --kernel avx2_blocked8 sine 12 11 max_abs_diff 1.1102230246251565e-16
+31: heat2d_solve --kernel auto256_blocked8 sine 12 11 max_abs_diff 1.1102230246251565e-16
+31: heat2d_solve --kernel scalar pulse 14 17 max_abs_diff 3.469446951953614e-18
+31: heat2d_solve --kernel baseline pulse 14 17 max_abs_diff 3.469446951953614e-18
+31: heat2d_solve --kernel auto256 pulse 14 17 max_abs_diff 3.469446951953614e-18
+31: heat2d_solve --kernel avx2 pulse 14 17 max_abs_diff 3.469446951953614e-18
+31: heat2d_solve --kernel blocked8 pulse 14 17 max_abs_diff 3.469446951953614e-18
+31: heat2d_solve --kernel avx2_blocked8 pulse 14 17 max_abs_diff 3.469446951953614e-18
+31: heat2d_solve --kernel auto256_blocked8 pulse 14 17 max_abs_diff 3.469446951953614e-18
+31: heat2d_solve --kernel scalar rejected unstable dt
+31: heat2d_solve --kernel baseline rejected unstable dt
+31: heat2d_solve --kernel auto256 rejected unstable dt
+31: heat2d_solve --kernel avx2 rejected unstable dt
+31: heat2d_solve --kernel blocked8 rejected unstable dt
+31: heat2d_solve --kernel avx2_blocked8 rejected unstable dt
+31: heat2d_solve --kernel auto256_blocked8 rejected unstable dt
+31/36 Test #31: simd_reference ...................   Passed    0.21 sec
+32: n,steps,variant,repeat,position,seconds,max_abs_diff
+32/36 Test #32: workset_tail .....................   Passed    0.01 sec
+33: mode,count,passes,repeat,seconds,work,rate,max_abs_diff
+33/36 Test #33: roof_compute .....................   Passed    0.00 sec
+34: mode,count,passes,repeat,seconds,work,rate,max_abs_diff
+34/36 Test #34: roof_stream_odd ..................   Passed    0.00 sec
+35: mode,count,passes,repeat,seconds,work,rate,max_abs_diff
+35/36 Test #35: roof_stream_even .................   Passed    0.00 sec
+36: /tmp/tmpx6uvjwgf 300 trials, max_abs_diff 0.0
+36: /tmp/tmpx6uvjwgf/confirm 108 trials, max_abs_diff 0.0
+36/36 Test #36: roof_records .....................   Passed    0.18 sec
+100% tests passed, 0 tests failed out of 36
+baseline identical to evidence/convergence.csv
+scalar identical to evidence/convergence.csv
+auto256 identical to evidence/convergence.csv
+avx2 identical to evidence/convergence.csv
+blocked8 identical to evidence/convergence.csv
+avx2_blocked8 identical to evidence/convergence.csv
+auto256_blocked8 identical to evidence/convergence.csv

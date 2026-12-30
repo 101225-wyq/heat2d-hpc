@@ -1,0 +1,120 @@
+2026-12-26 Heat2D H45 / H46 on WSL2 Linux, GCC 13.3 / Open MPI 4.1.6
+Static baseline 0a0fe07. Placement driver + test and plot sources eb8c2a7.
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+
+Release MPI+OpenMP
+24/89 Test #24: hybrid_block8_adjust .............   Passed    0.86 sec
+44/89 Test #44: hybrid_cadence_2x2 ...............   Passed    6.88 sec
+45/89 Test #45: hybrid_cadence_3x2 ...............   Passed    5.10 sec
+46/89 Test #46: hybrid_position_sine .............   Passed    1.83 sec
+47/89 Test #47: hybrid_wave_2x2 ..................   Passed   12.95 sec
+48/89 Test #48: hybrid_wave_2x3 ..................   Passed    2.27 sec
+49/89 Test #49: hybrid_wave_3x2 ..................   Passed    2.05 sec
+50/89 Test #50: hybrid_wave_2x4 ..................   Passed    1.53 sec
+51/89 Test #51: hybrid_adaptive_policy ...........   Passed    0.01 sec
+57/89 Test #57: hybrid_cadence_time ..............   Passed    1.00 sec
+60/89 Test #60: hybrid_timing_pair ...............   Passed    2.00 sec
+67/89 Test #67: hybrid_timing_round ..............   Passed    1.12 sec
+69/89 Test #69: hybrid_reference .................   Passed  176.03 sec
+71/89 Test #71: hybrid_wave_records ..............   Passed    0.51 sec
+72/89 Test #72: hybrid_position_records ..........   Passed    1.46 sec
+73/89 Test #73: hybrid_front_records .............   Passed    1.10 sec
+74/89 Test #74: hybrid_cadence_records ...........   Passed    0.22 sec
+100% tests passed, 0 tests failed out of 89
+Total Test time (real) = 297.32 sec
+
+Release MPI+OpenMP+SIMD
+24/120 Test  #24: hybrid_block8_adjust .............   Passed    0.90 sec
+44/120 Test  #44: hybrid_cadence_2x2 ...............   Passed    7.11 sec
+45/120 Test  #45: hybrid_cadence_3x2 ...............   Passed    5.21 sec
+46/120 Test  #46: hybrid_position_sine .............   Passed    1.77 sec
+47/120 Test  #47: hybrid_wave_2x2 ..................   Passed   13.69 sec
+48/120 Test  #48: hybrid_wave_2x3 ..................   Passed    1.23 sec
+49/120 Test  #49: hybrid_wave_3x2 ..................   Passed    2.00 sec
+50/120 Test  #50: hybrid_wave_2x4 ..................   Passed    1.75 sec
+51/120 Test  #51: hybrid_adaptive_policy ...........   Passed    0.01 sec
+57/120 Test  #57: hybrid_cadence_time ..............   Passed    0.89 sec
+60/120 Test  #60: hybrid_timing_pair ...............   Passed    2.10 sec
+67/120 Test  #67: hybrid_timing_round ..............   Passed    1.27 sec
+69/120 Test  #69: hybrid_reference .................   Passed  177.85 sec
+71/120 Test  #71: hybrid_wave_records ..............   Passed    0.45 sec
+72/120 Test  #72: hybrid_position_records ..........   Passed    1.38 sec
+73/120 Test  #73: hybrid_front_records .............   Passed    1.00 sec
+74/120 Test  #74: hybrid_cadence_records ...........   Passed    0.25 sec
+100% tests passed, 0 tests failed out of 120
+Total Test time (real) = 342.39 sec
+
+Debug MPI+OpenMP ASan+UBSan (hybrid)
+6/63 Test #24: hybrid_block8_adjust .............   Passed    1.12 sec
+26/63 Test #44: hybrid_cadence_2x2 ...............   Passed   31.87 sec
+27/63 Test #45: hybrid_cadence_3x2 ...............   Passed   22.24 sec
+28/63 Test #46: hybrid_position_sine .............   Passed    2.63 sec
+29/63 Test #47: hybrid_wave_2x2 ..................   Passed   45.20 sec
+30/63 Test #48: hybrid_wave_2x3 ..................   Passed    3.65 sec
+31/63 Test #49: hybrid_wave_3x2 ..................   Passed    3.76 sec
+32/63 Test #50: hybrid_wave_2x4 ..................   Passed    5.04 sec
+33/63 Test #51: hybrid_adaptive_policy ...........   Passed    0.03 sec
+39/63 Test #57: hybrid_cadence_time ..............   Passed    0.85 sec
+42/63 Test #60: hybrid_timing_pair ...............   Passed    6.83 sec
+49/63 Test #67: hybrid_timing_round ..............   Passed    2.51 sec
+50/63 Test #69: hybrid_reference .................   Passed  158.87 sec
+52/63 Test #71: hybrid_wave_records ..............   Passed    0.44 sec
+53/63 Test #72: hybrid_position_records ..........   Passed    1.43 sec
+54/63 Test #73: hybrid_front_records .............   Passed    1.01 sec
+55/63 Test #74: hybrid_cadence_records ...........   Passed    0.22 sec
+100% tests passed, 0 tests failed out of 63
+Total Test time (real) = 394.32 sec
+
+Clean git archive eb8c2a7 Release, targeted tests, CSV and PNG comparison
+Matched evidence/hybrid-position/batches.csv
+Matched evidence/hybrid-position/census.csv
+Matched evidence/hybrid-position/effects.csv
+Matched evidence/hybrid-position/factors.csv
+Matched evidence/hybrid-position/pairs.csv
+Matched evidence/hybrid-position/persistence.csv
+Matched evidence/hybrid-position/runs.csv
+Matched evidence/hybrid-position/summary.csv
+Matched evidence/hybrid-position/transitions.csv
+Matched evidence/hybrid-position/position.png
+Matched evidence/hybrid-position/traces.png
+1/17 Test #24: hybrid_block8_adjust .............   Passed    1.08 sec
+6/17 Test #44: hybrid_cadence_2x2 ...............   Passed    4.90 sec
+7/17 Test #45: hybrid_cadence_3x2 ...............   Passed    4.90 sec
+8/17 Test #46: hybrid_position_sine .............   Passed    1.66 sec
+9/17 Test #51: hybrid_adaptive_policy ...........   Passed    0.01 sec
+10/17 Test #57: hybrid_cadence_time ..............   Passed    0.88 sec
+13/17 Test #60: hybrid_timing_pair ...............   Passed    1.62 sec
+14/17 Test #67: hybrid_timing_round ..............   Passed    0.82 sec
+15/17 Test #72: hybrid_position_records ..........   Passed    1.41 sec
+16/17 Test #73: hybrid_front_records .............   Passed    1.03 sec
+17/17 Test #74: hybrid_cadence_records ...........   Passed    0.21 sec
+100% tests passed, 0 tests failed out of 17
+Total Test time (real) =  24.27 sec
+
+Eight checked CPU maps, discrete mode and serial convergence CSV
+A 0 2 4 6 8 10 12 14 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+B 4 6 8 10 12 14 0 2 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+C 8 10 12 14 0 2 4 6 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+D 12 14 0 2 4 6 8 10 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+E 2 0 6 4 10 8 14 12 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+F 6 4 10 8 14 12 2 0 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+G 10 8 14 12 2 0 6 4 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+H 14 12 2 0 6 4 10 8 convergence=matched sine N=2048 step=96 discrete_error=2.66454e-15 sine N=2048 step=95 discrete_error=2.66454e-15
+4094x513 96 steps A-J masks and both layers matched
+Serial table first and last rows
+N,steps,dt,time,max_error,order
+128,2048,7.62939453125e-06,0.015625,5.6870462027402979e-06,2.00015708011441
+
+cross timed=0 diagnostic=192 max_current_diff=0 max_previous_diff=0
+fixed timed=192 diagnostic=0 max_current_diff=0 max_previous_diff=0
+flip timed=0 diagnostic=192 max_current_diff=0 max_previous_diff=0
+paired timed=192 diagnostic=0 max_current_diff=0 max_previous_diff=0
+repeat timed=192 diagnostic=0 max_current_diff=0 max_previous_diff=0
+rotate timed=0 diagnostic=192 max_current_diff=0 max_previous_diff=0
+screen timed=192 diagnostic=0 max_current_diff=0 max_previous_diff=0
+static timed=0 diagnostic=192 max_current_diff=0 max_previous_diff=0
+track timed=0 diagnostic=288 max_current_diff=0 max_previous_diff=0
+{'jobs': 100, 'place': 1440, 'diag': 1056, 'mpi': 4224, 'thread': 8448, 'time': 768}
+1824 solves, warmups excluded. All solves checked against both serial layers.
+NumPy 2.5.5 independent raw CSV audit: all 50 timing groups, counts >100 ms,
+direct CPU / rank / thread retention in rotate and flip at 4000 ns per row verified.

@@ -1,0 +1,146 @@
+Heat2D H55, H56 / 2026-12-26 / Ubuntu 24.04 WSL2, Windows Balanced
+H55 395a323 on base 12653ce, H56 and archived rebuild 5492334.
+G++ 13.3, Open MPI 4.1.6, strict timed Release -O3 -DNDEBUG -ffp-contract=off, explicit SIMD off.
+Preflight before timing: per-slab tests, independent DST-I, both size live runs.
+The main campaign and the old-binary pairs were sequential and preceded all regression builds.
+
+Serial Release
+5/9 Test #5: neumann_fields ...................   Passed    0.00 sec
+6/9 Test #6: neumann_convergence ..............   Passed    0.05 sec
+7/9 Test #7: neumann_pulse ....................   Passed    0.00 sec
+100% tests passed, 0 tests failed out of 9
+Total Test time (real) =   0.21 sec
+
+Release OpenMP MPI
+5/98 Test  #5: neumann_fields ...................   Passed    0.00 sec
+6/98 Test  #6: neumann_convergence ..............   Passed    0.05 sec
+7/98 Test  #7: neumann_pulse ....................   Passed    0.00 sec
+42/98 Test #42: hybrid_adaptive-block8_verify ....   Passed    0.94 sec
+49/98 Test #49: hybrid_position_sine .............   Passed    1.52 sec
+63/98 Test #63: hybrid_timing_pair ...............   Passed    1.83 sec
+69/98 Test #69: hybrid_batch_initial .............   Passed    0.04 sec
+71/98 Test #71: hybrid_timing_round ..............   Passed    1.17 sec
+73/98 Test #73: hybrid_reference .................   Passed  149.13 sec
+76/98 Test #76: hybrid_init_records ..............   Passed    0.25 sec
+77/98 Test #77: hybrid_batch_records .............   Passed    0.28 sec
+81/98 Test #81: hybrid_position_records ..........   Passed    1.62 sec
+100% tests passed, 0 tests failed out of 98
+Total Test time (real) = 278.93 sec
+
+Release SIMD targeted
+1/12 Test  #5: neumann_fields ...................   Passed    0.00 sec
+2/12 Test  #6: neumann_convergence ..............   Passed    0.05 sec
+3/12 Test  #7: neumann_pulse ....................   Passed    0.00 sec
+4/12 Test #42: hybrid_adaptive-block8_verify ....   Passed    1.18 sec
+5/12 Test #49: hybrid_position_sine .............   Passed    1.80 sec
+6/12 Test #69: hybrid_batch_initial .............   Passed    0.03 sec
+7/12 Test #71: hybrid_timing_round ..............   Passed    1.01 sec
+8/12 Test #76: hybrid_init_records ..............   Passed    0.23 sec
+9/12 Test #77: hybrid_batch_records .............   Passed    0.23 sec
+100% tests passed, 0 tests failed out of 12
+Total Test time (real) =   6.54 sec
+
+ASan UBSan targeted, detect_leaks=0 halt_on_error=1
+1/12 Test  #5: neumann_fields ...................   Passed    0.08 sec
+2/12 Test  #6: neumann_convergence ..............   Passed    0.46 sec
+3/12 Test  #7: neumann_pulse ....................   Passed    0.02 sec
+4/12 Test #42: hybrid_adaptive-block8_verify ....   Passed    1.42 sec
+5/12 Test #49: hybrid_position_sine .............   Passed    3.11 sec
+6/12 Test #69: hybrid_batch_initial .............   Passed    0.07 sec
+7/12 Test #71: hybrid_timing_round ..............   Passed    2.73 sec
+8/12 Test #76: hybrid_init_records ..............   Passed    0.30 sec
+9/12 Test #77: hybrid_batch_records .............   Passed    0.26 sec
+100% tests passed, 0 tests failed out of 12
+Total Test time (real) =  10.70 sec
+
+Clean archive 5492334 targeted
+1/11 Test  #5: neumann_fields ...................   Passed    0.00 sec
+2/11 Test  #6: neumann_convergence ..............   Passed    0.05 sec
+3/11 Test  #7: neumann_pulse ....................   Passed    0.01 sec
+4/11 Test #42: hybrid_adaptive-block8_verify ....   Passed    1.30 sec
+5/11 Test #49: hybrid_position_sine .............   Passed    1.58 sec
+6/11 Test #69: hybrid_batch_initial .............   Passed    0.03 sec
+7/11 Test #76: hybrid_init_records ..............   Passed    0.25 sec
+8/11 Test #77: hybrid_batch_records .............   Passed    0.23 sec
+100% tests passed, 0 tests failed out of 11
+Total Test time (real) =   5.34 sec
+Matched evidence/hybrid-init/cases.csv
+Matched evidence/hybrid-init/queues.csv
+Matched evidence/hybrid-init/summary.csv
+Matched evidence/hybrid-init/effects.csv
+Matched evidence/hybrid-init/confirm/pairs.csv
+Matched evidence/hybrid-init/init.png
+Matched evidence/neumann/convergence.csv
+Matched evidence/neumann/pulse.csv
+Matched evidence/neumann/balance.csv
+Matched evidence/neumann/neumann.png
+
+Per-slab checks
+30 global inputs and 240 local slabs matched, halos and scratch zero
+Release and archive live checks
+4094x513 scatter: 6 solves, exact two-layer matches, CPUs and clocks checked
+4094x513 local: 6 solves, exact two-layer matches, CPUs and clocks checked
+4094x513 factor: 6 solves, exact two-layer matches, CPUs and clocks checked
+2048x2048 scatter: 6 solves, exact two-layer matches, CPUs and clocks checked
+2048x2048 local: 6 solves, exact two-layer matches, CPUs and clocks checked
+2048x2048 factor: 6 solves, exact two-layer matches, CPUs and clocks checked
+
+san live checks
+4094x513 scatter: 6 solves, exact two-layer matches, CPUs and clocks checked
+4094x513 local: 6 solves, exact two-layer matches, CPUs and clocks checked
+4094x513 factor: 6 solves, exact two-layer matches, CPUs and clocks checked
+
+full live checks
+4094x513 scatter: 6 solves, exact two-layer matches, CPUs and clocks checked
+4094x513 local: 6 solves, exact two-layer matches, CPUs and clocks checked
+4094x513 factor: 6 solves, exact two-layer matches, CPUs and clocks checked
+
+Legacy CLI
+4094x513 96 steps 4x2: 12 distinct layers, 8 solves, clocks, CPUs and both layers matched
+Rejected three invalid ranges and corrupt or truncated second layers
+Records
+test_accounting (__main__.InitialRecords.test_accounting) ... ok
+test_orders (__main__.InitialRecords.test_orders) ... ok
+test_reject (__main__.InitialRecords.test_reject) ... ok
+test_replay (__main__.InitialRecords.test_replay) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.051s
+
+OK
+Independent serial DST-I
+2048x2048 case=1 step=96 max_abs_diff=5.77315973e-15
+2048x2048 case=1 step=95 max_abs_diff=5.55111512e-15
+2048x2048 case=2 step=96 max_abs_diff=5.77315973e-15
+2048x2048 case=2 step=95 max_abs_diff=5.77315973e-15
+2048x2048 case=3 step=96 max_abs_diff=5.55111512e-15
+2048x2048 case=3 step=95 max_abs_diff=5.55111512e-15
+2048x2048 case=4 step=96 max_abs_diff=5.32907052e-15
+2048x2048 case=4 step=95 max_abs_diff=5.55111512e-15
+2048x2048 case=5 step=96 max_abs_diff=5.55111512e-15
+2048x2048 case=5 step=95 max_abs_diff=5.77315973e-15
+2048x2048 case=6 step=96 max_abs_diff=5.77315973e-15
+2048x2048 case=6 step=95 max_abs_diff=5.77315973e-15
+evidence/hybrid-init/raw.csv: 432 two-layer exact comparisons
+evidence/hybrid-init/confirm/raw.csv: 192 two-layer exact comparisons
+evidence/hybrid-init/confirm/original.txt: matched git blob a449ebd4973aa07de546b953a6ca826d9ccf4029
+evidence/hybrid-init/confirm/factor.txt: matched git blob 869e671e917c9ee7f260c2fa4ce06c181138392d
+
+original median/P90, median prep (ms) [3798.7428335 4078.0821825] 1632.66974
+factor median/P90, median prep (ms) [2616.1186485 2771.744817 ] 577.214596
+Win count 16 ratio 1.4520529623830631 median reduction 0.31131988577136205 p90 reduction 0.3203312996255441
+Independent NumPy audit: raw durations, main means and quantiles, old vs new pairs and two layers checked Counter({'factor': 240, 'scatter': 144, 'local': 144, 'original': 96})
+
+Neumann convergence identical on serial, hybrid Release, SIMD, sanitizer and clean builds
+N,steps,dt,time,max_error,discrete_error,order
+16,32,0.00048828125,0.015625,0.00039505377583815005,1.3322676295501878e-15,
+32,128,0.0001220703125,0.015625,9.9886611677924009e-05,3.3306690738754696e-15,1.9836858262208896
+64,512,3.0517578125e-05,0.015625,2.5040875976767296e-05,3.9968028886505635e-15,1.9960062877266616
+128,2048,7.62939453125e-06,0.015625,6.2645303380293171e-06,3.730349362740526e-14,1.9990067737956898
+Independent control volume balance
+N,steps,left,right,bottom,top,expected,integral,balance_error,max_field_error
+32,32,0,0,0,0,0.0009765625,0.0009765625,0.0,6.938893903907228e-18
+32,32,0.25,0,0,0,0.001953125,0.001953125,0.0,3.469446951953614e-18
+13,17,-1,2,0.3,-0.1,0.021005917159763313,0.02100591715976332,6.938893903907228e-18,1.1102230246251565e-16
+8,200,1,-1,2,-2,0.015625,0.015625000000000007,6.938893903907228e-18,4.440892098500626e-16
+2,1,1,0,0,0,0.28125,0.28125,0.0,0.0

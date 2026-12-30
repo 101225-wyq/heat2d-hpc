@@ -1,0 +1,100 @@
+2026-12-26 Heat2D   fixed combined vs adaptive scheduling, kernels b2ec05c
+Compiler and flags for timing in environment.txt
+
+Release MPI + OpenMP
+31/58 Test #31: hybrid_adaptive-v1_verify ........   Passed    1.28 sec
+32/58 Test #32: hybrid_adaptive_verify ...........   Passed    1.16 sec
+36/58 Test #36: hybrid_adaptive_policy ...........   Passed    0.01 sec
+37/58 Test #37: hybrid_adaptive_1x2 ..............   Passed    1.13 sec
+38/58 Test #38: hybrid_adaptive_2x1 ..............   Passed    0.71 sec
+39/58 Test #39: hybrid_adaptive_2x4 ..............   Passed    2.19 sec
+40/58 Test #40: hybrid_adaptive_3x2 ..............   Passed    4.39 sec
+41/58 Test #41: hybrid_adaptive_4x2 ..............   Passed    3.14 sec
+42/58 Test #42: hybrid_selection_time ............   Passed    1.09 sec
+43/58 Test #43: hybrid_selection_diagnose ........   Passed    0.95 sec
+44/58 Test #44: hybrid_adaptive_probe ............   Passed    0.91 sec
+47/58 Test #47: hybrid_selection_records .........   Passed    1.18 sec
+48/58 Test #48: hybrid_adaptive_records ..........   Passed    0.43 sec
+100% tests passed, 0 tests failed out of 58
+Total Test time (real) = 159.87 sec
+
+Release MPI + OpenMP + SIMD
+31/89 Test #31: hybrid_adaptive-v1_verify ........   Passed    1.25 sec
+32/89 Test #32: hybrid_adaptive_verify ...........   Passed    1.02 sec
+36/89 Test #36: hybrid_adaptive_policy ...........   Passed    0.01 sec
+37/89 Test #37: hybrid_adaptive_1x2 ..............   Passed    1.32 sec
+38/89 Test #38: hybrid_adaptive_2x1 ..............   Passed    1.19 sec
+39/89 Test #39: hybrid_adaptive_2x4 ..............   Passed    2.68 sec
+40/89 Test #40: hybrid_adaptive_3x2 ..............   Passed    4.45 sec
+41/89 Test #41: hybrid_adaptive_4x2 ..............   Passed    3.05 sec
+42/89 Test #42: hybrid_selection_time ............   Passed    0.95 sec
+43/89 Test #43: hybrid_selection_diagnose ........   Passed    0.75 sec
+44/89 Test #44: hybrid_adaptive_probe ............   Passed    1.17 sec
+47/89 Test #47: hybrid_selection_records .........   Passed    1.02 sec
+48/89 Test #48: hybrid_adaptive_records ..........   Passed    0.36 sec
+100% tests passed, 0 tests failed out of 89
+Total Test time (real) = 195.94 sec
+
+Debug ASan + UBSan hybrid subset, leak check disabled
+13/32 Test #31: hybrid_adaptive-v1_verify ........   Passed    1.20 sec
+14/32 Test #32: hybrid_adaptive_verify ...........   Passed    1.20 sec
+18/32 Test #36: hybrid_adaptive_policy ...........   Passed    0.02 sec
+19/32 Test #37: hybrid_adaptive_1x2 ..............   Passed    1.60 sec
+20/32 Test #38: hybrid_adaptive_2x1 ..............   Passed    0.93 sec
+21/32 Test #39: hybrid_adaptive_2x4 ..............   Passed    2.27 sec
+22/32 Test #40: hybrid_adaptive_3x2 ..............   Passed   10.29 sec
+23/32 Test #41: hybrid_adaptive_4x2 ..............   Passed    3.49 sec
+24/32 Test #42: hybrid_selection_time ............   Passed    1.10 sec
+25/32 Test #43: hybrid_selection_diagnose ........   Passed    0.97 sec
+26/32 Test #44: hybrid_adaptive_probe ............   Passed    0.90 sec
+28/32 Test #47: hybrid_selection_records .........   Passed    1.09 sec
+29/32 Test #48: hybrid_adaptive_records ..........   Passed    0.40 sec
+100% tests passed, 0 tests failed out of 32
+Total Test time (real) = 143.43 sec
+
+Independent Python reference: three ranks, two threads
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive pulse 4 1 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive pulse 9 0 max_abs_diff 0
+heat2d_hybrid --threads 2 --schedule adaptive-v1 sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive sine 9 15 max_abs_diff 5.551115123125783e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive pulse 13 8 max_abs_diff 1.3877787807814457e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v1 sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive sine 12 11 max_abs_diff 1.1102230246251565e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive pulse 14 17 max_abs_diff 3.469446951953614e-18
+heat2d_hybrid --threads 2 --schedule adaptive-v1 sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive sine 28 577 max_abs_diff 2.7755575615628914e-16
+heat2d_hybrid --threads 2 --schedule adaptive-v1 pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive pulse 26 65 max_abs_diff 7.28583859910259e-17
+heat2d_hybrid --threads 2 --schedule adaptive-v1 rejected unstable dt
+heat2d_hybrid --threads 2 --schedule adaptive rejected unstable dt
+
+1128 two-layer checks across 11 layouts and three policies, maximum difference 0
+10/10 tables identical to evidence/convergence.csv
+time   640 solves, current and previous layers, maximum absolute difference 0
+diagnose   320 solves, current and previous layers, maximum absolute difference 0
+
+Clean source rebuild, Release hybrid subset
+100% tests passed, 0 tests failed out of 32
+
+Total Test time (real) = 117.22 sec
+4x2 adaptive verify matched serial
+4x2 adaptive-v1 verify matched serial
+4x2 combined verify matched serial
+Verified 20 groups, 120 contrasts, 60 cost summaries
+Active groups 18, matched rounds 144
+adaptive vs legacy   wins 83   lower medians 14
+adaptive vs combined   wins 83   lower medians 13
+adaptive vs expanded   wins 95   lower medians 12
+expanded vs legacy   wins 76   lower medians 11
+legacy vs combined   wins 65   lower medians 7
+expanded vs combined   wins 63   lower medians 7
+legacy   decisions=224   prefix_steps=8604   reductions=2555   regions=3003   switches=71   boundaries=80   fixed_steps=0
+expanded   decisions=224   prefix_steps=10188   reductions=3227   regions=3675   switches=64   boundaries=80   fixed_steps=22197
+adaptive   decisions=224   prefix_steps=2624   reductions=224   regions=1328   switches=17   boundaries=80   fixed_steps=57143
+Median reduction time saving across groups 91.26%
+All three tables matched
+Plot matched

@@ -1,0 +1,32 @@
+Verified 32 groups, 192 contrasts, 96 cost summaries
+all   groups=32   paired rounds=256
+  V3 vs v2        wins=124  lower medians=17  median time saving=+0.33%
+  V3 vs combined  wins=130  lower medians=19  median time saving=+0.39%
+  V3 vs steps     wins=128  lower medians=17  median time saving=+0.48%
+direct combined   groups=18   paired rounds=144
+  V3 vs v2        wins= 75  lower medians= 8  median time saving=-1.83%
+  V3 vs combined  wins= 75  lower medians=10  median time saving=+0.13%
+  V3 vs steps     wins= 72  lower medians=10  median time saving=+0.73%
+old baseline   groups=4   paired rounds=32
+  V3 vs v2        wins= 24  lower medians= 4  median time saving=+7.74%
+  V3 vs combined  wins= 19  lower medians= 4  median time saving=+6.67%
+  V3 vs steps     wins= 18  lower medians= 2  median time saving=+1.41%
+skipped probe   groups=14   paired rounds=112
+  V3 vs v2        wins= 51  lower medians= 4  median time saving=-2.86%
+  V3 vs combined  wins= 56  lower medians= 6  median time saving=-0.88%
+  V3 vs steps     wins= 54  lower medians= 8  median time saving=+0.73%
+merged tail   groups=4   paired rounds=32
+  V3 vs v2        wins= 18  lower medians= 3  median time saving=+0.74%
+  V3 vs combined  wins= 17  lower medians= 2  median time saving=+0.05%
+  V3 vs steps     wins= 17  lower medians= 3  median time saving=+2.55%
+unchanged   groups=10   paired rounds=80
+  V3 vs v2        wins= 31  lower medians= 6  median time saving=+1.90%
+  V3 vs combined  wins= 38  lower medians= 7  median time saving=+0.97%
+  V3 vs steps     wins= 39  lower medians= 4  median time saving=-0.45%
+extra skips vs uniform   groups=8   paired rounds=64
+  V3 vs v2        wins= 37  lower medians= 4  median time saving=+0.42%
+  V3 vs combined  wins= 34  lower medians= 4  median time saving=-0.05%
+  V3 vs steps     wins= 36  lower medians= 5  median time saving=+2.29%
+v2   decisions=272   prefix_steps=3212   reductions=272   regions=1651   switches=6   boundaries=48   fixed_steps=37720
+steps   decisions=192   prefix_steps=2280   reductions=192   regions=1242   switches=5   boundaries=32   fixed_steps=44212
+adaptive   decisions=128   prefix_steps=1520   reductions=128   regions=908   switches=3   boundaries=16   fixed_steps=44585

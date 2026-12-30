@@ -1,0 +1,16 @@
+6.18.33.2-microsoft-standard-WSL2
+model name	: AMD Ryzen 9 8945HX with Radeon Graphics
+power=Windows Balanced
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+mpirun (Open MPI) 4.1.6
+OMP_DYNAMIC=false OMP_PROC_BIND=close GOMP_SPINCOUNT=300000 taskset front
+adaptive-block8 steps=8,24 cap=normal
+94cd4bad9a7ded60d4a1310b253d4d5710bfc1da
+/usr/bin/c++  -I./include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include -isystem /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -fopenmp -MD -MT CMakeFiles/hybrid_rounds.dir/tools/hybrid_rounds.cpp.o -MF CMakeFiles/hybrid_rounds.dir/tools/hybrid_rounds.cpp.o.d -o CMakeFiles/hybrid_rounds.dir/tools/hybrid_rounds.cpp.o -c ./tools/hybrid_rounds.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/diffusion.dir/src/solver.cpp.o -MF CMakeFiles/diffusion.dir/src/solver.cpp.o.d -o CMakeFiles/diffusion.dir/src/solver.cpp.o -c ./src/solver.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/diffusion.dir/src/blocked.cpp.o -MF CMakeFiles/diffusion.dir/src/blocked.cpp.o.d -o CMakeFiles/diffusion.dir/src/blocked.cpp.o -c ./src/blocked.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/grid.cpp.o -MF CMakeFiles/grid.dir/src/grid.cpp.o.d -o CMakeFiles/grid.dir/src/grid.cpp.o -c ./src/grid.cpp
+/usr/bin/c++  -I./include -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG -std=c++17 -MD -MT CMakeFiles/grid.dir/src/field.cpp.o -MF CMakeFiles/grid.dir/src/field.cpp.o.d -o CMakeFiles/grid.dir/src/field.cpp.o -c ./src/field.cpp
+: && /usr/bin/cmake -E rm -f libgrid.a && /usr/bin/ar qc libgrid.a  CMakeFiles/grid.dir/src/grid.cpp.o CMakeFiles/grid.dir/src/field.cpp.o && /usr/bin/ranlib libgrid.a && :
+: && /usr/bin/cmake -E rm -f libdiffusion.a && /usr/bin/ar qc libdiffusion.a  CMakeFiles/diffusion.dir/src/solver.cpp.o CMakeFiles/diffusion.dir/src/blocked.cpp.o && /usr/bin/ranlib libdiffusion.a && :
+: && /usr/bin/c++ -Wall -Wextra -Wpedantic -Werror -ffp-contract=off -O3 -DNDEBUG  CMakeFiles/hybrid_rounds.dir/tools/hybrid_rounds.cpp.o -o hybrid_rounds  -Wl,-rpath,/usr/lib/x86_64-linux-gnu/openmpi/lib  libdiffusion.a  libgrid.a  /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi_cxx.so  /usr/lib/x86_64-linux-gnu/openmpi/lib/libmpi.so  /usr/lib/gcc/x86_64-linux-gnu/13/libgomp.so  /usr/lib/x86_64-linux-gnu/libpthread.a && :
