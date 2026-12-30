@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Compare two cooling coefficients on a [20 W aluminum plate](docs/cooling-plate.md) and verify the full field against an optional [continuous Fourier solution](docs/plate-series.md).
+- Publish a [technical guide](https://101225-wyq.github.io/heat2d-hpc/) with downloadable fields and a pinned source archive. The [local report](docs/reproduction.md) runs two studies without uploading anything.
+
 - [Install](docs/install.md) the Linux command-line programs under a private prefix. CI checks a fresh Ubuntu container, relocation and the full sine field.
 - [Measure heat storage](docs/research-case.md) at two wall temperatures and four time steps using a separate thermal network.
 - Check the requested MPI rank count inside the timed application. Report missing targets, launcher and OpenMP team errors before accepting comparison results.

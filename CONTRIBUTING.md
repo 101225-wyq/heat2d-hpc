@@ -4,7 +4,9 @@ Contributions to Heat2D use the [MIT License](LICENSE). Only submit work you hav
 
 ## Reproduce first
 
-Use the [three worked examples](docs/examples.md). For a numerical discrepancy, include the smallest synthetic input, wall order, time step, units, compiler flags, execution mode and the first failing step. Compare both time layers before comparing performance. See [security reporting](SECURITY.md) for sensitive defects.
+Start with the [three worked examples](docs/examples.md) or [reproduce two plate studies](docs/reproduction.md). The latter generates a local Markdown report. After reviewing it, you can [share an independent reproduction](https://github.com/101225-wyq/heat2d-hpc/issues/new?template=reproduction.md) or describe setup friction. No upload happens automatically.
+
+Use the [build template](https://github.com/101225-wyq/heat2d-hpc/issues/new?template=build.md) for installation failures. For a [numerical discrepancy](https://github.com/101225-wyq/heat2d-hpc/issues/new?template=numerics.md), include the smallest synthetic input, wall order, time step, units, compiler flags, execution mode and the first failing step. Compare both time layers before comparing performance. See [security reporting](SECURITY.md) for sensitive defects.
 
 ## Make a focused change
 

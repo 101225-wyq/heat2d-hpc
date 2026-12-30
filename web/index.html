@@ -1,0 +1,63 @@
+<div class="wrap hero">
+  <article>
+    <p class="kicker">Heat conduction &nbsp; / &nbsp; C++17</p>
+    <h1>Cooling a <br>20 W heater</h1>
+    <p class="lead">How much does stronger edge cooling help? Compare the same aluminum plate after eight seconds of heating, starting at 25 °C.</p>
+    <div class="actions"><a class="button" href="reproduce.html">Run this case <span>→</span></a>
+    <a href="verification.html">Check the math</a></div>
+  </article>
+  <fieldset class="panel">
+    <legend class="sr">Temperature at 8 seconds. Choose a heat transfer coefficient in W per square meter kelvin.</legend>
+    <div class="eyeline"><strong>Temperature field</strong><span>t = 8 s &nbsp; / &nbsp; °C</span></div>
+    <div class="switch">
+      <span>Edge cooling <i>h</i> &nbsp;·&nbsp; W/(m² K)</span>
+      <input id="low" type="radio" name="film" checked><label for="low">250</label>
+      <input id="high" type="radio" name="film"><label for="high">2,500</label>
+    </div>
+    <div class="heater"><span>20 W</span></div>
+    <div class="map" role="img" aria-label="The plate is 60 mm long by 20 mm wide. The heated middle third is hottest at the center. Both long edges are cooled.">
+      <div class="low">$plate0</div><div class="high">$plate1</div>
+    </div>
+    <div class="ruler"><span>0</span><span>20</span><span>40</span><span>60 mm</span></div>
+    <div class="scale" style="background: linear-gradient(to right, $scale)"></div>
+    <div class="ticks"><span>25</span><span>30</span><span>35</span><span>40</span><span>45</span><span>50</span></div>
+    <div class="readings" aria-live="polite">
+      <span>Peak <b class="low">$peak0 °C</b><b class="high">$peak1 °C</b></span>
+      <span>Mean <b class="low">$mean0 °C</b><b class="high">$mean1 °C</b></span>
+      <span>Heat lost <b class="low">$loss0 J</b><b class="high">$loss1 J</b></span>
+    </div>
+  </fieldset>
+</div>
+<section class="band"><div class="wrap">
+  <p class="kicker">Results &nbsp; / &nbsp; 49 × 17 nodes</p>
+  <h2>Tenfold cooling coefficient, $drop K lower peak</h2>
+  <p class="intro">The heater supplies 160 J in both runs. Increasing the heat transfer coefficient lets more energy leave through the two long edges. The plate still warms throughout the interval.</p>
+  <div class="split">
+    <figure><h3>Peak temperature <small>°C</small></h3>
+      <div class="key"><span class="warm">h = 250</span><span class="cool">h = 2,500</span></div>
+      $graph
+      <figcaption>One sample per second. <a download href="history.csv">Download history ↓</a></figcaption>
+    </figure>
+    <figure><h3>Energy at 8 seconds <small>J</small></h3>
+      <div class="key"><span class="store">Stored in plate</span><span class="loss">To coolant</span></div>
+      <div class="budgets">
+        <div><b>h = 250</b><div class="bar"><i style="width:$share0"></i></div><div class="ends"><span>$stored0 J</span><span>$loss0 J</span></div></div>
+        <div><b>h = 2,500</b><div class="bar"><i style="width:$share1"></i></div><div class="ends"><span>$stored1 J</span><span>$loss1 J</span></div></div>
+      </div>
+      <figcaption>Rounded to 0.01 J. <a download href="summary.csv">Download checks ↓</a></figcaption>
+    </figure>
+  </div>
+</div></section>
+<section class="wrap split more">
+  <div><p class="kicker">Model</p><h2>Where the heat goes</h2>
+    <p>A 60 × 20 × 3 mm plate generates heat in a strip from x = 20 to 40 mm. The coolant at y = 0 and 20 mm stays at 25 °C. The ends and broad faces are insulated.</p>
+    <p>This synthetic model assumes constant properties and uniform temperature through the thickness. It omits flow, contact resistance and radiation. The results have no experimental calibration.</p>
+    <a href="$blob/docs/cooling-plate.md">Model and source inputs ↗</a> &nbsp; <a download href="field.csv">Nodal field ↓</a>
+  </div>
+  <div><p class="kicker">Further reading</p><h2>Explore the solver</h2>
+    <a class="row" href="$blob/docs/examples.md">Start with one hot node <span>↗</span></a>
+    <a class="row" href="$blob/docs/research-case.md">Check a two-material interface <span>↗</span></a>
+    <a class="row" href="$blob/docs/hybrid.md">Compare OpenMP and MPI <span>↗</span></a>
+    <a class="row" href="$blob/docs/paraview.md">Export a field to ParaView <span>↗</span></a>
+  </div>
+</section>

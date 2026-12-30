@@ -89,6 +89,7 @@ jobs:
             cmake --build build-serial -j 2
             python3 -B tests/install_cli.py --build build-serial
             python3 -B scripts/research_case.py --build build-serial
+            python3 -B scripts/reproduce.py --build build-serial --output build-serial/check-01
           '
       - name: Add Open MPI and verify the three execution modes
         shell: bash

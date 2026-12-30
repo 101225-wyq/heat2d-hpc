@@ -1,0 +1,33 @@
+<article class="wrap reader">
+  <p class="kicker">Reproduce &nbsp; / &nbsp; Linux</p>
+  <h1>Run both plate studies</h1>
+  <p class="lead">Build the serial material solver once, then check a two-layer composite and the 20 W cooling plate. The default checks use the Python standard library and run offline after setup.</p>
+  <h2>1. Get the exact source</h2>
+  <p><a href="$repo/archive/$rev.tar.gz">Download the source archive ↓</a> for <a href="$repo/commit/$rev">commit $short</a>. Extract it and open a terminal in the directory containing <code>CMakeLists.txt</code>. The v0.1.0 release predates these studies.</p>
+  <p>Install the prerequisites on Ubuntu 24.04 if needed. For other Linux systems see the <a href="$blob/docs/install.md">installation guide</a>.</p>
+  <pre><code>sudo apt-get update
+sudo apt-get install g++ cmake ninja-build python3</code></pre>
+  <h2>2. Build and check</h2>
+  <p>Use a regular account and a clean build directory. Change <code>check-01</code> on the next run to keep your first results.</p>
+  <pre><code>cmake -S . -B build-study -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+cmake --build build-study --target heat2d_material -j 2
+python3 -B scripts/reproduce.py --build build-study \
+  --output build-study/check-01
+cat build-study/check-01/report.md</code></pre>
+  <p>Look for <strong>PASS for both serial cases</strong> and a zero exit code from the script. The composite should store about 49.526 J on the finest time step. Compare your cooling peaks with $peak0 °C and $peak1 °C, then inspect the <a href="verification.html">error and energy checks</a>. Small differences in the last digits are expected.</p>
+  <p><a download href="summary.csv">Summary ↓</a> · <a download href="field.csv">Final field ↓</a> · <a download href="history.csv">Time series ↓</a></p>
+  <details><summary>Optional full-field Fourier comparison</summary>
+    <p>With NumPy installed for the same Python interpreter, compare both fields with an independent solution of the continuous heat equation. See the <a href="$blob/docs/plate-series.md">series derivation and truncation check</a>.</p>
+    <pre><code>OPENBLAS_NUM_THREADS=1 python3 -B scripts/plate_series.py \
+  --case build-study/check-01/cooling</code></pre>
+  </details>
+  <h2>3. Share one result</h2>
+  <p>Review <code>report.md</code> locally. For an archive, replace the unknown revision in your report with this ID and note any changes.</p>
+  <pre><code>$rev</code></pre>
+  <p>Include your distribution and any steps that were unclear. Remove personal paths, hostnames and private data. The script sends nothing. Publishing a report is optional and requires a GitHub account.</p>
+  <div class="actions"><a class="button" href="$repo/issues/new?template=reproduction.md">Share a successful run ↗</a>
+    <a href="$repo/issues/new?template=build.md">Build issue ↗</a>
+    <a href="$repo/issues/new?template=numerics.md">Numerical issue ↗</a></div>
+  <p>If a step fails, record the first failing command and a short, redacted diagnostic. The <a href="$blob/docs/reproduction.md">troubleshooting guide</a> shows how to isolate each case. Follow the <a href="$blob/SECURITY.md">security policy</a> for confidential reports.</p>
+</article>

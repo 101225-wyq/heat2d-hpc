@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/github/license/101225-wyq/heat2d-hpc)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/101225-wyq/heat2d-hpc)](https://github.com/101225-wyq/heat2d-hpc/releases/latest)
 
-[English](README.md) · [三个完整示例](docs/examples.md) · [科学计算图集](docs/gallery/README.md) · [中文技术指南](docs/guide.zh-CN.md) · [持续验证](docs/ci.md) · [路线图](ROADMAP.md) · [下载版本](https://github.com/101225-wyq/heat2d-hpc/releases/latest)
+[技术文档站](https://101225-wyq.github.io/heat2d-hpc/) · [English](README.md) · [三个完整示例](docs/examples.md) · [科学计算图集](docs/gallery/README.md) · [中文技术指南](docs/guide.zh-CN.md) · [持续验证](docs/ci.md) · [路线图](ROADMAP.md) · [下载版本](https://github.com/101225-wyq/heat2d-hpc/releases/latest)
 
 Heat2D 用 C++17 求解矩形域内的二维非稳态热传导。从一次可以手算的五点差分更新开始，改变材料、边界条件或并行方式，逐点检查温度场，再用独立热量收支核对计算结果。
 
@@ -39,6 +39,8 @@ ctest --test-dir build-serial -j 2 --no-tests=error --output-on-failure
 | 更新时是否只读取了旧温度？ | [单点热脉冲](docs/examples.md#1-a-single-hot-node) | 手算与不稳定步长拒绝 |
 | 热量如何穿过导热率突变处？ | [双层复合材料](docs/examples.md#2-two-materials-and-an-internal-heat-source) | 100 步后用有理数运算的一维参考解核对 18 个节点 |
 | 并行开销在本机有多大？ | [串行、OpenMP 与 MPI](docs/examples.md#3-one-grid-three-execution-modes) | 先核对全场，再重复计时 |
+
+**[20 W 铝板边缘冷却](https://101225-wyq.github.io/heat2d-hpc/)**　两种冷却强度下，板的平均温度都低于 45 °C，仅有一种能把前 8 秒的热点也控制在这条示例限值以内。在当前 main 上[复算案例](docs/cooling-plate.md)、[核对连续方程全场解](docs/plate-series.md)或[生成本地复现报告](docs/reproduction.md)。v0.1.0 尚未包含这些研究脚本。
 
 [双层板科研算例](docs/research-case.md)适用于当前 main。将热壁温度从 100 °C 改为 60 °C，导出 CSV，比较四档时间步长下的储热量、热收支和时间收敛阶。
 

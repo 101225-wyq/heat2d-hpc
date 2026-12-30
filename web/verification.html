@@ -1,0 +1,32 @@
+<article class="wrap reader">
+  <p class="kicker">Verification &nbsp; / &nbsp; Serial solver</p>
+  <h1>Can the mean hide a hot spot?</h1>
+  <p class="lead">Suppose the plate must stay under 45 °C during the first eight seconds. Both means pass that illustrative check. At the center, only the stronger cooling case passes.</p>
+  <table>
+    <thead><tr><th scope="col">h, W/(m² K)</th><th scope="col">Mean, °C</th><th scope="col">Peak, °C</th><th scope="col">Peak &lt; 45 °C</th></tr></thead>
+    <tbody><tr><th scope="row">250</th><td>$mean0</td><td>$peak0</td><td>No</td></tr>
+      <tr><th scope="row">2,500</th><td>$mean1</td><td>$peak1</td><td>Yes</td></tr></tbody>
+  </table>
+  <p>The model starts at coolant temperature and has a constant, nonnegative heat source. The stable update has nonnegative weights, so successive temperature increments stay nonnegative. The final peak bounds earlier values in this simulation. It gives no guarantee for longer operation.</p>
+  <h2>1. Account for every joule</h2>
+  <p>The heater covers the central third of the plate. At each end of the strip, just half a nodal volume lies inside the heater. Weighting these two columns by ½ keeps the power at 20 W on every mesh.</p>
+  <p>The plate heat capacity is 8.64 J/K. Multiply by the rise in the volume-weighted mean to get the stored heat. Independently integrate the flux <i>h</i>(T − 25 °C) over both cooled edges and all 2,048 time steps, using the old temperature. Subtract 160 J from storage plus loss.</p>
+  <table>
+    <thead><tr><th scope="col">h</th><th scope="col">Stored, J</th><th scope="col">Lost, J</th><th scope="col">|Residual|, J</th></tr></thead>
+    <tbody><tr><th scope="row">250</th><td>$stored0</td><td>$loss0</td><td>$res0</td></tr>
+    <tr><th scope="row">2,500</th><td>$stored1</td><td>$loss1</td><td>$res1</td></tr></tbody>
+  </table>
+  <p>Residuals use unrounded data. Each sample must close within 10⁻⁸ J. A positive and a negative temperature error can cancel in that sum.</p>
+  <h2>2. Compare temperatures point by point</h2>
+  <p>The C++ solver balances face fluxes. A separate Python calculation decomposes the field into cosine modes along x and advances each mode along y. At every integer second from 1 to 8, the largest difference across all 833 nodes must stay within 10⁻⁹ K.</p>
+  <table>
+    <thead><tr><th scope="col">h</th><th scope="col">Max difference, K</th><th scope="col">Joint order</th><th scope="col">Time order</th></tr></thead>
+    <tbody><tr><th scope="row">250</th><td>$error0</td><td>$grid0</td><td>$time0</td></tr>
+    <tr><th scope="row">2,500</th><td>$error1</td><td>$grid1</td><td>$time1</td></tr></tbody>
+  </table>
+  <p>These differences measure agreement on the same grid. For an estimate of discretization error, compare the <a href="$blob/docs/plate-series.md">continuous Fourier solution</a> at all final nodes. Maximum deviations are about 0.00081 K and 0.00375 K. The largest differences occur near the middle of the cooled edges.</p>
+  <h2>3. Refine the mesh and time step</h2>
+  <p>Start with 13 × 5 nodes and 128 steps. Halve the spacing and quarter the time step twice. The peak temperature shows roughly second-order convergence along this combined path. Hold the 49 × 17 mesh fixed and increase from 2,048 to 4,096 and 8,192 steps to isolate first-order time accuracy.</p>
+  <p><a href="$blob/docs/cooling-plate.md">Equations, stability and tolerances ↗</a> · <a href="$blob/scripts/cooling_plate.py">Reference implementation ↗</a></p>
+  <div class="actions"><a class="button" href="reproduce.html">Reproduce these checks →</a><a download href="summary.csv">Results CSV ↓</a></div>
+</article>

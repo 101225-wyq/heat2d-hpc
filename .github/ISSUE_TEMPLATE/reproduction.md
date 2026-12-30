@@ -1,21 +1,27 @@
 ---
 name: Independent reproduction
-about: Share a successful check of one or more worked examples
+about: Share a successful check on another machine or report documentation friction
 title: "[Reproduction] "
 ---
 
-## Example and version
+<!--
+Public issue. Review the report first. Remove private paths, hostnames, tokens and confidential data.
+For failed builds or numerical mismatches use the dedicated build or numerics template.
+Guide https://github.com/101225-wyq/heat2d-hpc/blob/main/docs/reproduction.md
+-->
 
-Which example did you run? Give the release tag or full commit ID and say whether you used a clean build.
+## Source and environment
 
-## Environment and commands
+Which release tag or full commit did you use? Mention the Linux distribution, whether you started with a clean build, any changes and whether this was your own run or CI.
 
-List the OS, compiler, CMake version, build options and commands. For parallel runs, include the MPI library, ranks, threads and binding.
+## What you ran
 
-## Checks
+List build options and commands, or name the guide and describe deviations. If applicable, add the MPI library, rank count, threads and binding.
 
-Give the reference value or method, measured value, tolerance and maximum absolute error when applicable. For timing results, include repetitions and what the timer covers.
+## Results
+
+Paste the reviewed contents of `report.md` here, or list the example, toolchain, measured values, units, independent reference, tolerance and maximum error. Fill in unknown fields where possible. Include the repetition count and timing boundaries for benchmarks.
 
 ## What helped or got in the way?
 
-Note any undocumented installation steps or unclear instructions. Omit personal paths, credentials and confidential data. Use the dedicated build or numerical discrepancy templates for failures.
+Which step needed clarification? What would have saved time?

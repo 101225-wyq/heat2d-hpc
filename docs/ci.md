@@ -23,6 +23,27 @@ The `Ubuntu minimal / first install` job starts in a fresh `ubuntu:24.04` contai
 
 The regular GCC jobs run [installation and relocation checks](../tests/install_cli.py), [thermal reference tests](../tests/research_case.py) and [launcher failure cases](../tests/example_checks.py) outside CTest. The CTest counts above are unchanged. These checks exercise synthetic inputs and intentionally wrong launches, including an MPI launcher that silently starts one process.
 
+## Technical guide
+
+The [Pages workflow](../.github/workflows/pages.yml) builds the serial CLI programs, reruns the [cooling case](cooling-plate.md) and [composite study](research-case.md), and checks the [continuous reference](plate-series.md). Its Python tests run separately from CTest. Pull requests validate the build. Only main in the upstream repository can upload and deploy the seven generated files.
+
+To preview a committed revision, install NumPy for the extra Fourier check and run the following from the repository root with a fresh build directory. The two default studies, report and renderer use the standard library. The preview links to the current Git commit, so uncommitted changes will only appear locally.
+
+```bash
+cmake -S . -B build-guide -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+cmake --build build-guide --target heat2d_material heat2d_solve -j 2
+python3 -B scripts/check_docs.py --build build-guide
+python3 -B tests/cooling_plate.py --build build-guide
+python3 -B tests/reproduce.py --build build-guide
+python3 -B scripts/reproduce.py --build build-guide --output build-guide/run
+OPENBLAS_NUM_THREADS=1 python3 -B scripts/plate_series.py --case build-guide/run/cooling
+python3 -B tests/site.py --case build-guide/run/cooling
+python3 -B scripts/build_site.py --case build-guide/run/cooling --output build-guide/site --revision "$(git rev-parse HEAD)"
+python3 -m http.server 8000 --bind 127.0.0.1 --directory build-guide/site
+```
+
+Open `http://127.0.0.1:8000/` and compare both fields. The [generator](../scripts/build_site.py) selects only three numeric CSVs, three HTML pages and one stylesheet. It checks coordinate order, energy, trends, reference tolerances, source links and fragments. The local report, build tree and logs stay outside the artifact. Follow the [GitHub custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) to configure a deployment. The upstream workflow limits deployment permissions to the dedicated job.
+
 ## Run locally
 
 Install `cmake`, `ninja-build`, `g++`, `clang` and `python3` from the Ubuntu package manager. Add `openmpi-bin` and `libopenmpi-dev` for the two parallel profiles. Run these commands from the repository root as a regular user.

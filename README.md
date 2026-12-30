@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/github/license/101225-wyq/heat2d-hpc)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/101225-wyq/heat2d-hpc)](https://github.com/101225-wyq/heat2d-hpc/releases/latest)
 
-[简体中文](README.zh-CN.md) · [Examples](docs/examples.md) · [Figure gallery](docs/gallery/README.md) · [Experiment guide](docs/guide.zh-CN.md) · [Verification workflow](docs/ci.md) · [Roadmap](ROADMAP.md) · [Download](https://github.com/101225-wyq/heat2d-hpc/releases/latest)
+[Technical guide](https://101225-wyq.github.io/heat2d-hpc/) · [简体中文](README.zh-CN.md) · [Examples](docs/examples.md) · [Figure gallery](docs/gallery/README.md) · [Experiment guide](docs/guide.zh-CN.md) · [Verification workflow](docs/ci.md) · [Roadmap](ROADMAP.md) · [Download](https://github.com/101225-wyq/heat2d-hpc/releases/latest)
 
 Heat2D solves transient conduction on rectangular grids in C++17. Start with a five-point update small enough to check on paper. Then change the materials, boundary conditions or execution model and check whether the temperature field and heat budget still agree.
 
@@ -39,6 +39,8 @@ The first command after the build prints a 5 × 5 grid. Four intervals give spac
 | Does the update read only the old temperature? | [Single hot node](docs/examples.md#1-a-single-hot-node) | Hand calculation and unstable-step rejection |
 | Does heat cross a conductivity jump correctly? | [Two-layer plate](docs/examples.md#2-two-materials-and-an-internal-heat-source) | 18 nodes against a rational 1D reference after 100 steps |
 | What does parallelism cost on this machine? | [Serial, OpenMP and MPI](docs/examples.md#3-one-grid-three-execution-modes) | Full fields first, then repeated timings |
+
+**[20 W cooling plate](https://101225-wyq.github.io/heat2d-hpc/)** · The mean temperature stays below 45 °C with both cooling options. Only one keeps the hot spot below that illustrative limit for eight seconds. [Run the case](docs/cooling-plate.md) on current main, check the [continuous solution](docs/plate-series.md) or [prepare a local reproduction report](docs/reproduction.md). These studies postdate v0.1.0.
 
 [Research example on current main](docs/research-case.md) · Change the hot wall from 100 to 60 °C, export CSV results, estimate the temporal order and close the heat budget at four time steps.
 
