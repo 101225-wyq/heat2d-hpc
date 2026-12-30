@@ -1,12 +1,15 @@
 """Render a small GitHub Pages site from verified cooling plate results."""
 import argparse
 import csv
+import hashlib
 import math
 import re
 from html.parser import HTMLParser
 from pathlib import Path
 from string import Template
 from urllib.parse import urlsplit
+
+import study_source
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
@@ -169,7 +172,10 @@ def build(folder, output, revision):
     tables = {name: load_table(folder, name) for name in COLUMNS}
     validate(tables)
     args = values(tables, revision)
-    files = {"style.css": (WEB/"style.css").read_text(encoding="utf-8")}
+    bundle = study_source.archive(revision)
+    name = f"heat2d-study-{revision[:9]}.tar.gz"
+    args.update(archive=name, digest=hashlib.sha256(bundle).hexdigest(), kib=round(len(bundle)/1024))
+    files = {"style.css": (WEB/"style.css").read_text(encoding="utf-8"), name: bundle}
     # Re-serialize only finite, schema-checked numbers. Never copy the report directory.
     for name, rows in tables.items():
         lines = [COLUMNS[name]] + [",".join(map(str, row)) for row in rows]
@@ -185,8 +191,8 @@ def build(folder, output, revision):
     check_links(files, revision)
     output.mkdir(parents=True, exist_ok=True)
     for name, text in files.items():
-        with (output/name).open("x", encoding="utf-8") as f:
-            f.write(text)
+        with (output/name).open("xb") as f:
+            f.write(text if isinstance(text, bytes) else text.encode("utf-8"))
     print(f"Pages {revision} | {len(files)} files | {sum(p.stat().st_size for p in output.iterdir())} bytes")
 
 

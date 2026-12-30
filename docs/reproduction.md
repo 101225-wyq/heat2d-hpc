@@ -2,6 +2,8 @@
 
 Start with a fresh copy of **current main** or the exact source archive linked from the documentation site. These scripts were added after v0.1.0. Keep the archive's full commit ID with your results. The cases are synthetic and require no external datasets, MPI or Python packages.
 
+[Download just the serial study sources](https://101225-wyq.github.io/heat2d-hpc/reproduce.html) if bandwidth is limited. Follow the SHA-256 check on that page, extract the package and use the commands below with `BUILD_TESTING=OFF`. The full repository is needed for CTest and the complete documentation.
+
 ## Build and run
 
 Follow the [Linux installation guide](install.md) for C++17, CMake 3.22+, Ninja and Python 3.10+. Run these commands as a regular user at the source root. Use a fresh build directory so the executable and scripts come from the same revision.
@@ -40,7 +42,7 @@ Check the compiler and source revision, preserve the original observations and a
 
 ## Share results voluntarily
 
-1. Review `report.md` locally. It contains the source checkout's HEAD, selected platform and toolchain fields, rounded measurements and the check status. Git archives have no HEAD, so the script reports `unknown`. Supply the source archive's full commit ID yourself. Verify that the build matches the source and describe local changes. The script cannot establish the provenance of an existing binary.
+1. Review `report.md` locally. It contains the source revision, selected platform and toolchain fields, rounded measurements and the check status. The small package carries `STUDY_REVISION`. For a full archive with no Git metadata, supply the commit ID yourself where the report says `unknown`. Verify that the build matches the source and describe local changes. The script cannot establish the provenance of an existing binary.
 2. For a successful independent run, open [Independent reproduction](https://github.com/101225-wyq/heat2d-hpc/issues/new?template=reproduction.md). Paste the reviewed text, add your distribution, build options and any unexpected steps. If using v0.1.0 or another example, fill in the template manually. A report generated locally or in CI alone cannot establish independent reproduction.
 3. Use [Build or reproduction problem](https://github.com/101225-wyq/heat2d-hpc/issues/new?template=build.md) for setup problems or [Numerical discrepancy](https://github.com/101225-wyq/heat2d-hpc/issues/new?template=numerics.md) for a mismatch. Give the smallest synthetic reproduction and first sanitized failure. Avoid duplicate issues by checking [existing reports](https://github.com/101225-wyq/heat2d-hpc/issues) first.
 

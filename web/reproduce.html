@@ -3,7 +3,11 @@
   <h1>Run both plate studies</h1>
   <p class="lead">Build the serial material solver once, then check a two-layer composite and the 20 W cooling plate. The default checks use the Python standard library and run offline after setup.</p>
   <h2>1. Get the exact source</h2>
-  <p><a href="$repo/archive/$rev.tar.gz">Download the source archive ↓</a> for <a href="$repo/commit/$rev">commit $short</a>. Extract it and open a terminal in the directory containing <code>CMakeLists.txt</code>. The v0.1.0 release predates these studies.</p>
+  <p><a download href="$archive">Download the study source · $kib KiB ↓</a> for <a href="$repo/commit/$rev">commit $short</a>. The small package includes the C++ sources and case scripts. It skips the experiment archive. For the full test suite or parallel builds use the <a href="$repo/archive/$rev.tar.gz">complete repository archive</a>. The v0.1.0 release predates these studies.</p>
+  <p>In the download directory, check the small package and extract it into a fresh directory. Stop if the checksum fails.</p>
+  <pre><code>echo '$digest  $archive' | sha256sum -c - &amp;&amp; \
+  mkdir heat2d-run &amp;&amp; tar -xzf $archive -C heat2d-run &amp;&amp; \
+  cd heat2d-run/heat2d-study</code></pre>
   <p>Install the prerequisites on Ubuntu 24.04 if needed. For other Linux systems see the <a href="$blob/docs/install.md">installation guide</a>.</p>
   <pre><code>sudo apt-get update
 sudo apt-get install g++ cmake ninja-build python3</code></pre>
@@ -23,7 +27,7 @@ cat build-study/check-01/report.md</code></pre>
   --case build-study/check-01/cooling</code></pre>
   </details>
   <h2>3. Share one result</h2>
-  <p>Review <code>report.md</code> locally. For an archive, replace the unknown revision in your report with this ID and note any changes.</p>
+  <p>Review <code>report.md</code> locally. The study package records the source revision below. If you used the full archive, supply this ID where the report says unknown. Note any local changes.</p>
   <pre><code>$rev</code></pre>
   <p>Include your distribution and any steps that were unclear. Remove personal paths, hostnames and private data. The script sends nothing. Publishing a report is optional and requires a GitHub account.</p>
   <div class="actions"><a class="button" href="$repo/issues/new?template=reproduction.md">Share a successful run ↗</a>

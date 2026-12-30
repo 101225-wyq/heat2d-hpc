@@ -21,6 +21,13 @@ def revision():
                 return sha.decode("ascii")
         except (OSError, subprocess.SubprocessError):
             pass
+    else:
+        try:
+            raw = (ROOT / "STUDY_REVISION").read_bytes()
+            if re.fullmatch(rb"[0-9a-f]{40}\n", raw):
+                return raw.strip().decode("ascii")
+        except OSError:
+            pass
     return "unknown"
 
 
@@ -114,7 +121,7 @@ def report(build, output):
     if arch not in ("x86_64", "aarch64", "arm64", "riscv64", "ppc64le"):
         arch = "unknown"
     python = ".".join(map(str, sys.version_info[:3]))
-    lines = ["### Heat2D serial checks", "", f"- Source HEAD `{revision()}`",
+    lines = ["### Heat2D serial checks", "", f"- Source revision `{revision()}`",
              f"- {os_name} {arch}, Python {python}, {toolchain(build)}"]
     # The case drivers validate full fields and energy budgets before exporting.
     # Recheck the compact summaries and format only numbers for the public report.

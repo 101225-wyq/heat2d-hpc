@@ -25,9 +25,9 @@ The regular GCC jobs run [installation and relocation checks](../tests/install_c
 
 ## Technical guide
 
-The [Pages workflow](../.github/workflows/pages.yml) builds the serial CLI programs, reruns the [cooling case](cooling-plate.md) and [composite study](research-case.md), and checks the [continuous reference](plate-series.md). Its Python tests run separately from CTest. Pull requests validate the build. Only main in the upstream repository can upload and deploy the seven generated files.
+The [Pages workflow](../.github/workflows/pages.yml) builds the serial CLI programs, reruns the [cooling case](cooling-plate.md) and [composite study](research-case.md), and checks the [continuous reference](plate-series.md). Its Python tests run separately from CTest. Pull requests validate the build. Only main in the upstream repository can upload and deploy the eight generated files.
 
-To preview a committed revision, install NumPy for the extra Fourier check and run the following from the repository root with a fresh build directory. The two default studies, report and renderer use the standard library. The preview links to the current Git commit, so uncommitted changes will only appear locally.
+To preview a committed revision, use a Git checkout, install NumPy for the extra Fourier check and run the following from the repository root with a fresh build directory. The two default studies, report and renderer use the standard library. The preview links to the current Git commit, so uncommitted changes will only appear locally.
 
 ```bash
 cmake -S . -B build-guide -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
@@ -42,7 +42,7 @@ python3 -B scripts/build_site.py --case build-guide/run/cooling --output build-g
 python3 -m http.server 8000 --bind 127.0.0.1 --directory build-guide/site
 ```
 
-Open `http://127.0.0.1:8000/` and compare both fields. The [generator](../scripts/build_site.py) selects only three numeric CSVs, three HTML pages and one stylesheet. It checks coordinate order, energy, trends, reference tolerances, source links and fragments. The local report, build tree and logs stay outside the artifact. Follow the [GitHub custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) to configure a deployment. The upstream workflow limits deployment permissions to the dedicated job.
+Open `http://127.0.0.1:8000/` and compare both fields. The [generator](../scripts/build_site.py) selects three numeric CSVs, three HTML pages, one stylesheet and a [small source package](../scripts/study_source.py). Git supplies committed sources from an explicit list. The package contains its revision and license. CI unpacks the archive, recompiles the material solver and requires byte-identical CSVs on that runner. It checks coordinate order, energy, trends, reference tolerances, source links and fragments. The local report, build tree and logs stay outside the artifact. Follow the [GitHub custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) to configure a deployment. The upstream workflow limits deployment permissions to the dedicated job.
 
 ## Run locally
 

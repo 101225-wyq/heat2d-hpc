@@ -31,7 +31,7 @@ class ReportChecks(unittest.TestCase):
     def test_both_cases(self):
         self.assertEqual(self.first.returncode, 0, self.first.stdout + self.first.stderr)
         report = (self.output / "report.md").read_text(encoding="utf-8")
-        for token in ("PASS", "Composite,", "h = 250 ", "h = 2500 ", "CMake", "Source HEAD"):
+        for token in ("PASS", "Composite,", "h = 250 ", "h = 2500 ", "CMake", "Source revision"):
             self.assertIn(token, report)
         for token in (str(self.base), str(ROOT), str(BUILD), "private-name-", "FAIL"):
             self.assertNotIn(token, report)
@@ -64,6 +64,11 @@ class ReportChecks(unittest.TestCase):
 
     def test_archive_and_metadata(self):
         with mock.patch.object(runner, "ROOT", self.base), mock.patch.object(runner, "subprocess") as sub:
+            self.assertEqual(runner.revision(), "unknown")
+            marker = self.base / "STUDY_REVISION"
+            marker.write_text("a"*40 + "\n")
+            self.assertEqual(runner.revision(), "a"*40)
+            marker.write_text("a"*40 + "\nunknown private text")
             self.assertEqual(runner.revision(), "unknown")
             sub.check_output.assert_not_called()
         (self.base / "CMakeCache.txt").write_text(

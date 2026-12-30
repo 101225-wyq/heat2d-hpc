@@ -1,6 +1,9 @@
 """Exercise the actual Pages generator with a fresh cooling_plate.py result."""
 import argparse
 import csv
+import hashlib
+import subprocess
+import tarfile
 from pathlib import Path
 import shutil
 import sys
@@ -21,7 +24,7 @@ class SiteTests(unittest.TestCase):
         for name in site.COLUMNS:
             shutil.copyfile(self.results / (name+".csv"), self.case / (name+".csv"))
         self.out = root / "output"
-        self.commit = "a" * 40
+        self.commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=site.ROOT, text=True).strip()
 
     def render(self):
         site.build(self.case, self.out, self.commit)
@@ -29,9 +32,18 @@ class SiteTests(unittest.TestCase):
     def test_only_public_files_and_pinned_links(self):
         (self.case / "report.md").write_text("not for publication")
         self.render()
+        bundle = self.out / f"heat2d-study-{self.commit[:9]}.tar.gz"
+        digest = hashlib.sha256(bundle.read_bytes()).hexdigest()
+        self.assertIn(digest, (self.out / "reproduce.html").read_text())
+        with tarfile.open(bundle) as archive:
+            self.assertTrue(all(m.isfile() and m.name.startswith("heat2d-study/") and
+                                ".." not in Path(m.name).parts for m in archive))
+            self.assertIn("heat2d-study/LICENSE", archive.getnames())
+            self.assertEqual(archive.extractfile("heat2d-study/STUDY_REVISION").read(),
+                             (self.commit+"\n").encode())
         self.assertEqual({p.name for p in self.out.iterdir()},
                          {"index.html", "verification.html", "reproduce.html", "style.css",
-                          "summary.csv", "field.csv", "history.csv"})
+                          "summary.csv", "field.csv", "history.csv", bundle.name})
         home = (self.out / "index.html").read_text()
         self.assertEqual(home.count("<rect "), 1666)
         for page in self.out.glob("*.html"):

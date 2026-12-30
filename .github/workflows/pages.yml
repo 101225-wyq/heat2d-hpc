@@ -34,6 +34,18 @@ jobs:
         run: |
           python3 -B tests/site.py --case build-guide/run/cooling
           python3 -B scripts/build_site.py --case build-guide/run/cooling --output build-guide/site --revision "$GITHUB_SHA"
+      - name: Rebuild from the study package without Git metadata
+        run: |
+          mkdir build-guide/unpacked
+          tar -xzf build-guide/site/heat2d-study-*.tar.gz -C build-guide/unpacked
+          cd build-guide/unpacked/heat2d-study
+          test "$(cat STUDY_REVISION)" = "$GITHUB_SHA"
+          cmake -S . -B build-study -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+          cmake --build build-study --target heat2d_material -j 2
+          python3 -B scripts/reproduce.py --build build-study --output build-study/check-01
+          grep -F "$GITHUB_SHA" build-study/check-01/report.md
+          diff -r "$GITHUB_WORKSPACE/build-guide/run/cooling" build-study/check-01/cooling
+          cmp "$GITHUB_WORKSPACE/build-guide/run/composite.csv" build-study/check-01/composite.csv
       - name: Upload just the generated guide
         if: github.repository == '101225-wyq/heat2d-hpc' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
