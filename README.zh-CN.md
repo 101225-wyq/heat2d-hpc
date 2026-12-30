@@ -16,7 +16,7 @@ Heat2D 用 C++17 求解矩形域内的二维非稳态热传导。从一次可以
 
 ## 快速开始
 
-在干净的 Linux 源码根目录执行。Ubuntu 24.04 需要 `g++ cmake ninja-build python3`。构建要求 CMake 3.22+ 和 C++17。建议为示例和测试安装 Python 3.10+。单独运行 C++ 求解器无需 Python。
+先按 [Linux 安装指南](docs/install.md)下载并校验 v0.1.0，或获取当前 main，再从源码根目录执行。Ubuntu 24.04 需要 `g++ cmake ninja-build python3`。构建要求 CMake 3.22+ 和 C++17。建议为示例和测试安装 Python 3.10+。单独运行 C++ 求解器无需 Python。
 
 ```bash
 cmake -S . -B build-serial -G Ninja -DCMAKE_BUILD_TYPE=Release \
@@ -30,6 +30,8 @@ ctest --test-dir build-serial -j 2 --no-tests=error --output-on-failure
 
 构建后的第一条求解命令打印 5 × 5 个节点。每轴四个区间，间距为 ¼，热扩散率为 1，Δt = 1/128。一步后应为**中心 0.5，四个相邻点各 0.125，其他节点均为 0**。可与[预期温度场](evidence/pulse.csv)逐点核对。上面的串行配置注册 85 项测试。
 
+`verify build-serial/validation` 将 `convergence.csv` 和 `field.csv` 写入该目录，已有同名文件会被覆盖。省略目录可在终端查看收敛表。当前 main 完整构建后支持[安装到个人目录](docs/install.md#4-install-under-your-own-account)。
+
 ## 示例算例
 
 | 问题 | 完整示例 | 独立检查 |
@@ -37,6 +39,8 @@ ctest --test-dir build-serial -j 2 --no-tests=error --output-on-failure
 | 更新时是否只读取了旧温度？ | [单点热脉冲](docs/examples.md#1-a-single-hot-node) | 手算与不稳定步长拒绝 |
 | 热量如何穿过导热率突变处？ | [双层复合材料](docs/examples.md#2-two-materials-and-an-internal-heat-source) | 100 步后用有理数运算的一维参考解核对 18 个节点 |
 | 并行开销在本机有多大？ | [串行、OpenMP 与 MPI](docs/examples.md#3-one-grid-three-execution-modes) | 先核对全场，再重复计时 |
+
+[双层板科研算例](docs/research-case.md)适用于当前 main。将热壁温度从 100 °C 改为 60 °C，导出 CSV，比较四档时间步长下的储热量、热收支和时间收敛阶。
 
 可将温度与实际网格坐标[导出为 VTK 文件](docs/paraview.md)，再用 ParaView 查看。
 

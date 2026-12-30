@@ -6,6 +6,10 @@
 
 [**v0.1.0**](https://github.com/101225-wyq/heat2d-hpc/releases/tag/v0.1.0) includes serial, OpenMP and MPI examples, mixed boundary conditions, nonuniform grids and [multi-material verification](docs/material-parallel.md). The [release regression](https://github.com/101225-wyq/heat2d-hpc/actions/runs/52671689542) ran all 359 tests in the parallel build. The README badge tracks pushes to `main`, which run a [smaller parallel selection](docs/ci.md). The published [timings](docs/evidence.md) describe the machines and inputs used for those experiments.
 
+## Available on main
+
+The [installation guide](docs/install.md) separates release reproduction from the new install rules. A [two-layer study](docs/research-case.md) now checks heat budgets and temporal refinement. The [clean Ubuntu job](docs/ci.md#clean-installation-and-example-checks) exercises first installation under a regular user account.
+
 ## Next checks
 
 The following checks are open. A passing build on the maintainer's machine or on a hosted runner leaves the independent reproduction checks open.

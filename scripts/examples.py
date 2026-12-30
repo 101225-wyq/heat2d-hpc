@@ -5,6 +5,7 @@ from fractions import Fraction
 import math
 import os
 from pathlib import Path
+import shutil
 from statistics import median
 import subprocess
 
@@ -20,7 +21,7 @@ def run(*command, threads=1, reject=None):
         if result.returncode <= 0 or reject not in result.stderr:
             raise ValueError(f"expected rejection containing {reject!r}, got {result}")
     elif result.returncode:
-        raise RuntimeError(f"{result.args} exited {result.returncode}\n{result.stderr}")
+        raise RuntimeError(f"{command[0]} exited {result.returncode}\n{result.stderr.strip()}")
     return result.stdout
 
 
@@ -80,9 +81,10 @@ def two_layer(exe):
 def parallel(build, launcher):
     args = ("256", "192", "64", "5")
     bench = build/"heat2d_bench"
+    ranks = "2"
     commands = (("serial", 1, (bench, "serial")),
                 ("OpenMP", 2, (bench, "omp")),
-                ("MPI", 1, (launcher, "-n", "2", build/"heat2d_mpi")))
+                ("MPI", 1, (launcher, "-n", ranks, build/"heat2d_mpi", "--require-ranks", ranks)))
     print("256 x 192 interior | 64 steps | 5 trials | 2 OpenMP threads or 2 MPI ranks")
     for label, threads, cmd in commands:
         text = run(*cmd, *args, threads=threads)
@@ -107,7 +109,22 @@ if __name__ == "__main__":
     parser.add_argument("--mpiexec", default="mpiexec", help="MPI launcher with -n support")
     options = parser.parse_args()
     directory = options.build.resolve()
-    pulse(directory/"heat2d_solve")
-    two_layer(directory/"heat2d_material")
+    targets = ["heat2d_solve", "heat2d_material"]
     if options.parallel:
-        parallel(directory, options.mpiexec)
+        targets.extend(["heat2d_bench", "heat2d_mpi"])
+    missing = [name for name in targets
+               if not (directory/name).is_file() or not os.access(directory/name, os.X_OK)]
+    if missing:
+        flags = " with -DHEAT2D_OPENMP=ON -DHEAT2D_MPI=ON" if options.parallel else ""
+        parser.error(f"missing or non-executable targets in {directory}: {', '.join(missing)}. "
+                     f"Check --build, configure{flags} and build the targets in docs/examples.md")
+    if options.parallel and not shutil.which(options.mpiexec):
+        parser.error(f"MPI launcher not found or not executable: {options.mpiexec}. "
+                     "Use --mpiexec with the launcher matching the configured MPI library")
+    try:
+        pulse(directory/"heat2d_solve")
+        two_layer(directory/"heat2d_material")
+        if options.parallel:
+            parallel(directory, options.mpiexec)
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
+        parser.error(str(exc))

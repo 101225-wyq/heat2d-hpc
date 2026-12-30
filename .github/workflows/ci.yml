@@ -51,6 +51,52 @@ jobs:
           python3 -B scripts/check_docs.py --build build
           python3 -B scripts/examples.py --build build
           python3 -B tests/vtk_export.py --build build
+          python3 -B tests/install_cli.py --build build
+          python3 -B tests/research_case.py
+          python3 -B scripts/research_case.py --build build --csv build/hot100.csv
+          python3 -B scripts/research_case.py --build build --hot 60 --csv build/hot60.csv
       - name: Run the parallel example
         if: matrix.profile == 'parallel' || matrix.profile == 'full'
-        run: python3 -B scripts/examples.py --build build --parallel
+        run: |
+          python3 -B tests/install_cli.py --build build --parallel
+          python3 -B tests/example_checks.py --build build
+
+  clean-install:
+    name: Ubuntu minimal / first install
+    runs-on: ubuntu-24.04
+    container: ubuntu:24.04
+    timeout-minutes: 20
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Install the serial prerequisites
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git g++ cmake ninja-build python3
+          useradd -m -s /bin/bash heatcheck
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build without MPI from an unprivileged source copy
+        shell: bash
+        run: |
+          tar --exclude=.git -cf - . | runuser -u heatcheck -- tar -xf - -C /home/heatcheck
+          runuser -u heatcheck -- bash -ec '
+            cd "$HOME"
+            test "$(id -u)" -ne 0
+            if command -v mpiexec; then exit 1; fi
+            cmake -S . -B build-serial -G Ninja -DCMAKE_BUILD_TYPE=Release -DHEAT2D_REQUIRE_PYTHON_TESTS=ON
+            cmake --build build-serial -j 2
+            python3 -B tests/install_cli.py --build build-serial
+            python3 -B scripts/research_case.py --build build-serial
+          '
+      - name: Add Open MPI and verify the three execution modes
+        shell: bash
+        run: |
+          apt-get install -y --no-install-recommends openmpi-bin libopenmpi-dev
+          runuser -u heatcheck -- bash -ec '
+            cd "$HOME"
+            cmake -S . -B build-par -G Ninja -DCMAKE_BUILD_TYPE=Release -DHEAT2D_OPENMP=ON -DHEAT2D_MPI=ON -DCMAKE_CXX_FLAGS=-ffp-contract=off
+            cmake --build build-par -j 2 --target heat2d_solve heat2d_material heat2d_bench heat2d_mpi
+            python3 -B scripts/examples.py --build build-par --parallel
+          '

@@ -17,6 +17,12 @@ The Linux jobs use CMake 3.22 or later, Ninja, C++17 and Python 3.12 on Ubuntu 2
 
 The smoke list in the driver exercises serial verification, PCG heat balance, the three parallel backends, mixed boundaries, material interfaces, operator reuse, error paths and an archived data replay. Full regression also runs the reference solvers, additional MPI process and thread combinations, timing harness checks and historical evidence replays. The GCC serial job checks document links, numerical examples and VTK export. The parallel job executes a small example with no speed threshold. Long benchmark campaigns need a controlled machine and stay outside CI.
 
+## Clean installation and example checks
+
+The `Ubuntu minimal / first install` job starts in a fresh `ubuntu:24.04` container. It installs serial prerequisites, builds a source copy without Git history as a regular user, verifies the installed programs, then adds Open MPI and runs all three worked examples. The image tag tracks Ubuntu updates. This is a maintainer check and leaves the independent reproduction request open.
+
+The regular GCC jobs run [installation and relocation checks](../tests/install_cli.py), [thermal reference tests](../tests/research_case.py) and [launcher failure cases](../tests/example_checks.py) outside CTest. The CTest counts above are unchanged. These checks exercise synthetic inputs and intentionally wrong launches, including an MPI launcher that silently starts one process.
+
 ## Run locally
 
 Install `cmake`, `ninja-build`, `g++`, `clang` and `python3` from the Ubuntu package manager. Add `openmpi-bin` and `libopenmpi-dev` for the two parallel profiles. Run these commands from the repository root as a regular user.
@@ -30,6 +36,12 @@ python3 -B scripts/check_docs.py --build build-gcc
 python3 -B scripts/examples.py --build build-gcc
 python3 -B tests/vtk_export.py --build build-gcc
 python3 -B scripts/examples.py --build build-parallel --parallel
+python3 -B tests/install_cli.py --build build-gcc
+python3 -B tests/install_cli.py --build build-parallel --parallel
+python3 -B tests/example_checks.py --build build-parallel
+python3 -B tests/research_case.py
+python3 -B scripts/research_case.py --build build-gcc
+python3 -B scripts/research_case.py --build build-gcc --hot 60
 ```
 
 To exercise the entire parallel configuration on the same source snapshot, use `python3 -B scripts/ci.py full --build build-parallel --test-only`. After changing the source, remove `--test-only` from the command to rebuild. The default is two jobs. Choose `--jobs` according to available resources and leave the machine idle during the MPI reference test.

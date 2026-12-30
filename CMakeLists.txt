@@ -366,3 +366,31 @@ if(BUILD_TESTING)
     list(LENGTH heat2d_tests heat2d_test_count)
     message(STATUS "Heat2D registered ${heat2d_test_count} CTest tests")
 endif()
+
+# Keep the command-line tools relocatable under a user-selected prefix.
+# Tests and experimental drivers stay in the build tree.
+set(heat2d_programs heat2d_solve heat2d_neumann heat2d_robin heat2d_mixed
+    heat2d_nonuniform heat2d_material)
+if(HEAT2D_OPENMP)
+    list(APPEND heat2d_programs heat2d_omp heat2d_bench heat2d_mixed_omp
+         heat2d_nonuniform_omp heat2d_material_omp)
+endif()
+if(HEAT2D_MPI)
+    list(APPEND heat2d_programs heat2d_mpi heat2d_mixed_mpi heat2d_nonuniform_mpi
+         heat2d_material_mpi)
+endif()
+if(HEAT2D_MPI AND HEAT2D_OPENMP)
+    list(APPEND heat2d_programs heat2d_hybrid heat2d_mixed_hybrid heat2d_nonuniform_hybrid)
+endif()
+install(TARGETS ${heat2d_programs} RUNTIME DESTINATION bin)
+install(FILES LICENSE CITATION.cff examples/two_layer.csv DESTINATION share/heat2d)
+if(BUILD_SHARED_LIBS)
+    set_target_properties(${heat2d_programs} PROPERTIES INSTALL_RPATH "$ORIGIN/../lib/heat2d")
+    foreach(lib grid diffusion diffusion_omp diffusion_mixed_mpi diffusion_mixed_hybrid
+                diffusion_nonuniform_hybrid simd_kernels)
+        if(TARGET ${lib})
+            set_target_properties(${lib} PROPERTIES INSTALL_RPATH "$ORIGIN")
+            install(TARGETS ${lib} LIBRARY DESTINATION lib/heat2d)
+        endif()
+    endforeach()
+endif()

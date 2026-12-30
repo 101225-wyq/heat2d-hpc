@@ -16,7 +16,7 @@ Heat2D solves transient conduction on rectangular grids in C++17. Start with a f
 
 ## Quick start
 
-Use a fresh source directory on Linux. On Ubuntu 24.04 install `g++ cmake ninja-build python3`. The build needs CMake 3.22+ and C++17. Python 3.10+ is recommended for the examples and test suite. The C++ solver runs without Python.
+[Install on Linux](docs/install.md) to download and check v0.1.0 or get current main. Run from the source root. On Ubuntu 24.04 install `g++ cmake ninja-build python3`. The build needs CMake 3.22+ and C++17. Python 3.10+ is recommended for the examples and test suite. The C++ solver runs without Python.
 
 ```bash
 cmake -S . -B build-serial -G Ninja -DCMAKE_BUILD_TYPE=Release \
@@ -30,6 +30,8 @@ ctest --test-dir build-serial -j 2 --no-tests=error --output-on-failure
 
 The first command after the build prints a 5 × 5 grid. Four intervals give spacing ¼. With diffusivity 1 and Δt = 1/128, one step leaves **0.5 at the center, 0.125 at each of four neighbors and zero elsewhere**. Check all 25 nodes against [the expected field](evidence/pulse.csv). The serial configuration above registers 85 tests.
 
+`verify build-serial/validation` writes `convergence.csv` and `field.csv` there, replacing existing files. Run `verify` without a directory to print the table. On current main, [install the binaries under your account](docs/install.md#4-install-under-your-own-account) after the full build.
+
 ## Example cases
 
 | Question | Worked example | Independent check |
@@ -37,6 +39,8 @@ The first command after the build prints a 5 × 5 grid. Four intervals give spac
 | Does the update read only the old temperature? | [Single hot node](docs/examples.md#1-a-single-hot-node) | Hand calculation and unstable-step rejection |
 | Does heat cross a conductivity jump correctly? | [Two-layer plate](docs/examples.md#2-two-materials-and-an-internal-heat-source) | 18 nodes against a rational 1D reference after 100 steps |
 | What does parallelism cost on this machine? | [Serial, OpenMP and MPI](docs/examples.md#3-one-grid-three-execution-modes) | Full fields first, then repeated timings |
+
+[Research example on current main](docs/research-case.md) · Change the hot wall from 100 to 60 °C, export CSV results, estimate the temporal order and close the heat budget at four time steps.
 
 [Export a rectilinear VTK grid](docs/paraview.md) to inspect temperatures in ParaView.
 

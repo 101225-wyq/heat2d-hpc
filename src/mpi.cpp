@@ -13,6 +13,7 @@
 #include <iostream>
 #include <optional>
 #include <stdexcept>
+#include <string>
 #include <string_view>
 #include <utility>
 #include <vector>
@@ -139,9 +140,10 @@ int main(int argc, char** argv)
         if (argc > 1 && std::string_view(argv[1]).substr(0, 2) == "--")
             throw std::invalid_argument("hybrid expects --threads T [--schedule MODE] and uses blocking exchange");
 #else
-        constexpr auto usage = "usage: heat2d_mpi [--simd] [--exchange MODE] "
+        constexpr auto usage = "usage: heat2d_mpi [--simd] [--exchange MODE] [--require-ranks N] "
                                "[verify | NX NY STEPS REPEATS | (pulse|sine) N steps dt]";
         bool simd = false, exchange_given = false;
+        int required_ranks = 0;
         Exchange method = Exchange::blocking;
         while (argc > 1) {
             const std::string_view flag = argv[1];
@@ -152,6 +154,12 @@ int main(int argc, char** argv)
                 exchange_given = true;
                 ++argv;
                 --argc;
+            } else if (flag == "--require-ranks" && required_ranks == 0 && argc > 2) {
+                required_ranks = parse<int>(argv[2]);
+                if (required_ranks < 1)
+                    throw std::invalid_argument("--require-ranks needs a positive integer");
+                ++argv;
+                --argc;
             } else if (flag.substr(0, 2) == "--") {
                 throw std::invalid_argument("unknown, repeated or incomplete MPI option");
             } else {
@@ -160,6 +168,10 @@ int main(int argc, char** argv)
             ++argv;
             --argc;
         }
+        if (required_ranks && required_ranks != w.size)
+            throw std::invalid_argument("--require-ranks requested " + std::to_string(required_ranks)
+                + " but MPI_COMM_WORLD has " + std::to_string(w.size)
+                + ". Check the MPI launcher and process count.");
         const auto kernel = scheme(method, simd);
 #endif
         const std::string_view mode = argc > 1 ? argv[1] : "";

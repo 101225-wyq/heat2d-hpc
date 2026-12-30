@@ -1,6 +1,6 @@
 # Three worked examples
 
-Start in the repository root on a Linux machine. The first two examples need CMake 3.22+, Ninja, a C++17 compiler and Python 3.10+ with its standard library. The third adds OpenMP, MPI and two available CPU slots on a single host. On Ubuntu 24.04 the corresponding packages are `g++`, `cmake`, `ninja-build`, `python3`, `libopenmpi-dev` and `openmpi-bin`. GCC includes OpenMP support.
+See [first installation](install.md) for prerequisites and the difference between v0.1.0 and current main. Start in the repository root on a Linux machine. The first two examples need CMake 3.22+, Ninja, a C++17 compiler and Python 3.10+ with its standard library. The third adds OpenMP, MPI and two available CPU slots on a single host. On Ubuntu 24.04 the corresponding packages are `g++`, `cmake`, `ninja-build`, `python3`, `libopenmpi-dev` and `openmpi-bin`. GCC includes OpenMP support.
 
 | What to check | Run | Success criterion |
 |---|---|---|
@@ -15,6 +15,8 @@ cmake -S . -B build-serial -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build-serial -j 2 --target heat2d_solve heat2d_material
 python3 -B scripts/examples.py --build build-serial
 ```
+
+These commands build a subset of targets. Before running CTest or installing, complete the build with `cmake --build build-serial -j 2`.
 
 ## 1. A single hot node
 
@@ -83,15 +85,17 @@ The checker compares the full-precision reference with every output point and ch
 
 **If the solver rejects the file** — Preserve the exact header, zero-based indices and increasing x within each row. A CSV redirection to the input path will truncate the source. Always use a different filename for the output. After changing a material or spacing, query `limit` again.
 
+Continue with [time refinement and the heat budget](research-case.md) to estimate the effect of the time step and wall temperature.
+
 ## 3. One grid, three execution modes
 
 Compare a single serial worker with two OpenMP threads and two MPI ranks. This is a small timing exercise suitable for a two-slot host. Use a separate build directory to enable both backends.
 
 ```bash
-cmake -S . -B build-parallel -G Ninja -DCMAKE_BUILD_TYPE=Release \
-  -DHEAT2D_OPENMP=ON -DHEAT2D_MPI=ON
-cmake --build build-parallel -j 2 --target heat2d_solve heat2d_material heat2d_bench heat2d_mpi
-python3 -B scripts/examples.py --build build-parallel --parallel
+cmake -S . -B build-par -G Ninja -DCMAKE_BUILD_TYPE=Release \
+  -DHEAT2D_OPENMP=ON -DHEAT2D_MPI=ON -DCMAKE_CXX_FLAGS=-ffp-contract=off
+cmake --build build-par -j 2 --target heat2d_solve heat2d_material heat2d_bench heat2d_mpi
+python3 -B scripts/examples.py --build build-par --parallel
 ```
 
 The checker repeats the first two examples, then measures three implementations of the equation from example 1. The unit square has zero-temperature walls and a smooth asymmetric initial field
@@ -105,10 +109,12 @@ Here the first two sizes count **interior nodes**. With $256\times192$ interior 
 To inspect the raw trials, run the three commands separately.
 
 ```bash
-build-parallel/heat2d_bench serial 256 192 64 5
-OMP_NUM_THREADS=2 OMP_DYNAMIC=false build-parallel/heat2d_bench omp 256 192 64 5
-OMP_NUM_THREADS=1 mpiexec -n 2 build-parallel/heat2d_mpi 256 192 64 5
+build-par/heat2d_bench serial 256 192 64 5
+OMP_NUM_THREADS=2 OMP_DYNAMIC=false build-par/heat2d_bench omp 256 192 64 5
+OMP_NUM_THREADS=1 mpiexec -n 2 build-par/heat2d_mpi --require-ranks 2 256 192 64 5
 ```
+
+On current main, `--require-ranks 2` checks the actual size of `MPI_COMM_WORLD` before the timed run. The Python checker passes it automatically. The older v0.1.0 binary lacks this option. Use the [tag-specific procedure](install.md#reproduce-v010) for that release.
 
 Each executable warms up once and prints five rows of `repeat,seconds,max_abs_diff`. The serial and OpenMP timers cover the advance only. The MPI timer includes the halo exchanges and uses the slowest rank's elapsed time. Initialization, distribution, final gathering and validation are outside the timers. Every measured output is compared with a serial field. Check that all 15 times are positive and finite and every maximum absolute difference is at most $10^{-12}$.
 

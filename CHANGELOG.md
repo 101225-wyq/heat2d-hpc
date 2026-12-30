@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- [Install](docs/install.md) the Linux command-line programs under a private prefix. CI checks a fresh Ubuntu container, relocation and the full sine field.
+- [Measure heat storage](docs/research-case.md) at two wall temperatures and four time steps using a separate thermal network.
+- Check the requested MPI rank count inside the timed application. Report missing targets, launcher and OpenMP team errors before accepting comparison results.
+
 ## 0.1.0
 
 Initial release of the verified C++17 solver, examples and single-host experiments.
